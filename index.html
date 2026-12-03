@@ -1928,3 +1928,6 @@ function paintFav(){var a=favs();document.querySelectorAll('.fav').forEach(funct
  var _c=window.change;window.change=function(id,d){_c(id,d);var b=$('#bar');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
 })();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
