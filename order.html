@@ -2697,7 +2697,7 @@ b.addEventListener('click',function(){
 var $=function(s){return document.querySelector(s)};
 var CAT={};MENU.forEach(function(s){s.items.forEach(function(i){CAT[i[0]]=s.c})});
 var SAME={gki2:'gki',ordg:'ragd',upr:'ragd'};
-var HD={sid:1,spi:1,sv:1,pun:1,bajji:1,pd:1,gkdo:1,utt:1,upd:1,opes:1,paneer:1,cheese:1,carrot:1,beet:1,kaju:1};
+var HD={sid:1,spi:1,sv:1,pun:1,bajji:1,pd:1,gkdo:1,utt:1,upd:1,opes:1,paneer:1,cheese:1,carrot:1,beet:1,kaju:1,idli:1,vada:1,upma:1,poori:1,md:1,od:1,rd:1,pes:1,upes:1};
 function hdp(id){var k=HD[id]?id:(SAME[id]&&HD[SAME[id]]?SAME[id]:0);return k?'assets/img/hd/'+k+'.jpg':photo(id)}
 function photo(id){return PHOTO[id]||(SAME[id]&&PHOTO[SAME[id]])||''}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
