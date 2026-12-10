@@ -837,7 +837,7 @@ var PIC={
  rj:function(){return U('glassRagi',50,52,1.9)},
  bm:function(){return U('glassMilk',44,50,1.9)+U('almond',78,82,1.3)+U('almond',70,90,1.1,40)+U('almond',86,72,1.1,-30)}
 };
-var PHOTO={"idli": "assets/img/dish/idli.jpg", "gki": "assets/img/dish/gki.jpg", "gpi": "assets/img/dish/gpi.jpg", "vada": "assets/img/dish/vada.jpg", "upma": "assets/img/dish/upma.jpg", "poori": "assets/img/dish/poori.jpg", "bonda": "assets/img/dish/bonda.jpg", "od": "assets/img/dish/od.jpg", "md": "assets/img/dish/md.jpg", "rd": "assets/img/dish/rd.jpg", "pes": "assets/img/dish/pes.jpg", "upes": "assets/img/dish/upes.jpg", "gkd": "assets/img/dish/gkd.jpg", "gki2": "assets/img/dish/gki.jpg", "ragd": "assets/img/dish/ragd.jpg"};
+var PHOTO={"idli": "assets/img/dish/idli.jpg", "gki": "assets/img/dish/gki.jpg", "gpi": "assets/img/dish/gpi.jpg", "vada": "assets/img/dish/vada.jpg", "upma": "assets/img/dish/upma.jpg", "poori": "assets/img/dish/poori.jpg", "bonda": "assets/img/dish/bonda.jpg", "od": "assets/img/dish/od.jpg", "md": "assets/img/dish/md.jpg", "rd": "assets/img/dish/rd.jpg", "pes": "assets/img/dish/pes.jpg", "upes": "assets/img/dish/upes.jpg", "gkd": "assets/img/dish/gkd.jpg", "gki2": "assets/img/dish/gki.jpg", "ragd": "assets/img/dish/ragd.jpg", "sid": "assets/img/dish/sid.jpg", "spi": "assets/img/dish/spi.jpg", "sv": "assets/img/dish/sv.jpg", "pun": "assets/img/dish/pun.jpg", "bajji": "assets/img/dish/bajji.jpg", "pd": "assets/img/dish/pd.jpg", "gkdo": "assets/img/dish/gkdo.jpg", "utt": "assets/img/dish/utt.jpg", "upd": "assets/img/dish/upd.jpg", "opes": "assets/img/dish/opes.jpg", "paneer": "assets/img/dish/paneer.jpg", "cheese": "assets/img/dish/cheese.jpg", "carrot": "assets/img/dish/carrot.jpg", "beet": "assets/img/dish/beet.jpg", "kaju": "assets/img/dish/kaju.jpg", "ordg": "assets/img/dish/ragd.jpg", "upr": "assets/img/dish/ragd.jpg"};
 function initTile(id){var n=(typeof ITEMS!=='undefined'&&ITEMS[id])?ITEMS[id].n:'';return '<text x="50" y="64" text-anchor="middle" font-size="40" fill="#E8C97A" style="font-family:Fraunces,Georgia,serif">'+n.charAt(0)+'</text>'}
 function picSvg(id){if(PHOTO[id])return '<img src="'+PHOTO[id]+'" alt="" loading="lazy">';return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bgLeaf"/>'+(PIC[id]?PIC[id]():initTile(id))+'</svg>'}
 function heroPhotos(){var C=[["Bonda", "\u0c2c\u0c4b\u0c02\u0c21\u0c3e"], ["Ragi Dosa", "\u0c30\u0c3e\u0c17\u0c3f \u0c26\u0c4b\u0c36"], ["Rava Dosa", "\u0c30\u0c35\u0c4d\u0c35 \u0c26\u0c4b\u0c36"], ["Masala Dosa", "\u0c2e\u0c38\u0c3e\u0c32\u0c3e \u0c26\u0c4b\u0c36"], ["Poori", "\u0c2a\u0c42\u0c30\u0c40"]];var h="<div class=\"hs on\"><img src=\"assets/img/bonda.jpg\" alt=\"Bonda\" width=\"640\" height=\"400\"></div><div class=\"hs\"><img src=\"assets/img/ragi-dosa.jpg\" alt=\"Ragi Dosa\" width=\"640\" height=\"400\" loading=\"lazy\"></div><div class=\"hs\"><img src=\"assets/img/rava-dosa.jpg\" alt=\"Rava Dosa\" width=\"640\" height=\"400\" loading=\"lazy\"></div><div class=\"hs\"><img src=\"assets/img/masala-dosa.jpg\" alt=\"Masala Dosa\" width=\"640\" height=\"400\" loading=\"lazy\"></div><div class=\"hs\"><img src=\"assets/img/poori.jpg\" alt=\"Poori\" width=\"640\" height=\"400\" loading=\"lazy\"></div>";
@@ -2696,7 +2696,9 @@ b.addEventListener('click',function(){
 (function(){
 var $=function(s){return document.querySelector(s)};
 var CAT={};MENU.forEach(function(s){s.items.forEach(function(i){CAT[i[0]]=s.c})});
-var SAME={gki2:'gki'};
+var SAME={gki2:'gki',ordg:'ragd',upr:'ragd'};
+var HD={sid:1,spi:1,sv:1,pun:1,bajji:1,pd:1,gkdo:1,utt:1,upd:1,opes:1,paneer:1,cheese:1,carrot:1,beet:1,kaju:1};
+function hdp(id){var k=HD[id]?id:(SAME[id]&&HD[SAME[id]]?SAME[id]:0);return k?'assets/img/hd/'+k+'.jpg':photo(id)}
 function photo(id){return PHOTO[id]||(SAME[id]&&PHOTO[SAME[id]])||''}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var sh=$('#dish'),cur=null,q=1,back=null,timer=null;
@@ -2704,7 +2706,7 @@ function label(){var it=ITEMS[cur];$('#dQ').textContent=q;$('#dAdd').textContent
 function open(id,from){
   if(!ITEMS[id])return;cur=id;q=1;back=from||document.activeElement;
   var it=ITEMS[id],ph=photo(id),d=(typeof ING!=='undefined'&&ING[id])||null;
-  $('#dPic').innerHTML=ph?'<img src="'+ph+'" alt="'+esc(it.n)+'">':picSvg(id)+'<span class="soon">Photo coming soon</span>';
+  $('#dPic').innerHTML=ph?'<img src="'+hdp(id)+'" alt="'+esc(it.n)+'" decoding="async" style="background:#141811 url('+ph+') center/cover">':picSvg(id)+'<span class="soon">Photo coming soon</span>';
   $('#dCat').textContent=CAT[id]||'';$('#dName').textContent=it.n;$('#dTe').textContent=it.t||'';
   var m='<span>'+rs(it.p)+'</span>';
   if(it.b)m+='<span class="g">'+esc(it.b)+'</span>';
