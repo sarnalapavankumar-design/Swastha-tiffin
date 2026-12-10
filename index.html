@@ -267,6 +267,24 @@ code{font:600 15px var(--body);background:var(--bg);border:1px solid var(--line)
 #waSend[hidden]{display:none!important}
 
 #back2[hidden],#back4[hidden]{display:none!important}
+
+.paidok{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:rgba(111,208,140,.15);border:1px solid #6fd08c;color:#6fd08c;font-weight:600}
+.paidok[hidden]{display:none}
+.rcpt{background:#fffdf6;color:#1b2a21;border:1px solid #d9d2b8}
+.rcpt h3{margin:0;font:700 20px var(--display);letter-spacing:.12em;color:#7a5c12;text-align:center}
+.rcpt small{display:block;text-align:center;color:#5d6b62;margin-bottom:8px}
+.rcpt .rr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #cfc7a6;font-size:14px}
+.rcpt .rr span{color:#5d6b62}.rcpt .rr b{text-align:right}
+.rcpt .rtot{font-size:17px}.rcpt .paidst{margin:10px 0 4px;text-align:center;font-weight:700;color:#1d7a3c;letter-spacing:.08em}
+.rcpt .rb{display:flex;gap:8px;margin-top:10px}.rcpt .rb .btn{flex:1;color:#1f5a38;border-color:#1f5a38;background:transparent}
+.rcpt[hidden]{display:none}
+@media print{body.pr>*{display:none!important}body.pr #vDone{display:block!important}body.pr #vDone .top,body.pr #vDone main>*:not(#rcpt){display:none!important}body.pr #rcpt{display:block!important;border:0}body.pr .rb{display:none!important}}
+
+.payask{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface-2,#1c4233);border-top:2px solid var(--gold);padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.payask[hidden]{display:none}
+.payask b{display:block;font:600 20px var(--display);margin-bottom:10px}
+.payask div{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}
+.payask .btn{width:100%}
 </style>
 
 <div id="vMenu">
@@ -377,7 +395,7 @@ code{font:600 15px var(--body);background:var(--bg);border:1px solid var(--line)
   <main class="wrap">
     <button class="back" id="back2" type="button">&larr; Edit my order</button>
     <h2 class="t" id="doneH">Almost done</h2>
-    <p style="margin:0;color:var(--muted)">Order <b id="oid" style="color:var(--gold)"></b> for <span id="oname"></span>. We receive your order when you send it on WhatsApp.</p>
+    <p style="margin:0;color:var(--muted)">Order <b id="oid" style="color:var(--gold)"></b> for <span id="oname"></span>.<span id="oSub"> We receive your order when you send it on WhatsApp.</span></p>
 
         <div class="card trk" id="trk" hidden>
       <div class="trkH"><span id="trkS">Estimated ready in</span><b id="trkT">--</b></div>
@@ -387,6 +405,8 @@ code{font:600 15px var(--body);background:var(--bg);border:1px solid var(--line)
       <p class="hint" id="trkN">This is an estimate. We start cooking once we receive your WhatsApp message.</p>
       <button class="btn ghost center" type="button" id="collected" style="margin-top:8px">I have collected my order</button>
     </div>
+    <div class="paidok" id="paidok" hidden>&#10003; Payment received. Thank you!</div>
+    <div class="card rcpt" id="rcpt" hidden></div>
     <div class="card">
       <div class="step-n" style="margin-top:0"><i>1</i><div><h3>Send your order to us</h3><p>Tap the button, then press Send in WhatsApp. We start cooking once we receive it.</p><a class="btn center" id="waSend" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a><button class="btn ghost center" id="back4" type="button" style="margin-top:8px">&larr; Edit my order or go back</button></div></div>
       <div class="step-n" id="payStep"><i>2</i><div id="payBody"></div></div>
@@ -685,12 +705,13 @@ function validate(){
   if(!$('#whenNow').checked&&!$('#whenLater').checked)return 'Choose when you want your order.';
   return '';
 }
+function rcode(){var c='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='',a=new Uint8Array(4),i;try{crypto.getRandomValues(a)}catch(e){for(i=0;i<4;i++)a[i]=Math.floor(Math.random()*256)}for(i=0;i<4;i++)s+=c.charAt(a[i]%c.length);return s}
 function place(){
   var m=validate();showErr(m);if(m)return;
   var st=status(),later=$('#whenLater').checked,lines=[],id,tot=sub()+fee();
   for(id in cart)lines.push({n:ITEMS[id].n,q:cart[id],a:cart[id]*ITEMS[id].p});
   var arrive=later?+$('#slot').value:st.now+lo();
-  order={id:'SW'+String(Math.floor(1000+Math.random()*9000)),lines:lines,sub:sub(),fee:fee(),tot:tot,
+  order={id:'SW'+rcode(),lines:lines,sub:sub(),fee:fee(),tot:tot,
     name:$('#name').value.trim(),phone:$('#phone').value.replace(/\D/g,''),notes:$('#notes').value.trim(),
     pay:$('#payUpi').checked?'upi':'cod',later:later,arrive:arrive,placed:st.now};
   cust={name:order.name,phone:order.phone};saveCust();try{localStorage.setItem('sw_last',JSON.stringify(cart))}catch(e){}
@@ -2077,7 +2098,7 @@ function saveO(){try{if(order)localStorage.setItem(KEY,JSON.stringify(order));el
 try{var o0=JSON.parse(localStorage.getItem(KEY)||'null');if(o0&&o0.readyAt&&Date.now()<o0.readyAt+90*60000)order=o0;else localStorage.removeItem(KEY)}catch(e){}
 /* history: phone back button and browser back go to the previous screen */
 var _open=openView;
-openView=function(v,np){_open(v);if(!np){try{history.pushState({v:v},'')}catch(e){}}};
+openView=function(v,np){_open(v);if(!np){try{history.pushState({v:v},'')}catch(e){}}try{tick()}catch(e){}};
 try{history.replaceState({v:'vMenu'},'')}catch(e){}
 window.addEventListener('popstate',function(e){
   var v=(e.state&&e.state.v)||'vMenu';
@@ -2103,34 +2124,40 @@ function fire(o){
 }
 function tick(){
   if(!order||!order.readyAt){$('#trkb').hidden=true;return}
-  var n=Date.now(),fbm=!!(order.fb&&order.sent),lv=order.live||'',left=order.readyAt-n,tot=Math.max(1,order.readyAt-order.at),pct=Math.min(100,Math.max(0,(n-order.at)/tot*100)),s,lab1,txt,bt,note=null,done=false;
-  if(fbm){
+  var n=Date.now(),unsent=!!(order.fb&&!order.sent),fbm=!!(order.fb&&order.sent),lv=order.live||'',left=order.readyAt-n,tot=Math.max(1,order.readyAt-order.at),pct=Math.min(100,Math.max(0,(n-order.at)/tot*100)),s,lab1,txt,bt,note=null,done=false;
+  if(unsent){
+    s=0;lab1='Not sent yet';txt='Waiting';bt=order.sendErr?'Not sent. Tap to send on WhatsApp':order.pay==='upi'?'Not sent yet. Tap to finish paying':'Sending your order...';pct=0;
+  }else if(fbm){
     s=(lv==='ready'||lv==='collected')?3:lv==='cooking'?2:1;
     if(lv==='ready'||lv==='collected'){lab1='Your order';txt='Ready for pickup';bt=txt;pct=100;note='Please collect your order from our counter and show order number '+order.id+'.'}
     else if(lv==='cooking'){lab1='Estimated ready in';txt=left>0?fmt(left):'Almost ready';bt=left>0?'Cooking · ready in '+fmt(left):'Almost ready';pct=Math.min(90,Math.max(25,pct));note='We are cooking your order.'}
     else if(lv==='payment_failed'){lab1='Payment';txt='Not found';bt='Payment not found';pct=10;note='We could not find your payment. Please check it, or message us on WhatsApp with order number '+order.id+'.'}
-    else if(lv==='cancelled'){lab1='Order';txt='Cancelled';bt='Cancelled';pct=0;note='Your order was cancelled. Message us on WhatsApp if you have a question.'}
+    else if(lv==='cancelled'){lab1='Order';txt='Cancelled';bt='Cancelled';pct=0;note='Your order was cancelled. Message us on WhatsApp if you have a question.';done=true}
     else if(lv==='payment_check'){lab1='Status';txt='Checking payment';bt='Checking your payment';pct=12;note='Our team is checking your payment. This usually takes a minute or two.'}
     else{lab1='Status';txt='Order received';bt='Order received';pct=15;note='Our kitchen has your order.'}
     if(lv==='collected'){txt='Collected';bt='Collected. Thank you!';note='Thank you! See you again soon.';done=true}
   }else{
     s=stage(order,n);txt=s===3?'Ready for pickup':fmt(left);lab1=s===3?'Your order':'Estimated ready in';
     bt=s===3?'Ready for pickup':(s===2?'Cooking · ready in ':'Ready in ')+fmt(left);
-    if(s===3)note='Please collect your order from our counter and show order number '+order.id+'.';
+    note=s===3?'Please collect your order from our counter and show order number '+order.id+'.':'This is an estimate. We start cooking once we receive your WhatsApp message.';
   }
   $('#tbId').textContent=order.id;$('#tbT').textContent=bt;
   $('#trkb').hidden=$('#vMenu').hidden||done;
   var tr=$('#trk');
   if(tr&&!$('#vDone').hidden){
-    tr.hidden=false;tr.classList.toggle('ready',s===3&&!done);
-    $('#trkS').textContent=lab1;$('#trkT').textContent=txt;$('#trkT').style.fontSize=txt.length>9?'22px':'';$('#trkB').style.width=pct+'%';
-    ['g1','g2','g3'].forEach(function(id,i){$('#'+id).classList.toggle('on',i+1===s)});
-    if(note)$('#trkN').textContent=note;
+    tr.hidden=unsent;
+    if(!unsent){
+      tr.classList.toggle('ready',s===3&&!done);
+      $('#trkS').textContent=lab1;$('#trkT').textContent=txt;$('#trkT').style.fontSize=txt.length>9?'22px':'';$('#trkB').style.width=pct+'%';
+      ['g1','g2','g3'].forEach(function(id,i){$('#'+id).classList.toggle('on',i+1===s)});
+      if(note)$('#trkN').textContent=note;
+      var cb=$('#collected');if(cb)cb.hidden=false;
+    }
   }
-  var fireNow=fbm?(lv==='ready'):(s===3);
+  var fireNow=unsent?false:(fbm?(lv==='ready'):(s===3));
   if(fireNow&&!order.fired){order.fired=true;saveO();fire(order)}
 }
-setInterval(tick,1000);tick();
+window.__tick=tick;setInterval(tick,1000);tick();
 var _pd=paintDone;paintDone=function(){_pd();tick()};
 var _place=place;
 place=function(){
@@ -2147,8 +2174,8 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(/^(back1|back2|back3|back4|trackBtn)$/.test(t.id))e.stopPropagation();
   if(t.id==='back2'||t.id==='back4'){paintCheck();openView('vCheck')}
-  else if(t.id==='back3'){cart={};save();paintMenu();history.length>1&&history.state&&history.state.v==='vDone'?history.back():openView('vMenu',true)}
-  else if(t.id==='back1'){if(history.state&&history.state.v==='vCheck')history.back();else openView('vMenu',true)}
+  else if(t.id==='back3'){cart={};save();openView('vMenu')}
+  else if(t.id==='back1'){openView('vMenu')}
   else if(t.id==='trackBtn'){paintDone();openView('vDone')}
   else if(t.id==='collected'){order=null;saveO();$('#trk').hidden=true;$('#trkb').hidden=true}
   else if(t.id==='notifyBtn'){
@@ -2188,6 +2215,34 @@ function whenFB(f){if(fbOn())f();else window.addEventListener('fbready',f,{once:
 function persist(){try{if(order)localStorage.setItem('sv_order',JSON.stringify(order))}catch(e){}}
 function rid(){var a=new Uint8Array(16),s='',i;try{crypto.getRandomValues(a)}catch(e){for(i=0;i<16;i++)a[i]=Math.floor(Math.random()*256)}for(i=0;i<16;i++)s+=(a[i]%36).toString(36);return 'o'+s}
 function payload(o,st){return {code:o.id,name:o.name,phone:o.phone,lines:o.lines,notes:o.notes||'',tot:o.tot,pay:o.pay,later:!!o.later,arriveLabel:o.later?lab(o.arrive):'As soon as ready',readyAtMs:o.readyAt||0,status:st,clientAt:Date.now()}}
+
+function chime(){try{var A=window.AudioContext||window.webkitAudioContext,c=new A(),n=[659.25,783.99,1046.5],i;for(i=0;i<3;i++){var q=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.18;q.type='sine';q.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.5);q.frequency.value=n[i];q.start(t);q.stop(t+.55)}}catch(e){}}
+function when(ms){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms))}
+function rtext(o){var t='*Swastha Tiffins*\nGunadala, Vijayawada\nReceipt '+o.id+'\n'+when(o.paidAt||o.at)+'\n\n';o.lines.forEach(function(l){t+=l.q+' x '+l.n+'  '+rs(l.a)+'\n'});t+='\n*Total '+rs(o.tot)+'*\nPaid by '+(o.pay==='upi'?'UPI':'cash')+'\nThank you!';return t}
+function paintReceipt(){
+  var r=$('#rcpt'),pk=$('#paidok');if(!r)return;
+  var o=order,ok=!!(o&&o.fb&&o.sent&&((o.pay==='upi'&&['cooking','ready','collected'].indexOf(o.live)>-1)||(o.pay==='cod'&&o.live==='collected')));
+  r.hidden=!ok;if(pk)pk.hidden=!(ok&&o.pay==='upi');
+  if(!ok)return;
+  var rows=o.lines.map(function(l){return '<div class="rr"><span>'+l.q+' × '+l.n+'</span><b>'+rs(l.a)+'</b></div>'}).join('');
+  r.innerHTML='<h3>SWASTHA TIFFINS</h3><small>Gunadala, Vijayawada</small>'+
+   '<div class="rr"><span>Receipt no.</span><b>'+o.id+'</b></div><div class="rr"><span>Date</span><b>'+when(o.paidAt||o.at)+'</b></div><div class="rr"><span>Name</span><b>'+o.name.replace(/[<>&]/g,'')+'</b></div>'+rows+
+   '<div class="rr rtot"><span>Total</span><b>'+rs(o.tot)+'</b></div><div class="rr"><span>Payment</span><b>'+(o.pay==='upi'?'UPI':'Cash')+'</b></div>'+
+   '<p class="paidst">&#10003; PAID</p><small>Thank you for choosing Swastha Tiffins.</small>'+
+   '<div class="rb"><button type="button" class="btn" id="rShare">Share receipt</button><button type="button" class="btn" id="rPrint">Print or save PDF</button></div>';
+}
+function onPaid(){
+  if(!order||order.pay!=='upi'||order.chimed)return;
+  order.chimed=true;order.paidAt=Date.now();chime();
+  try{if(order.notify&&'Notification' in window&&Notification.permission==='granted')new Notification('Payment received',{body:'Thank you! Order '+order.id+' is now being prepared.'})}catch(e){}
+}
+
+var payTapped=false;
+function askPaid(){var d=$('#payAsk');if(!d){d=document.createElement('div');d.id='payAsk';d.className='payask';d.innerHTML='<b>Did your payment go through?</b><div><button type="button" class="btn" id="payYes">Yes, I have paid</button><button type="button" class="btn ghost" id="payNo">Not yet</button></div>';document.body.appendChild(d)}d.hidden=false}
+function hideAsk(){var d=$('#payAsk');if(d)d.hidden=true}
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&/^(upi|tez|phonepe|paytmmp):/i.test(a.getAttribute('href')||'')&&order&&order.fb&&!order.sent)payTapped=true},true);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&payTapped&&order&&order.fb&&!order.sent&&!order.sending){payTapped=false;askPaid()}});
+window.addEventListener('pageshow',function(){if(payTapped&&order&&order.fb&&!order.sent&&!order.sending){payTapped=false;askPaid()}});
 var unsub=null,wid=null;
 function stopWatch(){try{if(unsub)unsub()}catch(e){}unsub=null;wid=null}
 function startWatch(){
@@ -2195,7 +2250,7 @@ function startWatch(){
   stopWatch();wid=order.fid;var id=wid;
   unsub=FB.watch(id,function(d){
     if(!order||order.fid!==id||!d||!d.status)return;
-    if(d.status!==order.live){order.live=d.status;persist();paintFb()}
+    if(d.status!==order.live){var wasPay=order.live==='payment_check';order.live=d.status;if(wasPay&&['cooking','ready','collected'].indexOf(d.status)>-1)onPaid();persist();paintFb()}
     if(d.status==='collected'||d.status==='cancelled')stopWatch();
   });
 }
@@ -2204,7 +2259,8 @@ function sendOrder(){
   var o=order,st=o.pay==='cod'?'new':'payment_check';
   o.sending=true;o.sendErr=false;paintFb();
   FB.create(o.fid,payload(o,st)).then(function(){
-    o.sent=true;o.sending=false;o.live=st;persist();
+    o.sent=true;o.sending=false;o.live=st;persist();hideAsk();
+    cart={};save();paintMenu();
     if(order===o){startWatch();paintFb()}
   }).catch(function(e){
     o.sending=false;o.sendErr=true;persist();console.warn(e);
@@ -2235,6 +2291,9 @@ function paintFb(){
   if(b){if(order.sent){b.textContent='Marked as paid';b.disabled=true}else if(order.sending){b.textContent='Sending...';b.disabled=true}else{b.textContent='I have paid';b.disabled=false}}
   var pm=$('#paidMsg');if(pm)pm.hidden=true;
   ['back2','back4'].forEach(function(id){var x=$('#'+id);if(x)x.hidden=!!order.sent});
+  var os=$('#oSub');if(os)os.hidden=true;
+  paintReceipt();
+  try{window.__tick&&window.__tick()}catch(e){}
 }
 var _pd2=paintDone;paintDone=function(){_pd2();paintFb()};
 var _p2=place;
@@ -2248,8 +2307,13 @@ place=function(){
 document.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(t.id==='paidBtn'&&order&&order.fb){e.stopPropagation();e.preventDefault();order.paid=true;paid=true;sendOrder()}
+  else if(t.id==='payYes'&&order&&order.fb){order.paid=true;paid=true;hideAsk();sendOrder()}
+  else if(t.id==='payNo')hideAsk();
   else if(t.id==='newOrder'||t.id==='collected')stopWatch();
+  else if(t.id==='rShare'&&order){var tx=rtext(order);if(navigator.share){navigator.share({title:'Swastha Tiffins receipt',text:tx}).catch(function(){})}else window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank')}
+  else if(t.id==='rPrint'){document.body.classList.add('pr');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('pr')},500)},50)}
 },true);
+if(order&&order.fb&&!order.sent&&Date.now()-order.at>30*60000){order=null;try{localStorage.removeItem('sv_order')}catch(e){}}
 if(order&&order.fb&&order.sent)whenFB(startWatch);
 })();
 </script>
