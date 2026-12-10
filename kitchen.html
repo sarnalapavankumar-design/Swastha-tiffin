@@ -48,6 +48,7 @@ header small{color:var(--muted)}
 .hint{color:var(--muted);font-size:13px}
 .empty{color:var(--muted);text-align:center;padding:50px 0}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block}.dot.on{background:var(--ok)}
+:root{--bg:#14100D;--surface:#1D1713;--surface2:#2A221C;--line:#3A2F27;--gold:#E3A73F;--fg:#F5EEE3;--muted:#BCAE9C}
 </style>
 </head>
 <body>
@@ -90,7 +91,10 @@ else if(window.SW_FB&&window.SW_FB.projectId){
       watch:function(cb,err){
         var q=S.query(S.collection(db,'orders'),S.orderBy('createdAt','desc'),S.limit(200));
         return S.onSnapshot(q,function(s){cb(s.docs.map(function(d){var x=d.data();x._id=d.id;if(x.createdAt&&x.createdAt.toMillis)x.createdAt=x.createdAt.toMillis();return x}),s.metadata.fromCache)},err)},
-      setStatus:function(id,st){return S.updateDoc(S.doc(db,'orders',id),{status:st,updatedAt:S.serverTimestamp()})}};
+      setStatus:function(id,st){return S.updateDoc(S.doc(db,'orders',id),{status:st,updatedAt:S.serverTimestamp()})},
+      watchMsgs:function(cb,err){var q=S.query(S.collection(db,'messages'),S.orderBy('createdAt','desc'),S.limit(100));
+        return S.onSnapshot(q,function(s){cb(s.docs.map(function(d){var x=d.data();x._id=d.id;if(x.createdAt&&x.createdAt.toMillis)x.createdAt=x.createdAt.toMillis();return x}))},err)},
+      closeMsg:function(id){return S.updateDoc(S.doc(db,'messages',id),{status:'done'})}};
     window.dispatchEvent(new Event('kbready'));
   }catch(e){console.warn(e);window.dispatchEvent(new Event('kbfail'))}
 }else window.dispatchEvent(new Event('kbfail'));
@@ -101,6 +105,7 @@ var $=function(s){return document.querySelector(s)};
 var orders=[],filter='action',unsub=null,seen=null,soundOn=true,ac=null,armed={};
 var GROUPS={action:['payment_check','new'],cooking:['cooking'],ready:['ready'],done:['collected','payment_failed','cancelled']};
 var NAMES={action:'To do',cooking:'Cooking',ready:'Ready',done:'Done'};
+var msgs=[],munsub=null,mseen=null;
 var STAT={payment_check:'Check payment',new:'New order',cooking:'Cooking',ready:'Ready',collected:'Collected',payment_failed:'Payment not found',cancelled:'Cancelled'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function rs(n){return '₹'+n}
@@ -116,7 +121,9 @@ function beep(){
 function inGroup(o,g){return GROUPS[g].indexOf(o.status)>-1}
 function render(){
   var counts={};Object.keys(GROUPS).forEach(function(g){counts[g]=orders.filter(function(o){return inGroup(o,g)&&(g!=='done'||Date.now()-ms(o)<86400000)}).length});
-  $('#chips').innerHTML=Object.keys(GROUPS).map(function(g){return '<button type="button" class="chip'+(g===filter?' on':'')+'" data-f="'+g+'">'+NAMES[g]+(counts[g]&&g!=='done'?'<i>'+counts[g]+'</i>':'')+'</button>'}).join('');
+  var mnew=msgs.filter(function(m){return m.status!=='done'}).length;
+  $('#chips').innerHTML=Object.keys(GROUPS).map(function(g){return '<button type="button" class="chip'+(g===filter?' on':'')+'" data-f="'+g+'">'+NAMES[g]+(counts[g]&&g!=='done'?'<i>'+counts[g]+'</i>':'')+'</button>'}).join('')+(KB.watchMsgs?'<button type="button" class="chip'+(filter==='msgs'?' on':'')+'" data-f="msgs">Messages'+(mnew?'<i>'+mnew+'</i>':'')+'</button>':'');
+  if(filter==='msgs'){var ml=msgs.slice().sort(function(a,b){return (a.status==='done')-(b.status==='done')||ms(b)-ms(a)});$('#none').hidden=ml.length>0;$('#none').textContent=ml.length?'':'No messages yet.';$('#grid').innerHTML=ml.map(mcard).join('');return}
   var list=orders.filter(function(o){return inGroup(o,filter)&&(filter!=='done'||Date.now()-ms(o)<86400000)});
   if(filter!=='done')list.sort(function(a,b){return ms(a)-ms(b)});
   $('#none').hidden=list.length>0;$('#none').textContent=list.length?'':'Nothing here right now.';
@@ -138,6 +145,10 @@ function card(o){
    '<ul class="lines">'+lines+'</ul>'+(o.notes?'<div class="note">Note: '+esc(o.notes)+'</div>':'')+
    '<div class="tot"><span>Total</span><span>'+rs(o.tot)+'</span></div>'+(a?'<div class="acts">'+a+'</div>':'')+'</article>';
 }
+function mcard(m){var id=esc(m._id),wa='https://wa.me/91'+esc(m.phone);
+  return '<article class="card"><div class="top"><span class="code">'+esc(m.topic||'Message')+'</span><span class="tag">'+(m.status==='done'?'Done':'New')+'</span><span class="ago">'+ago(ms(m))+'</span></div>'+
+   '<div class="who">'+esc(m.name)+' <a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a><a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+(m.email?'<div><a href="mailto:'+esc(m.email)+'">'+esc(m.email)+'</a></div>':'')+
+   '<div class="note" style="white-space:pre-wrap">'+esc(m.message)+'</div>'+(m.status!=='done'?'<div class="acts"><button type="button" class="btn ok fill" data-msg="'+id+'">Mark as replied</button></div>':'')+'</article>'}
 function onOrders(list,fromCache){
   var first=seen===null;
   if(first)seen={};
@@ -149,6 +160,7 @@ function onOrders(list,fromCache){
 }
 function start(){
   if(unsub)return;seen=null;
+  if(KB.watchMsgs&&!munsub){mseen=null;munsub=KB.watchMsgs(function(l){var first=mseen===null,fresh=false;if(first)mseen={};l.forEach(function(m){if(!mseen[m._id]){mseen[m._id]=1;if(!first&&m.status!=='done')fresh=true}});msgs=l;render();if(fresh)beep()},function(e){console.warn(e)})}
   unsub=KB.watch(onOrders,function(e){
     var m=e&&e.code==='permission-denied'?'This login is not allowed to view orders. Sign in with the kitchen account.':'Could not load orders. Check your internet.';
     $('#berr').hidden=false;$('#berr').textContent=m;$('#dot').className='dot';$('#connT').textContent='Not connected';
@@ -156,7 +168,7 @@ function start(){
 }
 function show(user){
   $('#login').hidden=!!user;$('#board').hidden=!user;$('#out').hidden=!user;$('#snd').hidden=!user;$('#conn').hidden=!user;
-  if(user)start();else{if(unsub){try{unsub()}catch(e){}unsub=null}orders=[];}
+  if(user)start();else{if(unsub){try{unsub()}catch(e){}unsub=null}if(munsub){try{munsub()}catch(e){}munsub=null}orders=[];msgs=[];}
 }
 function ready(){
   KB.onAuth(function(u){show(u)});
@@ -170,6 +182,7 @@ function ready(){
 }
 document.addEventListener('click',function(e){
   var c=e.target.closest('.chip');if(c){filter=c.getAttribute('data-f');render();return}
+  var mb=e.target.closest('button[data-msg]');if(mb){mb.disabled=true;KB.closeMsg(mb.getAttribute('data-msg')).catch(function(){mb.disabled=false;$('#berr').hidden=false;$('#berr').textContent='Could not update. Check your internet and try again.'});return}
   var b=e.target.closest('button[data-st]');if(!b)return;
   var id=b.getAttribute('data-id'),st=b.getAttribute('data-st');
   if(b.getAttribute('data-c')&&armed[id+st]!==true){armed[id+st]=true;b.textContent='Tap again to confirm';setTimeout(function(){armed[id+st]=false;if(b.isConnected)render()},4000);return}
