@@ -256,6 +256,8 @@ code{font:600 15px var(--body);background:var(--bg);border:1px solid var(--line)
 @media (prefers-reduced-motion:reduce){.trk.ready{animation:none}}
 
 .upibox .btn{width:auto;flex:none;padding:9px 20px}.upibox b{word-break:normal;overflow-wrap:anywhere}
+
+.alt{margin-top:10px}.alt summary{cursor:pointer;color:var(--gold);font-size:14px;padding:6px 0}
 </style>
 
 <div id="vMenu">
@@ -1929,12 +1931,23 @@ function paintDone(){
   $('#waSend').href=waLink(false);
   var b='';
   if(o.pay==='upi'){
-    b='<h3>Pay '+rs(o.tot)+' by UPI</h3>'+
-      (isPhone()?'<div class="row2"><a class="btn center" href="'+upiLink()+'">Pay with any UPI app</a></div><div class="row3"><a class="btn ghost center" href="tez://upi/pay?'+upiQs()+'">Google Pay</a><a class="btn ghost center" href="phonepe://pay?'+upiQs()+'">PhonePe</a><a class="btn ghost center" href="paytmmp://pay?'+upiQs()+'">Paytm</a></div>':'<p class="hint">You are on a computer. Scan the code below with the UPI app on your phone, or open this page on your phone to pay in one tap.</p>')+
-      '<div class="upiqr" id="upiQr" aria-label="UPI QR code"></div><p class="hint" style="text-align:center">Scan with any UPI app</p>'+
+    var ph=isPhone(),qs=upiQs();
+    var manual='<div class="upiqr" id="upiQr" aria-label="UPI QR code"></div><p class="hint" style="text-align:center">Scan with any UPI app</p>'+
       '<div class="upibox"><div><small>UPI ID</small><b id="upiTxt">'+CFG.upiId+'</b></div><button class="btn ghost center" type="button" id="copyUpi">Copy</button></div>'+
       '<div class="upibox"><div><small>Amount</small><b>'+rs(o.tot)+'</b></div><button class="btn ghost center" type="button" id="copyAmt">Copy</button></div>'+
-      '<p class="hint">If your app says it cannot pay or the payment is declined, copy the UPI ID and amount above and pay by hand, then write <b>'+o.id+'</b> in the note.</p>'+
+      '<p class="hint">If your app says it cannot pay or the payment is declined, copy the UPI ID and amount above and pay by hand, then write <b>'+o.id+'</b> in the note.</p>';
+    b='<h3>Pay '+rs(o.tot)+' by UPI</h3>'+
+      (ph?'<p class="hint">Tap your payment app. The amount and your order number are filled in for you.</p>'+
+        '<div class="row2"><a class="btn center" href="'+upiLink()+'">Pay '+rs(o.tot)+' now</a></div>'+
+        '<div class="row3"><a class="btn ghost center" href="tez://upi/pay?'+qs+'">Google Pay</a><a class="btn ghost center" href="phonepe://pay?'+qs+'">PhonePe</a><a class="btn ghost center" href="paytmmp://pay?'+qs+'">Paytm</a></div>'+
+        '<p class="hint">The first button opens a list of every UPI app on your phone, such as WhatsApp Pay, BHIM and your bank app. When you are done, come back here and tap I have paid.</p>'+
+        '<details class="alt"><summary>Show QR code or pay by hand</summary>'+manual+'</details>'
+      :'<p class="hint">You are on a computer, which cannot open payment apps. Scan the code with the UPI app on your phone, or open this page on your phone to pay in one tap.</p>'+
+        '<div class="upiqr" id="upiQr" aria-label="UPI QR code"></div><p class="hint" style="text-align:center">Scan with Google Pay, PhonePe, Paytm, WhatsApp or any UPI app</p>'+
+        '<details class="alt"><summary>Pay by hand instead</summary>'+
+        '<div class="upibox"><div><small>UPI ID</small><b id="upiTxt">'+CFG.upiId+'</b></div><button class="btn ghost center" type="button" id="copyUpi">Copy</button></div>'+
+        '<div class="upibox"><div><small>Amount</small><b>'+rs(o.tot)+'</b></div><button class="btn ghost center" type="button" id="copyAmt">Copy</button></div>'+
+        '<p class="hint">Write <b>'+o.id+'</b> in the payment note.</p></details>')+
       '<div class="row2"><button class="btn ghost center" type="button" id="paidBtn">I have paid</button></div><p id="paidMsg" class="hint" hidden>Thank you. Send the order again on WhatsApp so we can match your payment.</p>';
   }else{
     b='<h3>Pay '+rs(o.tot)+' in cash</h3><p>You pay at the counter when you collect your tiffin. Show order number <b>'+o.id+'</b>.</p>';
