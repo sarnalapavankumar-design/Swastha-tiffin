@@ -1,0 +1,84 @@
+/* Swastha Tiffins — shared site behaviour: header, mobile menu, reveal on scroll, open hours, video */
+(function(){
+  var d=document,root=d.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* header: solid after scrolling, hides on scroll down, shows on scroll up */
+  var hdr=d.querySelector('.hdr'),last=0,ticking=false;
+  function onScroll(){
+    var y=window.scrollY||0;
+    if(hdr){
+      hdr.classList.toggle('solid',y>40||hdr.hasAttribute('data-solid'));
+      if(!root.classList.contains('navOpen'))hdr.classList.toggle('hide',y>last&&y>400);
+    }
+    var wa=d.querySelector('.wa');if(wa)wa.classList.toggle('show',y>window.innerHeight*.6||!d.querySelector('.hero'));
+    last=y;ticking=false;
+    parallax(y);
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+  /* mobile menu */
+  var mb=d.querySelector('.menuBtn');
+  function setNav(open){root.classList.toggle('navOpen',open);if(mb)mb.setAttribute('aria-expanded',open?'true':'false');d.body.style.overflow=open?'hidden':''}
+  if(mb)mb.addEventListener('click',function(){setNav(!root.classList.contains('navOpen'))});
+  d.querySelectorAll('.drawer a').forEach(function(a){a.addEventListener('click',function(){setNav(false)})});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('navOpen'))setNav(false)});
+
+  /* reveal on scroll */
+  var rv=d.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('in')});
+
+  /* gentle parallax for marked images */
+  var px=[].slice.call(d.querySelectorAll('[data-px]'));
+  function parallax(){
+    if(reduce||!px.length)return;
+    var h=window.innerHeight;
+    px.forEach(function(el){var r=el.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var p=(r.top+r.height/2-h/2)/h;el.style.transform='translate3d(0,'+(p*-8)+'%,0)'});
+  }
+  onScroll();
+
+  /* open hours, Indian Standard Time, 5:00 AM to 1:00 PM */
+  function ist(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var h=+p.hour;if(h===24)h=0;return h*60+ +p.minute}
+  d.querySelectorAll('[data-status]').forEach(function(el){
+    try{
+      var m=ist(),open=m>=300&&m<780,t=el.querySelector('span');
+      el.classList.toggle('closed',!open);
+      if(t)t.textContent=open?'Open now · until 1:00 PM':(m<300?'Opens today at 5:00 AM':'Closed · opens tomorrow 5:00 AM');
+    }catch(e){}
+  });
+
+  /* rail arrows */
+  d.querySelectorAll('[data-rail]').forEach(function(nav){
+    var rail=d.getElementById(nav.getAttribute('data-rail'));if(!rail)return;
+    nav.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var w=rail.firstElementChild?rail.firstElementChild.getBoundingClientRect().width+22:300;rail.scrollBy({left:(b.dataset.dir==='prev'?-1:1)*w,behavior:reduce?'auto':'smooth'})})});
+    rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*300,behavior:'smooth'})}});
+  });
+
+  /* hero video: phone version on narrow screens, pause control, still image when motion is reduced or data saver is on */
+  var v=d.querySelector('.hero video');
+  if(v){
+    var save=navigator.connection&&navigator.connection.saveData;
+    var small=window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+    var src=small?v.getAttribute('data-src-m'):v.getAttribute('data-src');
+    if(small&&v.getAttribute('data-poster-m'))v.poster=v.getAttribute('data-poster-m');
+    var btn=d.querySelector('.vidBtn');
+    function icon(p){if(btn){btn.innerHTML=p?'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>':'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/></svg>';btn.setAttribute('aria-label',p?'Play background video':'Pause background video')}}
+    if(reduce||save){icon(true)}
+    else{v.src=src;v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){icon(true)});icon(false)}
+    if(btn)btn.addEventListener('click',function(){if(!v.src)v.src=src;if(v.paused){v.play();icon(false)}else{v.pause();icon(true)}});
+    d.addEventListener('visibilitychange',function(){if(d.hidden)v.pause();else if(v.src&&btn&&btn.getAttribute('aria-label')==='Pause background video')v.play()});
+  }
+
+  /* year */
+  d.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear()});
+
+  /* install button (Android Chrome) */
+  var ib=d.getElementById('installBtn'),ev=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(ib)ib.hidden=false});
+  if(ib)ib.addEventListener('click',function(){if(!ev)return;ev.prompt();ev=null;ib.hidden=true});
+
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
