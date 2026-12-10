@@ -50,11 +50,35 @@
     }catch(e){}
   });
 
-  /* rail arrows */
+  /* signature carousel: arrows loop round, dots, gentle autoplay that pauses on hover, touch or focus */
   d.querySelectorAll('[data-rail]').forEach(function(nav){
     var rail=d.getElementById(nav.getAttribute('data-rail'));if(!rail)return;
-    nav.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var w=rail.firstElementChild?rail.firstElementChild.getBoundingClientRect().width+22:300;rail.scrollBy({left:(b.dataset.dir==='prev'?-1:1)*w,behavior:reduce?'auto':'smooth'})})});
-    rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*300,behavior:'smooth'})}});
+    var cards=[].slice.call(rail.children),dots=d.querySelector('[data-dots="'+rail.id+'"]'),timer=null,paused=false;
+    function step(){var c=cards[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||22):300}
+    function max(){return Math.max(0,rail.scrollWidth-rail.clientWidth-2)}
+    function idx(){return Math.round(rail.scrollLeft/step())}
+    function pages(){return Math.round(max()/step())+1}
+    function go(dir){
+      var m=max(),x;
+      if(dir>0)x=rail.scrollLeft>=m-4?0:Math.min(m,rail.scrollLeft+step());
+      else x=rail.scrollLeft<=4?m:Math.max(0,rail.scrollLeft-step());
+      rail.scrollTo({left:x,behavior:reduce?'auto':'smooth'});
+    }
+    function paintDots(){
+      if(!dots)return;var n=pages(),i=Math.min(n-1,idx());
+      if(dots.children.length!==n){dots.innerHTML=new Array(n+1).join('<i></i>')}
+      [].forEach.call(dots.children,function(el,k){el.classList.toggle('on',k===i)});
+    }
+    nav.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.dir==='prev'?-1:1);restart()})});
+    rail.addEventListener('scroll',function(){requestAnimationFrame(paintDots)},{passive:true});
+    rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1);restart()}});
+    function start(){if(reduce||timer)return;timer=setInterval(function(){if(!paused&&!d.hidden&&max()>0)go(1)},5000)}
+    function restart(){clearInterval(timer);timer=null;start()}
+    ['mouseenter','focusin','touchstart'].forEach(function(ev){rail.addEventListener(ev,function(){paused=true},{passive:true})});
+    ['mouseleave','focusout'].forEach(function(ev){rail.addEventListener(ev,function(){paused=false})});
+    rail.addEventListener('touchend',function(){setTimeout(function(){paused=false},4000)},{passive:true});
+    window.addEventListener('resize',paintDots);paintDots();
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else{clearInterval(timer);timer=null}})}).observe(rail)}else start();
   });
 
   /* hero video: phone version on narrow screens, pause control, still image when motion is reduced or data saver is on */
