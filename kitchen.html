@@ -49,6 +49,7 @@ header small{color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:50px 0}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block}.dot.on{background:var(--ok)}
 :root{--bg:#14100D;--surface:#1D1713;--surface2:#2A221C;--line:#3A2F27;--gold:#E3A73F;--fg:#F5EEE3;--muted:#BCAE9C}
+.pcheck{margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(239,122,110,.15);border:1px solid rgba(239,122,110,.6);color:#FFC9C2;font-weight:700;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -131,6 +132,8 @@ function render(){
   document.title=(counts.action?'('+counts.action+') ':'')+'Swastha Kitchen';
 }
 function btn(id,st,label,cls,confirm){return '<button type="button" class="btn '+cls+'" data-id="'+id+'" data-st="'+st+'"'+(confirm?' data-c="1"':'')+'>'+label+'</button>'}
+var PRICE={"Idly (4)": 40, "Sambar Idly (2)": 35, "Ghee Karam Idly (4)": 50, "Ghee Karam Idly (2)": 30, "Special Idly": 50, "Vada (4)": 40, "Sambar Vada (2)": 35, "Poori (2)": 40, "Punugulu": 40, "Bajji": 40, "Upma": 30, "Plain Dosa": 40, "Onion Dosa": 50, "Masala Dosa": 50, "Rava Dosa": 50, "Ghee Karam Dosa": 50, "Upma Dosa": 50, "Uttapam": 50, "Egg Dosa": 50, "Paneer Dosa": 60, "Cheese Dosa": 60, "Carrot Dosa": 60, "Beetroot Dosa": 60, "Kaju Dosa": 100, "Pesarattu": 40, "Onion Pesarattu": 50, "Upma Pesarattu": 50, "Ragi Idly (3)": 50, "Ragi Dosa": 40, "Onion Ragi Dosa": 50, "Upma Ragi Dosa": 50};
+function priceIssue(o){var exp=0,bad=false;(o.lines||[]).forEach(function(l){var p=PRICE[l.n];if(p==null){bad=true;return}var a=p*(+l.q||0);exp+=a;if(+l.a!==a)bad=true});if(exp!==+o.tot)bad=true;return bad?exp:null}
 function card(o){
   var upi=o.pay==='upi',id=esc(o._id),a='';
   if(o.status==='payment_check')a=btn(id,'cooking','Payment received','ok fill')+btn(id,'payment_failed','Payment not found','bad',1);
@@ -142,7 +145,7 @@ function card(o){
   return '<article class="card" data-card="'+id+'"><div class="top"><span class="code">'+esc(o.code)+'</span><span class="tag">'+esc(STAT[o.status]||o.status)+'</span><span class="ago">'+ago(ms(o))+'</span></div>'+
    '<div class="who">'+esc(o.name)+' <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a><a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
    '<div><span class="tag '+(upi?'upi':'cash')+'">'+(upi?'UPI: check '+rs(o.tot)+' for '+esc(o.code):'Cash at pickup')+'</span> <span class="tag">'+esc(o.arriveLabel||'')+'</span></div>'+
-   '<ul class="lines">'+lines+'</ul>'+(o.notes?'<div class="note">Note: '+esc(o.notes)+'</div>':'')+
+   (function(){var e=priceIssue(o);return e==null?'':'<div class="pcheck">&#9888; Price check: menu prices add up to '+rs(e)+', but this order says '+rs(o.tot)+'. Check before accepting.</div>'})()+'<ul class="lines">'+lines+'</ul>'+(o.notes?'<div class="note">Note: '+esc(o.notes)+'</div>':'')+
    '<div class="tot"><span>Total</span><span>'+rs(o.tot)+'</span></div>'+(a?'<div class="acts">'+a+'</div>':'')+'</article>';
 }
 function mcard(m){var id=esc(m._id),wa='https://wa.me/91'+esc(m.phone);

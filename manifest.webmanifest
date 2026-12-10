@@ -3,8 +3,8 @@
   "short_name": "Swastha",
   "description": "Order ahead and pick up homemade tiffins in Gunadala, Vijayawada.",
   "lang": "en",
-  "start_url": "./order.html?source=app",
-  "scope": "./",
+  "start_url": "/order?source=app",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#14100D",
@@ -12,7 +12,7 @@
   "categories": [
     "food"
   ],
-  "id": "./",
+  "id": "/",
   "icons": [
     {
       "src": "icon-192.png",
