@@ -214,6 +214,29 @@ code{font:600 15px var(--body);background:var(--bg);border:1px solid var(--line)
 .pc h3{font:600 20px var(--display);margin:0 0 4px}.pc p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .greet{font-size:13px;color:var(--gold);letter-spacing:.04em;margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){.heroPic .hs.on img{animation:none}}
+
+/* responsive: tablet and laptop layouts */
+@media(min-width:700px){
+  #vMenu .wrap,.bar .in{max-width:900px}
+  #vCheck .wrap,#vDone .wrap{max-width:640px}
+  .sec .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+  .hero h1{font-size:clamp(40px,5vw,56px)}
+  .pg{gap:14px}
+}
+@media(min-width:1000px){
+  #vMenu .wrap,.bar .in{max-width:1180px}
+  main.wrap#mainMenu,#vMenu main.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-items:center}
+  #vMenu main.wrap>*{grid-column:1/-1}
+  #vMenu main.wrap>.hero{grid-column:1;grid-row:1}
+  #vMenu main.wrap>.heroPic{grid-column:2;grid-row:1;margin:22px 0 6px}
+  .hero p{max-width:46ch}
+  .tabs{justify-content:flex-start}
+  .hc{padding:18px 8px}.hc b{font-size:28px}.hc span{font-size:13px}
+}
+@media(min-width:1500px){
+  #vMenu .wrap,.bar .in{max-width:1320px}
+  .sec .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 
 <div id="vMenu">
