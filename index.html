@@ -263,6 +263,10 @@ code{font:600 15px var(--body);background:var(--bg);border:1px solid var(--line)
 .unl b{font:600 20px var(--display)}.unl small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.unl .pr{font:700 26px var(--display);color:var(--gold);white-space:nowrap}
 
 .contact p{margin:10px 0 0;font-size:14px;line-height:1.5}.contact a{color:var(--gold);font-weight:600;overflow-wrap:anywhere}
+
+#waSend[hidden]{display:none!important}
+
+#back2[hidden],#back4[hidden]{display:none!important}
 </style>
 
 <div id="vMenu">
@@ -2099,18 +2103,32 @@ function fire(o){
 }
 function tick(){
   if(!order||!order.readyAt){$('#trkb').hidden=true;return}
-  var n=Date.now(),s=stage(order,n),left=order.readyAt-n,tot=order.readyAt-order.at,pct=Math.min(100,Math.max(0,(n-order.at)/tot*100));
-  var txt=s===3?'Ready for pickup':fmt(left);
-  $('#tbId').textContent=order.id;$('#tbT').textContent=s===3?'Ready for pickup':(s===2?'Cooking · ready in ':'Ready in ')+fmt(left);
-  $('#trkb').hidden=$('#vMenu').hidden;
+  var n=Date.now(),fbm=!!(order.fb&&order.sent),lv=order.live||'',left=order.readyAt-n,tot=Math.max(1,order.readyAt-order.at),pct=Math.min(100,Math.max(0,(n-order.at)/tot*100)),s,lab1,txt,bt,note=null,done=false;
+  if(fbm){
+    s=(lv==='ready'||lv==='collected')?3:lv==='cooking'?2:1;
+    if(lv==='ready'||lv==='collected'){lab1='Your order';txt='Ready for pickup';bt=txt;pct=100;note='Please collect your order from our counter and show order number '+order.id+'.'}
+    else if(lv==='cooking'){lab1='Estimated ready in';txt=left>0?fmt(left):'Almost ready';bt=left>0?'Cooking · ready in '+fmt(left):'Almost ready';pct=Math.min(90,Math.max(25,pct));note='We are cooking your order.'}
+    else if(lv==='payment_failed'){lab1='Payment';txt='Not found';bt='Payment not found';pct=10;note='We could not find your payment. Please check it, or message us on WhatsApp with order number '+order.id+'.'}
+    else if(lv==='cancelled'){lab1='Order';txt='Cancelled';bt='Cancelled';pct=0;note='Your order was cancelled. Message us on WhatsApp if you have a question.'}
+    else if(lv==='payment_check'){lab1='Status';txt='Checking payment';bt='Checking your payment';pct=12;note='Our team is checking your payment. This usually takes a minute or two.'}
+    else{lab1='Status';txt='Order received';bt='Order received';pct=15;note='Our kitchen has your order.'}
+    if(lv==='collected'){txt='Collected';bt='Collected. Thank you!';note='Thank you! See you again soon.';done=true}
+  }else{
+    s=stage(order,n);txt=s===3?'Ready for pickup':fmt(left);lab1=s===3?'Your order':'Estimated ready in';
+    bt=s===3?'Ready for pickup':(s===2?'Cooking · ready in ':'Ready in ')+fmt(left);
+    if(s===3)note='Please collect your order from our counter and show order number '+order.id+'.';
+  }
+  $('#tbId').textContent=order.id;$('#tbT').textContent=bt;
+  $('#trkb').hidden=$('#vMenu').hidden||done;
   var tr=$('#trk');
   if(tr&&!$('#vDone').hidden){
-    tr.hidden=false;tr.classList.toggle('ready',s===3);
-    $('#trkS').textContent=s===3?'Your order':'Estimated ready in';$('#trkT').textContent=txt;$('#trkB').style.width=pct+'%';
+    tr.hidden=false;tr.classList.toggle('ready',s===3&&!done);
+    $('#trkS').textContent=lab1;$('#trkT').textContent=txt;$('#trkT').style.fontSize=txt.length>9?'22px':'';$('#trkB').style.width=pct+'%';
     ['g1','g2','g3'].forEach(function(id,i){$('#'+id).classList.toggle('on',i+1===s)});
-    if(s===3)$('#trkN').textContent='Please collect your order from our counter and show order number '+order.id+'.';
+    if(note)$('#trkN').textContent=note;
   }
-  if(s===3&&!order.fired){order.fired=true;saveO();fire(order)}
+  var fireNow=fbm?(lv==='ready'):(s===3);
+  if(fireNow&&!order.fired){order.fired=true;saveO();fire(order)}
 }
 setInterval(tick,1000);tick();
 var _pd=paintDone;paintDone=function(){_pd();tick()};
@@ -2144,6 +2162,95 @@ document.addEventListener('click',function(e){
 },true);
 /* new order button also clears the saved order */
 document.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&t.id==='newOrder'){order=null;saveO();$('#trk').hidden=true}});
+})();
+</script>
+
+<script src="fbconfig.js" onerror="void 0"></script>
+<script type="module">
+if(window.__FB_MOCK){window.FB=window.__FB_MOCK;window.dispatchEvent(new Event('fbready'))}
+else if(window.SW_FB&&window.SW_FB.projectId){
+  try{
+    const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+    const S=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
+    const db=S.getFirestore(A.initializeApp(window.SW_FB));
+    window.FB={ready:true,
+      create:function(id,data){data.createdAt=S.serverTimestamp();return S.setDoc(S.doc(db,'orders',id),data)},
+      watch:function(id,cb){return S.onSnapshot(S.doc(db,'orders',id),function(s){cb(s.exists()?s.data():null)},function(e){console.warn(e)})}};
+    window.dispatchEvent(new Event('fbready'));
+  }catch(e){console.warn('Live ordering not available, using WhatsApp',e)}
+}
+</script>
+<script>
+/* live kitchen ordering: orders go to the kitchen screen, with WhatsApp as the backup */
+(function(){
+function fbOn(){return !!(window.FB&&window.FB.ready)}
+function whenFB(f){if(fbOn())f();else window.addEventListener('fbready',f,{once:true})}
+function persist(){try{if(order)localStorage.setItem('sv_order',JSON.stringify(order))}catch(e){}}
+function rid(){var a=new Uint8Array(16),s='',i;try{crypto.getRandomValues(a)}catch(e){for(i=0;i<16;i++)a[i]=Math.floor(Math.random()*256)}for(i=0;i<16;i++)s+=(a[i]%36).toString(36);return 'o'+s}
+function payload(o,st){return {code:o.id,name:o.name,phone:o.phone,lines:o.lines,notes:o.notes||'',tot:o.tot,pay:o.pay,later:!!o.later,arriveLabel:o.later?lab(o.arrive):'As soon as ready',readyAtMs:o.readyAt||0,status:st,clientAt:Date.now()}}
+var unsub=null,wid=null;
+function stopWatch(){try{if(unsub)unsub()}catch(e){}unsub=null;wid=null}
+function startWatch(){
+  if(!order||!order.fb||!order.sent||!fbOn()||wid===order.fid)return;
+  stopWatch();wid=order.fid;var id=wid;
+  unsub=FB.watch(id,function(d){
+    if(!order||order.fid!==id||!d||!d.status)return;
+    if(d.status!==order.live){order.live=d.status;persist();paintFb()}
+    if(d.status==='collected'||d.status==='cancelled')stopWatch();
+  });
+}
+function sendOrder(){
+  if(!order||!order.fb||order.sent||order.sending||!fbOn())return;
+  var o=order,st=o.pay==='cod'?'new':'payment_check';
+  o.sending=true;o.sendErr=false;paintFb();
+  FB.create(o.fid,payload(o,st)).then(function(){
+    o.sent=true;o.sending=false;o.live=st;persist();
+    if(order===o){startWatch();paintFb()}
+  }).catch(function(e){
+    o.sending=false;o.sendErr=true;persist();console.warn(e);
+    if(order===o)paintFb();
+  });
+}
+var TXT={
+  payment_check:['Order sent. Waiting for payment confirmation','Our team will check your payment and then start cooking. Watch the status above.'],
+  new:['Order received by our kitchen','We have your order. Pay at the counter when you collect it.'],
+  cooking:['We are cooking your order','It will be ready soon. Watch the timer above.'],
+  ready:['Your order is ready','Please collect it from our counter and show your order number.'],
+  collected:['Collected. Thank you!','We hope you enjoyed it. See you again soon.'],
+  payment_failed:['We could not find your payment','Please check your payment, or tap the WhatsApp button and send us your order number.'],
+  cancelled:['Your order was cancelled','Please message us on WhatsApp if you have a question.']
+};
+function paintFb(){
+  if(!order||!order.fb)return;
+  var a=$('#waSend');if(!a)return;
+  var box=a.parentNode,h=box.querySelector('h3'),p=box.querySelector('p'),upi=order.pay==='upi',h3,pt,wa=false;
+  if(order.sendErr&&!order.sent){h3='We could not send your order';pt='Please send it on WhatsApp instead. Tap the green button below.';wa=true}
+  else if(!order.sent){
+    if(upi&&!order.paid&&!order.sending){h3='Pay first, then we receive your order';pt='Pay with the buttons below, then tap I have paid. Your order reaches our kitchen only after that.'}
+    else{h3='Sending your order...';pt='Please wait a moment.'}
+  }else{var t=TXT[order.live]||TXT.new;h3=t[0];pt=t[1];if(order.live==='payment_failed')wa=true}
+  if(h)h.textContent=h3;if(p)p.textContent=pt;
+  a.hidden=!wa;if(wa)a.href=waLink(!!order.paid);
+  var b=$('#paidBtn');
+  if(b){if(order.sent){b.textContent='Marked as paid';b.disabled=true}else if(order.sending){b.textContent='Sending...';b.disabled=true}else{b.textContent='I have paid';b.disabled=false}}
+  var pm=$('#paidMsg');if(pm)pm.hidden=true;
+  ['back2','back4'].forEach(function(id){var x=$('#'+id);if(x)x.hidden=!!order.sent});
+}
+var _pd2=paintDone;paintDone=function(){_pd2();paintFb()};
+var _p2=place;
+place=function(){
+  var before=order;_p2();
+  if(order&&order!==before){
+    order.fid=rid();order.fb=fbOn();order.sent=false;order.sending=false;order.sendErr=false;order.live=null;order.paid=false;persist();
+    if(order.fb){stopWatch();paintFb();if(order.pay==='cod')sendOrder()}
+  }
+};
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.id==='paidBtn'&&order&&order.fb){e.stopPropagation();e.preventDefault();order.paid=true;paid=true;sendOrder()}
+  else if(t.id==='newOrder'||t.id==='collected')stopWatch();
+},true);
+if(order&&order.fb&&order.sent)whenFB(startWatch);
 })();
 </script>
 </body>
