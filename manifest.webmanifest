@@ -1,7 +1,7 @@
 {
   "name": "Swastha Tiffins",
   "short_name": "Swastha",
-  "description": "Order ahead and pick up homemade tiffins in Gunadala, Vijayawada.",
+  "description": "Order ahead and pick up homemade tiffins in Machavaram Down, Vijayawada.",
   "lang": "en",
   "start_url": "/order?source=app",
   "scope": "/",
