@@ -654,6 +654,39 @@ body{background:
 .row.sold .pic{filter:grayscale(.85) brightness(.7)}.row.sold{opacity:.8}
 
 .shopnote{margin:0;padding:10px 16px;text-align:center;background:linear-gradient(90deg,rgba(232,201,122,.16),rgba(232,201,122,.06));border-bottom:1px solid rgba(232,201,122,.35);color:var(--gold);font:600 13.5px/1.4 var(--body)}
+
+[hidden]{display:none!important}
+#retrySend[hidden]{display:none!important}
+.payTot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:0 0 14px;border-bottom:1px solid var(--line)}
+.payTot small{color:var(--muted);font:700 11px var(--body);letter-spacing:.14em;text-transform:uppercase;flex:1 0 100%}
+.payTot b{font:500 38px/1 var(--display);color:var(--gold)}
+.payTot span{color:var(--muted);font-size:13px}
+.payChoose{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+@media (max-width:560px){.payChoose{grid-template-columns:1fr}}
+.payc{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--fg);cursor:pointer;transition:border-color .25s,background .25s}
+.payc:hover{border-color:rgba(232,201,122,.5)}
+.payc b{display:block;font:700 15.5px var(--body)}
+.payc span.s{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.payc.on{border-color:var(--gold);background:rgba(232,201,122,.09);box-shadow:0 0 0 1px var(--gold) inset}
+.payc[disabled]{opacity:.55;cursor:default}
+.payc .pIco{margin:0}
+.payc .tick{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:transparent}
+.payc.on .tick{background:var(--gold);border-color:var(--gold);color:#17301F;font-weight:800}
+.payPanel{margin-top:6px}
+.cashBox{padding:16px 18px;border:1px dashed rgba(232,201,122,.55);border-radius:16px;background:rgba(232,201,122,.06);margin:0 0 12px}
+.cashBox b{font:600 20px var(--display);display:block;margin-bottom:4px}
+.cashBox p{margin:0;color:var(--muted);font-size:14px}
+.cashBox p b{display:inline;font:800 14px var(--body);color:var(--gold);letter-spacing:.04em;margin:0}
+.cashBox .un{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;border:1px solid rgba(239,122,110,.7);color:#FFC9C2;font:800 12px var(--body);letter-spacing:.08em}
+.paySum{padding:16px 18px;border:1px solid rgba(111,208,140,.5);border-radius:16px;background:rgba(111,208,140,.08)}
+.paySum b{display:block;font:600 20px var(--display);color:#9be3b3;margin-bottom:2px}
+.paySum span{color:var(--muted);font-size:14px}
+.paySum.due{border-color:rgba(232,201,122,.55);background:rgba(232,201,122,.07)}
+.paySum.due b{color:var(--gold)}
+.payGo{margin-top:12px}
+.dnStatus3{margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+.dnStatus3 h3{margin:0 0 4px!important;font:500 24px/1.2 var(--display)!important;display:block!important}
+.dnStatus3 p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="swLf" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#4E9E5E"/><stop offset="0.7" stop-color="#2D7A43"/><stop offset="1" stop-color="#1F5E33"/></radialGradient><linearGradient id="swDz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98E"/><stop offset="0.45" stop-color="#E8B05A"/><stop offset="1" stop-color="#B97A2E"/></linearGradient><radialGradient id="swIdl" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.65" stop-color="#F3EDDD"/><stop offset="1" stop-color="#D5C9AB"/></radialGradient><path id="swTop" d="M60 200 A130 130 0 0 1 320 200"/><path id="swBot" d="M27 200 A163 163 0 0 0 353 200"/><g id="swEmblem"><g transform="translate(190 168) scale(0.78) translate(-190 -200)"><circle cx="190" cy="200" r="178" fill="#1E4733" style="transform-origin:190px 200px"/><circle pathLength="1" cx="190" cy="200" r="178" fill="none" stroke="#E8C97A" stroke-width="2.5"/><circle pathLength="1" cx="190" cy="200" r="171" fill="none" stroke="#E8C97A" stroke-width="0.8"/><circle pathLength="1" cx="190" cy="200" r="112" fill="none" stroke="#E8C97A" stroke-width="2.4"/><g><g style="transform-origin:190px 200px"><circle cx="190" cy="200" r="102" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-dasharray="0.1 6" stroke-linecap="round"/></g></g><g><g transform="translate(190 200) scale(1.7) translate(-190 -201)" fill="none" stroke="#E8C97A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M190 160 C213 180 213 220 190 242 C167 220 167 180 190 160 Z"/><path pathLength="1" d="M190 170 L190 238 M190 188 L178 176 M190 188 L202 176 M190 204 L177 191 M190 204 L203 191 M190 220 L179 208 M190 220 L201 208"/></g></g><text style="fill:#E8C97A;font-family:Fraunces,Georgia,serif;font-size:20px;"><textPath href="#swTop" startOffset="50%" text-anchor="middle"><tspan style="letter-spacing:7px">HOMEMADE TIFFINS</tspan></textPath></text><g><g text-anchor="middle" font-family="&apos;Tiro Telugu&apos;,&apos;Noto Serif Telugu&apos;,&apos;Noto Sans Telugu&apos;,&apos;Nirmala UI&apos;,Gautami,serif"><text transform="translate(42.3 268.9) rotate(65)" style="fill:#F6EBD0;font-size:21px">రు</text><text transform="translate(52.5 287.6) rotate(57.5)" style="fill:#F6EBD0;font-size:21px">చి</text><text transform="translate(66.1 305.9) rotate(49.5)" style="fill:#F6EBD0;font-size:21px">లో</text><text transform="translate(88.5 327.6) rotate(38.5)" style="fill:#F6EBD0;font-size:21px">ఆ</text><text transform="translate(108.5 341.2) rotate(30)" style="fill:#F6EBD0;font-size:21px">రో</text><text transform="translate(135.6 353.6) rotate(19.5)" style="fill:#F6EBD0;font-size:21px">గ్యం</text></g><circle cx="168" cy="355.5" r="2.4" fill="#E8C97A"/><text style="fill:#F6EBD0;font-family:Fraunces,Georgia,serif;font-size:15px"><textPath href="#swBot" startOffset="262">HOMEMADE TIFFIN</textPath></text></g><g style="transform-origin:36px 200px;"><circle cx="36" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(26 192) scale(0.36)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><g transform="translate(45 195) scale(0.42)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><ellipse cx="27" cy="218" rx="11" ry="5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M24 217 q5 -6 11 -2 q-5 5 -11 2 Z" fill="#2B6B2B"/><ellipse cx="46" cy="220" rx="10" ry="4.5" fill="#B9C773" stroke="#98A659" stroke-width="0.8"/></g><g style="transform-origin:344px 200px;"><circle cx="344" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(342 190) rotate(-20) scale(0.33)"><ellipse cy="32" rx="68" ry="6" fill="#0B2A17" opacity="0.4"/><rect x="-60" y="-26" width="120" height="52" fill="url(#swDz)"/><ellipse cx="60" cy="0" rx="11" ry="26" fill="#EDBE69" stroke="#C98A38" stroke-width="1.5"/><path d="M-38 -26 Q-20 -4 -34 26 M-6 -26 Q12 -4 0 26 M26 -26 Q42 -6 32 26" stroke="#B8661E" stroke-width="7" fill="none" opacity="0.7" stroke-linecap="round"/><rect x="-56" y="-23" width="112" height="7" rx="3.5" fill="#FBE3A6" opacity="0.55"/><ellipse cx="-60" cy="0" rx="13" ry="26" fill="#8F5A20" stroke="#C98A38" stroke-width="1.5"/><ellipse cx="-58" cy="1" rx="8" ry="18" fill="#D8A24C"/></g><path d="M324 215 Q325 227 335 228 Q345 227 346 215 Z" fill="#1A1A1A"/><ellipse cx="335" cy="215" rx="11" ry="4" fill="#2A2A2A" stroke="#555" stroke-width="0.8"/><ellipse cx="335" cy="215.5" rx="9" ry="3" fill="#C8601A"/><ellipse cx="356" cy="220" rx="9" ry="4.5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M352 219 q5 -6 10 -2 q-5 5 -10 2 Z" fill="#2B6B2B"/></g></g></g></defs></svg>
@@ -755,16 +788,13 @@ body{background:
           <div><label class="f" for="phone">Mobile number</label><input class="in-t" id="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10 digits"></div></div>
           <label class="f" for="notes">Note for the kitchen (optional)</label><textarea class="in-t" id="notes" rows="2" placeholder="Less spice, extra chutney..."></textarea>
         </section>
-        <section class="card ckCard"><h3><i>3</i>How will you pay?</h3>
-          <label class="opt payOpt"><input type="radio" name="pay" value="upi" id="payUpi" checked><span class="pIco" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg></span><div><b>Pay by UPI</b><span>Google Pay, PhonePe, Paytm or any UPI app</span></div></label>
-          <label class="opt payOpt"><input type="radio" name="pay" value="cod" id="payCod"><span class="pIco" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></span><div><b>Pay at the counter</b><span>Cash or UPI when you collect your tiffin</span></div></label>
-        </section>
+        <section class="card ckCard"><h3><i>3</i>Payment</h3><p class="hint" style="margin:0">On the next screen you choose to pay now by UPI, or pay at the counter. Nothing is sent to our kitchen until you confirm there.</p></section>
         <div class="err" id="err" hidden></div>
       </div>
       <aside class="ckSide">
         <div class="card ckSum"><h3>Your order</h3><div id="lines"></div><div id="totals"></div>
           <ul class="ckTrust"><li>Pickup at our counter in Gunadala</li><li>Fresh, cooked after you order</li><li>We never ask for your UPI PIN</li></ul></div>
-        <div class="ckPlace"><button class="btn" id="place" type="button"><span>Place order</span><span id="placeAmt"></span></button></div>
+        <div class="ckPlace"><button class="btn" id="place" type="button"><span>Continue to payment</span><span id="placeAmt"></span></button></div>
       </aside>
     </div>
   </main>
@@ -788,8 +818,9 @@ body{background:
     <div class="paidok" id="paidok" hidden>&#10003; Payment received. Thank you!</div>
     <div class="card rcpt" id="rcpt" hidden></div>
     <div class="card dnPay">
-      <div class="step-n dnStatus" style="margin-top:0"><i>1</i><div><h3>Send your order to us</h3><p>Tap the button, then press Send in WhatsApp. We start cooking once we receive it.</p><a class="btn center" id="waSend" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a><button class="btn ghost center" id="back4" type="button" style="margin-top:8px">&larr; Edit my order or go back</button></div></div>
-      <div class="step-n" id="payStep"><i>2</i><div id="payBody"></div></div>
+      <div class="dnStatus3"><h3>How would you like to pay?</h3><p>Choose below. Your order goes to our kitchen only after you confirm.</p><a class="btn center" id="waSend" href="#" target="_blank" rel="noopener" hidden>Send order on WhatsApp</a></div>
+      <div id="payBody"></div>
+      <button class="btn ghost center" id="back4" type="button" style="margin-top:14px">&larr; Edit my order or go back</button>
     </div>
     <div class="card"><h3>Estimated timeline</h3><ul class="tl" id="tl"></ul><div class="hint">Pick up at Swastha Tiffins, Gunadala, Vijayawada, and show your order number at the counter. These times are estimates.</div></div>
     <div class="dnActs"><button class="btn center" id="back3" type="button">Back to menu</button><button class="btn ghost center" id="newOrder" type="button">Start a new order</button></div>
@@ -1092,7 +1123,7 @@ function place(){
   var arrive=later?+$('#slot').value:st.now+lo();
   order={id:'SW'+rcode(),lines:lines,sub:sub(),fee:fee(),tot:tot,
     name:$('#name').value.trim(),phone:$('#phone').value.replace(/\D/g,''),notes:$('#notes').value.trim(),
-    pay:$('#payUpi').checked?'upi':'cod',later:later,arrive:arrive,placed:st.now};
+    pay:null,later:later,arrive:arrive,placed:st.now};
   cust={name:order.name,phone:order.phone};saveCust();try{localStorage.setItem('sw_last',JSON.stringify(cart))}catch(e){}
   paintDone();openView('vDone');
 }
@@ -2359,34 +2390,49 @@ function upiQs(){return 'pa='+encodeURIComponent(CFG.upiId)+'&pn='+encodeURIComp
 function upiLink(){return 'upi://pay?'+upiQs()}
 function isPhone(){return /android|iphone|ipad|ipod/i.test(navigator.userAgent)}
 var paid=false;
+function payHtml(o){
+  var amt='<div class="payTot"><small>Amount to pay</small><b>'+rs(o.tot)+'</b><span>Order '+o.id+'</span></div>';
+  if(o.sent){
+    if(o.pay==='upi')return amt+'<div class="paySum"><b>UPI payment</b><span>Our kitchen checks the money in the UPI app, then starts cooking.</span></div>';
+    return amt+'<div class="paySum due"><b>Pay at the counter</b><span>Pay '+rs(o.tot)+' when you collect, by cash or UPI. Show order number <b style="display:inline;font:inherit;color:inherit">'+o.id+'</b>.</span></div>';
+  }
+  var ic1='<span class="pIco" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg></span>',
+      ic2='<span class="pIco" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></span>';
+  var ch='<div class="payChoose" role="radiogroup" aria-label="How do you want to pay">'+
+    '<button type="button" class="payc'+(o.pay==='upi'?' on':'')+'" data-pay="upi" role="radio" aria-checked="'+(o.pay==='upi')+'"'+(o.sending?' disabled':'')+'>'+ic1+'<div><b>Pay now by UPI</b><span class="s">Google Pay, PhonePe, Paytm or any UPI app</span></div><i class="tick">&#10003;</i></button>'+
+    '<button type="button" class="payc'+(o.pay==='cod'?' on':'')+'" data-pay="cod" role="radio" aria-checked="'+(o.pay==='cod')+'"'+(o.sending?' disabled':'')+'>'+ic2+'<div><b>Pay at the counter</b><span class="s">Cash or UPI when you collect your tiffin</span></div><i class="tick">&#10003;</i></button></div>';
+  if(!o.pay)return amt+ch+'<p class="hint" style="margin:0">Choose one to continue. Nothing is sent to our kitchen until you tap the final button.</p>';
+  if(o.pay==='cod'){
+    return amt+ch+'<div class="payPanel"><div class="cashBox"><b>Pay '+rs(o.tot)+' at the counter</b><p>Your order reaches our kitchen now, marked as not paid yet. Pay by cash or UPI when you collect, and show order number <b>'+o.id+'</b>.</p><span class="un">NOT PAID YET</span></div>'+
+      '<button class="btn center payGo" type="button" id="cashBtn">Send my order, pay at counter</button></div>';
+  }
+  var ph=isPhone(),qs=upiQs();
+  var manual='<div class="upiqr" id="upiQr" aria-label="UPI QR code"></div><p class="hint" style="text-align:center">Scan with any UPI app</p>'+
+    '<div class="upibox"><div><small>UPI ID</small><b id="upiTxt">'+CFG.upiId+'</b></div><button class="btn ghost center" type="button" id="copyUpi">Copy</button></div>'+
+    '<div class="upibox"><div><small>Amount</small><b>'+rs(o.tot)+'</b></div><button class="btn ghost center" type="button" id="copyAmt">Copy</button></div>'+
+    '<p class="hint">If your app says it cannot pay or the payment is declined, copy the UPI ID and amount above and pay by hand, then write <b>'+o.id+'</b> in the note.</p>';
+  var panel=ph?('<p class="hint">Tap your payment app. The amount and your order number are filled in for you.</p>'+
+      '<div class="row2"><a class="btn center" href="'+upiLink()+'">Pay '+rs(o.tot)+' now</a></div>'+
+      '<div class="row3"><a class="btn ghost center" href="tez://upi/pay?'+qs+'">Google Pay</a><a class="btn ghost center" href="phonepe://pay?'+qs+'">PhonePe</a><a class="btn ghost center" href="paytmmp://pay?'+qs+'">Paytm</a></div>'+
+      '<p class="hint">The first button opens a list of every UPI app on your phone. When you are done, come back here and tap the button at the bottom.</p>'+
+      '<details class="alt"><summary>Show QR code or pay by hand</summary>'+manual+'</details>')
+    :('<p class="hint">You are on a computer, which cannot open payment apps. Scan the code with the UPI app on your phone, or open this page on your phone to pay in one tap.</p>'+
+      '<div class="upiqr" id="upiQr" aria-label="UPI QR code"></div><p class="hint" style="text-align:center">Scan with Google Pay, PhonePe, Paytm, WhatsApp or any UPI app</p>'+
+      '<details class="alt"><summary>Pay by hand instead</summary>'+
+      '<div class="upibox"><div><small>UPI ID</small><b id="upiTxt">'+CFG.upiId+'</b></div><button class="btn ghost center" type="button" id="copyUpi">Copy</button></div>'+
+      '<div class="upibox"><div><small>Amount</small><b>'+rs(o.tot)+'</b></div><button class="btn ghost center" type="button" id="copyAmt">Copy</button></div>'+
+      '<p class="hint">Write <b>'+o.id+'</b> in the payment note.</p></details>');
+  return amt+ch+'<div class="payPanel">'+panel+
+    '<button class="btn center payGo" type="button" id="paidBtn">I have paid, send my order</button>'+
+    '<p class="hint" style="margin:8px 0 0">Tap this only after your payment is done. Our kitchen checks it before cooking.</p>'+
+    '<p id="paidMsg" class="hint" hidden>Thank you. Send the order again on WhatsApp so we can match your payment.</p></div>';
+}
 function paintDone(){
   var o=order;paid=false;
   $('#oid').textContent=o.id;$('#oname').textContent=o.name;
   $('#waSend').href=waLink(false);
-  var b='';
-  if(o.pay==='upi'){
-    var ph=isPhone(),qs=upiQs();
-    var manual='<div class="upiqr" id="upiQr" aria-label="UPI QR code"></div><p class="hint" style="text-align:center">Scan with any UPI app</p>'+
-      '<div class="upibox"><div><small>UPI ID</small><b id="upiTxt">'+CFG.upiId+'</b></div><button class="btn ghost center" type="button" id="copyUpi">Copy</button></div>'+
-      '<div class="upibox"><div><small>Amount</small><b>'+rs(o.tot)+'</b></div><button class="btn ghost center" type="button" id="copyAmt">Copy</button></div>'+
-      '<p class="hint">If your app says it cannot pay or the payment is declined, copy the UPI ID and amount above and pay by hand, then write <b>'+o.id+'</b> in the note.</p>';
-    b='<h3>Pay '+rs(o.tot)+' by UPI</h3>'+
-      (ph?'<p class="hint">Tap your payment app. The amount and your order number are filled in for you.</p>'+
-        '<div class="row2"><a class="btn center" href="'+upiLink()+'">Pay '+rs(o.tot)+' now</a></div>'+
-        '<div class="row3"><a class="btn ghost center" href="tez://upi/pay?'+qs+'">Google Pay</a><a class="btn ghost center" href="phonepe://pay?'+qs+'">PhonePe</a><a class="btn ghost center" href="paytmmp://pay?'+qs+'">Paytm</a></div>'+
-        '<p class="hint">The first button opens a list of every UPI app on your phone, such as WhatsApp Pay, BHIM and your bank app. When you are done, come back here and tap I have paid.</p>'+
-        '<details class="alt"><summary>Show QR code or pay by hand</summary>'+manual+'</details>'
-      :'<p class="hint">You are on a computer, which cannot open payment apps. Scan the code with the UPI app on your phone, or open this page on your phone to pay in one tap.</p>'+
-        '<div class="upiqr" id="upiQr" aria-label="UPI QR code"></div><p class="hint" style="text-align:center">Scan with Google Pay, PhonePe, Paytm, WhatsApp or any UPI app</p>'+
-        '<details class="alt"><summary>Pay by hand instead</summary>'+
-        '<div class="upibox"><div><small>UPI ID</small><b id="upiTxt">'+CFG.upiId+'</b></div><button class="btn ghost center" type="button" id="copyUpi">Copy</button></div>'+
-        '<div class="upibox"><div><small>Amount</small><b>'+rs(o.tot)+'</b></div><button class="btn ghost center" type="button" id="copyAmt">Copy</button></div>'+
-        '<p class="hint">Write <b>'+o.id+'</b> in the payment note.</p></details>')+
-      '<div class="row2"><button class="btn ghost center" type="button" id="paidBtn">I have paid</button></div><p id="paidMsg" class="hint" hidden>Thank you. Send the order again on WhatsApp so we can match your payment.</p>';
-  }else{
-    b='<h3>Pay '+rs(o.tot)+' in cash</h3><p>You pay at the counter when you collect your tiffin. Show order number <b>'+o.id+'</b>.</p>';
-  }
-  $('#payBody').innerHTML=b;if(o.pay==='upi'){var qb=$('#upiQr');if(qb)qb.innerHTML=SWQR(upiLink())}
+  $('#payBody').innerHTML=payHtml(o);
+  if(o.pay==='upi'&&!o.sent){var qb=$('#upiQr');if(qb)qb.innerHTML=SWQR(upiLink())}
   var d=o.arrive,tl=[];
   if(o.later){tl=[['Order received','when you send it'],['Cooking starts',lab(d-lo())],['Ready for pickup',lab(d)]]}
   else{tl=[['Order received',t12(o.placed+2)],['Cooking starts',t12(o.placed+3)],['Ready for pickup',t12(d)]]}
@@ -2622,7 +2668,7 @@ function onPaid(){
 var payTapped=false;
 function askPaid(){var d=$('#payAsk');if(!d){d=document.createElement('div');d.id='payAsk';d.className='payask';d.innerHTML='<b>Did your payment go through?</b><div><button type="button" class="btn" id="payYes">Yes, I have paid</button><button type="button" class="btn ghost" id="payNo">Not yet</button></div>';document.body.appendChild(d)}d.hidden=false}
 function hideAsk(){var d=$('#payAsk');if(d)d.hidden=true}
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&/^(upi|tez|phonepe|paytmmp):/i.test(a.getAttribute('href')||'')&&order&&order.fb&&!order.sent)payTapped=true},true);
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&/^(upi|tez|phonepe|paytmmp):/i.test(a.getAttribute('href')||'')&&order&&order.fb&&order.pay==='upi'&&!order.sent)payTapped=true},true);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&payTapped&&order&&order.fb&&!order.sent&&!order.sending){payTapped=false;askPaid()}});
 window.addEventListener('pageshow',function(){if(payTapped&&order&&order.fb&&!order.sent&&!order.sending){payTapped=false;askPaid()}});
 var unsub=null,wid=null;
@@ -2638,6 +2684,7 @@ function startWatch(){
 }
 function sendOrder(){
   if(!order||!order.fb||order.sent||order.sending||!fbOn())return;
+  if(!order.go||!order.pay||(order.pay==='upi'&&!order.paid))return;
   var o=order,st=o.pay==='cod'?'new':'payment_check';
   o.sending=true;o.sendErr=false;o.slow=false;paintFb();
   var settled=false,retry=!!o.tried;o.tried=true;
@@ -2655,7 +2702,7 @@ function sendOrder(){
     if(order===o)paintFb();
   });
 }
-window.__swRetry=function(){if(order&&order.fb&&!order.sent){order.sending=false;sendOrder()}};
+window.__swRetry=function(){if(order&&order.fb&&!order.sent&&order.sendErr&&order.go){order.sending=false;sendOrder()}};
 var TXT={
   payment_check:['Order sent. Waiting for payment confirmation','Our team will check your payment and then start cooking. Watch the status above.'],
   new:['Order received by our kitchen','We have your order. Pay at the counter when you collect it.'],
@@ -2666,23 +2713,31 @@ var TXT={
   cancelled:['Your order was cancelled','Please message us on WhatsApp if you have a question.']
 };
 function paintFb(){
-  if(!order||!order.fb)return;
+  if(!order)return;
   var a=$('#waSend');if(!a)return;
   var box=a.parentNode,h=box.querySelector('h3'),p=box.querySelector('p'),upi=order.pay==='upi',h3,pt,wa=false;
-  if(order.sendErr&&!order.sent){h3=order.slow?'The connection is slow':'We could not send your order';pt='Tap Try again. Nothing is charged twice and your order is not sent twice. If it still fails, send it on WhatsApp with the green button.';wa=true}
+  if(!order.fb){
+    h3=order.pay?'Send your order to us':'How would you like to pay?';
+    pt=order.pay?'Tap the green button, then press Send in WhatsApp. We start cooking once we receive it.':'Choose below. Then send your order to us on WhatsApp.';
+    wa=!!order.pay;if(wa)a.href=waLink(!!order.paid);
+  }else if(order.sendErr&&!order.sent){h3=order.slow?'The connection is slow':'We could not send your order';pt='Tap Try again. Nothing is charged twice and your order is not sent twice. If it still fails, send it on WhatsApp with the green button.';wa=true}
   else if(!order.sent){
-    if(upi&&!order.paid&&!order.sending){h3='Pay first, then we receive your order';pt='Pay with the buttons below, then tap I have paid. Your order reaches our kitchen only after that.'}
-    else{h3='Sending your order...';pt='Please wait a moment.'}
+    if(!order.pay){h3='How would you like to pay?';pt='Choose below. Your order goes to our kitchen only after you confirm.'}
+    else if(order.sending){h3='Sending your order...';pt='Please wait a moment.'}
+    else if(upi){h3='Pay first, then we receive your order';pt='Pay with the buttons below, then tap I have paid. Your order reaches our kitchen only after that.'}
+    else{h3='Pay at the counter';pt='Tap Send my order. It reaches our kitchen marked not paid yet, and you pay when you collect.'}
   }else{var t=TXT[order.live]||TXT.new;h3=t[0];pt=t[1];if(order.live==='payment_failed')wa=true}
   if(h)h.textContent=h3;if(p)p.textContent=pt;
-  a.hidden=!wa;if(wa)a.href=waLink(!!order.paid);
-  var rb=$('#retrySend');if(!rb){rb=document.createElement('button');rb.type='button';rb.id='retrySend';rb.className='btn center';rb.textContent='Try again';rb.style.marginBottom='8px';rb.addEventListener('click',function(){window.__swRetry()});a.parentNode.insertBefore(rb,a)}
-  rb.hidden=!(order.sendErr&&!order.sent);
+  a.hidden=!wa;if(wa&&order.fb)a.href=waLink(!!order.paid);
+  var rb=$('#retrySend');if(!rb){rb=document.createElement('button');rb.type='button';rb.id='retrySend';rb.className='btn center';rb.textContent='Try again';rb.style.marginBottom='8px';rb.hidden=true;rb.addEventListener('click',function(){window.__swRetry()});a.parentNode.insertBefore(rb,a)}
+  rb.hidden=!(order.fb&&order.sendErr&&!order.sent);
   var b=$('#paidBtn');
-  if(b){if(order.sent){b.textContent='Marked as paid';b.disabled=true}else if(order.sending){b.textContent='Sending...';b.disabled=true}else{b.textContent='I have paid';b.disabled=false}}
-  var pm=$('#paidMsg');if(pm)pm.hidden=true;
+  if(b&&order.fb){if(order.sending){b.textContent='Sending...';b.disabled=true}else{b.textContent='I have paid, send my order';b.disabled=false}}
+  var cb=$('#cashBtn');
+  if(cb){if(order.sending){cb.textContent='Sending...';cb.disabled=true}else{cb.textContent='Send my order, pay at counter';cb.disabled=false}}
   ['back2','back4'].forEach(function(id){var x=$('#'+id);if(x)x.hidden=!!order.sent});
-  var os=$('#oSub');if(os)os.hidden=true;
+  var os=$('#oSub');if(os)os.hidden=!!order.fb;
+  var pbx=$('#payBody');if(order.fb&&order.sent&&pbx&&!pbx.querySelector('.paySum')){try{paintDone()}catch(e){}}
   paintReceipt();
   try{window.__tick&&window.__tick()}catch(e){}
 }
@@ -2735,18 +2790,22 @@ var _pf=paintFb;paintFb=function(){_pf();cxUI()};
 })();
 
 
+window.addEventListener('click',function(e){if(window.__vDoneAt&&Date.now()-window.__vDoneAt<450&&e.target.closest&&e.target.closest('#vDone')){e.stopPropagation();e.preventDefault()}},true);
 var _p2=place;
 place=function(){
   var before=order;_p2();
   if(order&&order!==before){
-    order.fid=rid();order.fb=fbOn();order.sent=false;order.sending=false;order.sendErr=false;order.live=null;order.paid=false;persist();
-    if(order.fb){stopWatch();paintFb();if(order.pay==='cod')sendOrder()}
+    order.fid=rid();order.fb=fbOn();order.sent=false;order.sending=false;order.sendErr=false;order.live=null;order.paid=false;order.go=false;persist();
+    paintDone();if(order.fb){stopWatch()}paintFb();window.__vDoneAt=Date.now();
   }
 };
 document.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
-  if(t.id==='paidBtn'&&order&&order.fb){e.stopPropagation();e.preventDefault();order.paid=true;paid=true;sendOrder()}
-  else if(t.id==='payYes'&&order&&order.fb){order.paid=true;paid=true;hideAsk();sendOrder()}
+  var pc=t.closest('[data-pay]');
+  if(pc&&order&&!order.sent&&!order.sending){e.stopPropagation();e.preventDefault();var np=pc.getAttribute('data-pay');if(np!==order.pay){order.pay=np;order.paid=false;order.go=false;order.sendErr=false;persist();paintDone()}return}
+  if(t.id==='paidBtn'&&order&&order.fb){e.stopPropagation();e.preventDefault();if(order.pay!=='upi')return;order.paid=true;order.go=true;paid=true;sendOrder()}
+  else if(t.id==='cashBtn'&&order&&order.fb){e.stopPropagation();e.preventDefault();if(order.pay!=='cod')return;order.go=true;sendOrder()}
+  else if(t.id==='payYes'&&order&&order.fb&&order.pay==='upi'){order.paid=true;order.go=true;paid=true;hideAsk();sendOrder()}
   else if(t.id==='payNo')hideAsk();
   else if(t.id==='newOrder'||t.id==='collected')stopWatch();
   else if(t.id==='rShare'&&order){var tx=rtext(order);if(navigator.share){navigator.share({title:'Swastha Tiffins receipt',text:tx}).catch(function(){})}else window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank')}
