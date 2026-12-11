@@ -152,11 +152,55 @@ body.tv .stats{display:none}
 .refund small{display:block;font-weight:500;color:var(--muted);margin-top:3px}
 .refund code{font:700 17px ui-monospace,monospace;color:var(--gold);user-select:all}
 .warnbox{padding:10px 12px;border-radius:10px;background:rgba(239,122,110,.15);border:1px solid rgba(239,122,110,.6);color:#FFC9C2;font-weight:600;font-size:14px}
+
+.tag.red{background:rgba(239,122,110,.2);color:#FFC9C2;border-color:rgba(239,122,110,.6)}
+html,body{overflow-x:hidden}
+header{flex-wrap:wrap;row-gap:6px}
+.cols>*,.card{min-width:0}
+.brand .em{width:44px;height:42px;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+.cxlive{margin-bottom:16px;padding:12px;border:1px solid rgba(239,122,110,.6);border-radius:16px;background:rgba(239,122,110,.06)}
+.cxlive h2{margin:0 0 10px;font:700 15px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#FFC9C2}.cxlive h2 i{font-style:normal;background:#EF7A6E;color:#2a0c08;border-radius:999px;padding:1px 9px;margin-left:6px}
+.ops{max-width:1100px;margin:0 auto}
+.ohead h2{margin:4px 0 2px;font:700 26px var(--font)}.ohead p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,var(--surface),#18130f);border:1px solid var(--line)}
+.kpi span{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.kpi b{display:block;font:800 24px var(--font);margin-top:3px;font-variant-numeric:tabular-nums}.kpi small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.kpi b.pos{color:var(--ok)}.kpi b.neg{color:#FFB4A9}
+.obox{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
+.obox h3{margin:0 0 10px;font:700 15px var(--font);letter-spacing:.04em;color:var(--gold)}
+.pnl{border-color:var(--gold)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:190px;padding-top:8px}
+.bcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bcol em{font-style:normal;font-size:11px;color:var(--muted);margin-bottom:3px;white-space:nowrap}
+.bar{width:100%;max-width:56px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#5FBF86,#1E6B45)}.bar.today{background:linear-gradient(180deg,#F2D98A,#D9A93E)}
+.bcol span{margin-top:6px;font-size:12px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.tbl th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}.tbl td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.06)}.tbl tr.wk td{font-weight:700;color:var(--gold);border-bottom:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}.tbl{font-size:12.5px}.tbl th,.tbl td{padding:7px 4px}}
+.hb{position:relative;display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px}.hb span{flex:0 0 38%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb i{height:9px;border-radius:5px;background:linear-gradient(90deg,#1E6B45,#5FBF86);flex:0 1 auto;min-width:3px}.hb b{margin-left:auto;font-variant-numeric:tabular-nums}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px}
+.of{display:block}.of span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.of input,.of select,.of textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#120E0B;color:var(--fg,#F5EEE3);font:500 16px var(--font);box-sizing:border-box}
+.srow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;margin-bottom:8px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.srow.low{border-color:rgba(239,122,110,.7);background:rgba(239,122,110,.07)}
+.sn{flex:1 1 180px;min-width:0}.sn b{font-size:17px}.sn small,.sq small{display:block;color:var(--muted);font-size:12px}
+.sq{text-align:center;min-width:70px}.sq b{font:800 24px var(--font)}.srow.low .sq b{color:#FFB4A9}
+.sa{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1 1 100%}.sa input{width:84px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#120E0B;color:var(--fg,#F5EEE3);font:600 16px var(--font)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.stf{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.scard.left{opacity:.7}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;margin-bottom:12px}.pf span{display:block;font-size:12px;color:var(--muted)}.pf b{font-weight:600;overflow-wrap:anywhere}
+.up{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}.up .of{flex:1 1 150px}.upl{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px}
+.hint{font-size:12.5px;color:var(--muted);margin:4px 0 10px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.dgrid figure{margin:0;text-align:center}.dgrid img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}.dgrid figcaption{font-size:12px;margin:4px 0}
+.tl{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line)}.tl li{position:relative;padding:0 0 12px 12px}.tl li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--gold)}.tl small{color:var(--muted)}
+.ovl{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px;cursor:zoom-out}.ovl img{max-width:100%;max-height:100%;border-radius:10px}
+#nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#nav .chip{flex:0 0 auto}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="swLf" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#4E9E5E"/><stop offset="0.7" stop-color="#2D7A43"/><stop offset="1" stop-color="#1F5E33"/></radialGradient><linearGradient id="swDz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98E"/><stop offset="0.45" stop-color="#E8B05A"/><stop offset="1" stop-color="#B97A2E"/></linearGradient><radialGradient id="swIdl" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.65" stop-color="#F3EDDD"/><stop offset="1" stop-color="#D5C9AB"/></radialGradient><path id="swTop" d="M60 200 A130 130 0 0 1 320 200"/><path id="swBot" d="M27 200 A163 163 0 0 0 353 200"/><g id="swEmblem"><g transform="translate(190 168) scale(0.78) translate(-190 -200)"><circle cx="190" cy="200" r="178" fill="#1E4733" style="transform-origin:190px 200px"/><circle pathLength="1" cx="190" cy="200" r="178" fill="none" stroke="#E8C97A" stroke-width="2.5"/><circle pathLength="1" cx="190" cy="200" r="171" fill="none" stroke="#E8C97A" stroke-width="0.8"/><circle pathLength="1" cx="190" cy="200" r="112" fill="none" stroke="#E8C97A" stroke-width="2.4"/><g><g style="transform-origin:190px 200px"><circle cx="190" cy="200" r="102" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-dasharray="0.1 6" stroke-linecap="round"/></g></g><g><g transform="translate(190 200) scale(1.7) translate(-190 -201)" fill="none" stroke="#E8C97A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M190 160 C213 180 213 220 190 242 C167 220 167 180 190 160 Z"/><path pathLength="1" d="M190 170 L190 238 M190 188 L178 176 M190 188 L202 176 M190 204 L177 191 M190 204 L203 191 M190 220 L179 208 M190 220 L201 208"/></g></g><text style="fill:#E8C97A;font-family:Fraunces,Georgia,serif;font-size:20px;"><textPath href="#swTop" startOffset="50%" text-anchor="middle"><tspan style="letter-spacing:7px">HOMEMADE TIFFINS</tspan></textPath></text><g><g text-anchor="middle" font-family="&apos;Tiro Telugu&apos;,&apos;Noto Serif Telugu&apos;,&apos;Noto Sans Telugu&apos;,&apos;Nirmala UI&apos;,Gautami,serif"><text transform="translate(42.3 268.9) rotate(65)" style="fill:#F6EBD0;font-size:21px">రు</text><text transform="translate(52.5 287.6) rotate(57.5)" style="fill:#F6EBD0;font-size:21px">చి</text><text transform="translate(66.1 305.9) rotate(49.5)" style="fill:#F6EBD0;font-size:21px">లో</text><text transform="translate(88.5 327.6) rotate(38.5)" style="fill:#F6EBD0;font-size:21px">ఆ</text><text transform="translate(108.5 341.2) rotate(30)" style="fill:#F6EBD0;font-size:21px">రో</text><text transform="translate(135.6 353.6) rotate(19.5)" style="fill:#F6EBD0;font-size:21px">గ్యం</text></g><circle cx="168" cy="355.5" r="2.4" fill="#E8C97A"/><text style="fill:#F6EBD0;font-family:Fraunces,Georgia,serif;font-size:15px"><textPath href="#swBot" startOffset="262">HOMEMADE TIFFIN</textPath></text></g><g style="transform-origin:36px 200px;"><circle cx="36" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(26 192) scale(0.36)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><g transform="translate(45 195) scale(0.42)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><ellipse cx="27" cy="218" rx="11" ry="5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M24 217 q5 -6 11 -2 q-5 5 -11 2 Z" fill="#2B6B2B"/><ellipse cx="46" cy="220" rx="10" ry="4.5" fill="#B9C773" stroke="#98A659" stroke-width="0.8"/></g><g style="transform-origin:344px 200px;"><circle cx="344" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(342 190) rotate(-20) scale(0.33)"><ellipse cy="32" rx="68" ry="6" fill="#0B2A17" opacity="0.4"/><rect x="-60" y="-26" width="120" height="52" fill="url(#swDz)"/><ellipse cx="60" cy="0" rx="11" ry="26" fill="#EDBE69" stroke="#C98A38" stroke-width="1.5"/><path d="M-38 -26 Q-20 -4 -34 26 M-6 -26 Q12 -4 0 26 M26 -26 Q42 -6 32 26" stroke="#B8661E" stroke-width="7" fill="none" opacity="0.7" stroke-linecap="round"/><rect x="-56" y="-23" width="112" height="7" rx="3.5" fill="#FBE3A6" opacity="0.55"/><ellipse cx="-60" cy="0" rx="13" ry="26" fill="#8F5A20" stroke="#C98A38" stroke-width="1.5"/><ellipse cx="-58" cy="1" rx="8" ry="18" fill="#D8A24C"/></g><path d="M324 215 Q325 227 335 228 Q345 227 346 215 Z" fill="#1A1A1A"/><ellipse cx="335" cy="215" rx="11" ry="4" fill="#2A2A2A" stroke="#555" stroke-width="0.8"/><ellipse cx="335" cy="215.5" rx="9" ry="3" fill="#C8601A"/><ellipse cx="356" cy="220" rx="9" ry="4.5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M352 219 q5 -6 10 -2 q-5 5 -10 2 Z" fill="#2B6B2B"/></g></g></g></defs></svg>
+
 <header><div class="wrap">
-  <span class="brand"><img src="icon-192.png" alt="">SWASTHA<small>Kitchen</small></span>
+  <span class="brand"><svg class="em" viewBox="40 24 300 290" aria-hidden="true"><use href="#swEmblem"/></svg>SWASTHA<small>Kitchen</small></span>
   <span class="sum" id="sum"></span>
   <span class="sp"></span>
   <span class="clock" id="clock"></span>
@@ -201,11 +245,14 @@ else if(window.SW_FB&&window.SW_FB.projectId){
       signIn:function(e,p){return U.signInWithEmailAndPassword(auth,e,p)},
       signOut:function(){return U.signOut(auth)},
       watch:function(cb,err){
-        var q=S.query(S.collection(db,'orders'),S.orderBy('createdAt','desc'),S.limit(400));
+        var q=S.query(S.collection(db,'orders'),S.orderBy('createdAt','desc'),S.limit(1500));
         return S.onSnapshot(q,function(s){cb(s.docs.map(norm),s.metadata.fromCache)},err)},
       setStatus:function(id,st){var u={status:st,updatedAt:S.serverTimestamp()};u['t_'+st]=Date.now();return S.updateDoc(S.doc(db,'orders',id),u)},
       watchMsgs:function(cb,err){var q=S.query(S.collection(db,'messages'),S.orderBy('createdAt','desc'),S.limit(100));
         return S.onSnapshot(q,function(s){cb(s.docs.map(norm))},err)},
+      watchCol:function(name,cb,err){return S.onSnapshot(S.query(S.collection(db,name),S.limit(1000)),function(s){cb(s.docs.map(norm))},err)},
+      saveDoc:function(name,id,data){data.updatedAt=S.serverTimestamp();if(id)return S.setDoc(S.doc(db,name,id),data,{merge:true}).then(function(){return {id:id}});data.createdAt=S.serverTimestamp();return S.addDoc(S.collection(db,name),data).then(function(r){return {id:r.id}})},
+      delDoc:function(name,id){return S.deleteDoc(S.doc(db,name,id))},
       setRefund:function(id){return S.updateDoc(S.doc(db,'orders',id),{refunded:true,refundedAt:Date.now(),updatedAt:S.serverTimestamp()})},
       closeMsg:function(id){return S.updateDoc(S.doc(db,'messages',id),{status:'done'})}};
     window.dispatchEvent(new Event('kbready'));
@@ -289,7 +336,7 @@ function card(o){
   return '<article class="card s-'+esc(o.status)+(isLate(o)?' late':'')+ageCls(o)+(flashIds[o._id]?' flash':'')+'" data-card="'+id+'">'+
    '<span class="agebar"></span><div class="top"><span class="code">'+esc(o.code)+'</span><span class="tag">'+esc(STAT[o.status]||o.status)+'</span><span class="ago">'+ago(ms(o))+'</span></div>'+
    '<div class="who">'+esc(o.name)+'<a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a><a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
-   '<div class="tags"><span class="tag '+(upi?'upi':'cash')+'">'+(upi?'UPI: check '+rs(o.tot)+' for '+esc(o.code):'Cash at pickup')+'</span>'+pickup(o)+'</div>'+
+   '<div class="tags">'+(cxFor(o)?'<span class="tag red">CANCEL REQUESTED</span>':'')+'<span class="tag '+(upi?'upi':'cash')+'">'+(upi?'UPI: check '+rs(o.tot)+' for '+esc(o.code):'Cash at pickup')+'</span>'+pickup(o)+'</div>'+
    ((o.status==='cancelled'&&upi&&!o.refunded)?'<div class="refund">Refund due: '+rs(o.tot)+' by UPI<small>Pay it back from your UPI app, then tap Mark refunded.</small></div><div class="acts"><button type="button" class="btn ok fill" data-refund="'+id+'">Mark refunded</button></div>':'')+(o.refunded?'<div class="tag cash">Refunded</div>':'')+(pi==null?'':'<div class="pcheck">&#9888; Price check: menu prices add up to '+rs(pi)+', but this order says '+rs(o.tot)+'. Check before accepting.</div>')+
    '<ul class="lines">'+lines+'</ul>'+(o.notes?'<div class="note">Note: '+esc(o.notes)+'</div>':'')+
    '<div class="tot"><span>Total</span><span>'+rs(o.tot)+'</span></div>'+(a?'<div class="acts">'+a+'</div>':'')+'</article>';
@@ -339,6 +386,209 @@ function csv(){
   var s=rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='swastha-orders-'+istDay(Date.now())+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
 }
+/* ===== OPS: sales, stock, wastage, staff (owner only) ===== */
+var OPS={d:{inventory:[],wastage:[],staff:[],staffDocs:[]},subs:[],panel:null,sel:null,confirm:null,force:false,showId:{},busyUp:false,msg:''};
+var OCOLS=['inventory','wastage','staff','staffDocs'];
+function isOps(v){return v==='sales'||v==='stock'||v==='waste'||v==='staff'}
+OPS.start=function(){
+  if(!KB.watchCol||OPS.subs.length)return;
+  OCOLS.forEach(function(c){OPS.subs.push(KB.watchCol(c,function(l){OPS.d[c]=l;if(isOps(view))render()},function(){OPS.msg='Could not load '+c+'. Check the security rules and your internet.';if(isOps(view))render()}))});
+};
+OPS.stop=function(){OPS.subs.forEach(function(u){try{u()}catch(e){}});OPS.subs=[];OPS.d={inventory:[],wastage:[],staff:[],staffDocs:[]};OPS.panel=null;OPS.sel=null};
+OPS.repaint=function(){OPS.dirty=false;OPS.force=true;try{render()}finally{OPS.force=false}};
+function inr(n){return '₹'+Math.round(n||0).toLocaleString('en-IN')}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function dayAgo(i){return istDay(Date.now()-i*864e5)}
+function wd(day){return new Intl.DateTimeFormat('en-IN',{weekday:'short',timeZone:'Asia/Kolkata'}).format(new Date(day+'T12:00:00+05:30'))}
+function dmy(day){return new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(day+'T12:00:00+05:30'))}
+function sold(o){return ['cooking','ready','collected'].indexOf(o.status)>-1}
+function ordersOn(day){return orders.filter(function(o){return sold(o)&&istDay(ms(o))===day})}
+function sumT(l){return l.reduce(function(a,o){return a+(+o.tot||0)},0)}
+function wasteOn(day){return OPS.d.wastage.filter(function(w){return w.day===day})}
+function sumW(l){return l.reduce(function(a,w){return a+(+w.cost||0)},0)}
+function byName(a,b){return String(a.name||'').localeCompare(String(b.name||''))}
+function tenure(from,to){
+  if(!from)return '';var a=new Date(from+'T00:00:00'),b=to?new Date(to+'T00:00:00'):new Date(istDay(Date.now())+'T00:00:00');
+  var m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;if(m<0)return 'starts soon';
+  var y=Math.floor(m/12),r=m%12;return (y?y+' yr ':'')+(r||!y?r+' mo':'')}
+function kpi(l,v,s,c){return '<div class="kpi"><span>'+l+'</span><b'+(c?' class="'+c+'"':'')+'>'+v+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>'}
+function opsHead(t,sub){return '<div class="ohead"><h2>'+t+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+(OPS.msg?'<div class="warnbox" style="margin-bottom:10px">'+esc(OPS.msg)+'</div>':'')}
+function fld(id,label,val,type,extra){return '<label class="of"><span>'+label+'</span><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val==null?'':val)+'" '+(extra||'')+' autocomplete="off"></label>'}
+function sel(id,label,opts,val){return '<label class="of"><span>'+label+'</span><select id="'+id+'">'+opts.map(function(o){return '<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></label>'}
+function gv(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function ocsv(name,rows){var s=rows.map(function(r){return r.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function osave(col,id,data){OPS.msg='';return KB.saveDoc(col,id,data).catch(function(e){OPS.msg='Could not save. Check your internet connection and try again.';OPS.repaint();throw e})}
+
+/* ---------- SALES ---------- */
+function vSales(){
+  var days=[],i;for(i=6;i>=0;i--)days.push(dayAgo(i));
+  var prev=[];for(i=13;i>=7;i--)prev.push(dayAgo(i));
+  var rows=days.map(function(d){var o=ordersOn(d),w=sumW(wasteOn(d));return {d:d,n:o.length,t:sumT(o),w:w}});
+  var wk=rows.reduce(function(a,r){return a+r.t},0),wn=rows.reduce(function(a,r){return a+r.n},0),ww=rows.reduce(function(a,r){return a+r.w},0);
+  var pk=prev.reduce(function(a,d){return a+sumT(ordersOn(d))},0),tdy=rows[6],mx=Math.max.apply(null,rows.map(function(r){return r.t}).concat([1]));
+  var ch=pk?Math.round((wk-pk)/pk*100):null;
+  var wl=[];days.forEach(function(d){ordersOn(d).forEach(function(o){wl.push(o)})});
+  var upi=wl.filter(function(o){return o.pay==='upi'}).length;
+  var items={};wl.forEach(function(o){(o.lines||[]).forEach(function(l){var k=l.n;items[k]=items[k]||{n:k,q:0,a:0};items[k].q+=+l.q||0;items[k].a+=+l.a||0})});
+  var top=Object.keys(items).map(function(k){return items[k]}).sort(function(a,b){return b.q-a.q}).slice(0,8),tq=top.length?top[0].q:1;
+  var hrs={};for(i=5;i<=12;i++)hrs[i]=0;wl.forEach(function(o){var h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date(ms(o)));if(hrs[h]!=null)hrs[h]++});
+  var hm=Math.max.apply(null,Object.keys(hrs).map(function(k){return hrs[k]}).concat([1]));
+  var h='<div class="ops">'+opsHead('Sales','Daily and weekly sales from your orders. Cancelled and unpaid orders are left out.');
+  h+='<div class="kpis">'+kpi('Today',inr(tdy.t),tdy.n+(tdy.n===1?' order':' orders'))+kpi('Last 7 days',inr(wk),wn+' orders'+(ch==null?'':' &middot; '+(ch>=0?'+':'')+ch+'% vs last week'),ch!=null&&ch<0?'neg':'pos')+kpi('Average order',inr(wn?wk/wn:0),'last 7 days')+kpi('Wastage, 7 days',inr(ww),wk?(ww/wk*100).toFixed(1)+'% of sales':'','neg')+kpi('Sales after wastage',inr(wk-ww),'7 days')+kpi('Paid by UPI',wn?Math.round(upi/wn*100)+'%':'-','of 7 day orders')+'</div>';
+  h+='<div class="obox"><h3>Last 7 days</h3><div class="bars">'+rows.map(function(r){return '<div class="bcol"><em>'+(r.t?inr(r.t):'')+'</em><div class="bar'+(r.d===days[6]?' today':'')+'" style="height:'+Math.max(3,Math.round(r.t/mx*100))+'%"></div><span>'+wd(r.d)+'</span></div>'}).join('')+'</div></div>';
+  h+='<div class="obox"><h3>Day by day</h3><table class="tbl"><thead><tr><th>Day</th><th>Orders</th><th>Sales</th><th>Wastage</th><th>After wastage</th></tr></thead><tbody>'+rows.slice().reverse().map(function(r){return '<tr><td>'+wd(r.d)+' '+dmy(r.d).replace(/ \d{4}$/,'')+'</td><td>'+r.n+'</td><td>'+inr(r.t)+'</td><td>'+(r.w?inr(r.w):'-')+'</td><td>'+inr(r.t-r.w)+'</td></tr>'}).join('')+'<tr class="wk"><td>Week</td><td>'+wn+'</td><td>'+inr(wk)+'</td><td>'+inr(ww)+'</td><td>'+inr(wk-ww)+'</td></tr></tbody></table></div>';
+  h+='<div class="two"><div class="obox"><h3>Best sellers, 7 days</h3>'+(top.length?top.map(function(t){return '<div class="hb"><span>'+esc(t.n)+'</span><i style="width:'+Math.round(t.q/tq*100)+'%"></i><b>'+t.q+'</b></div>'}).join(''):'<p class="empty">No sales yet.</p>')+'</div>';
+  h+='<div class="obox"><h3>Busy hours, 7 days</h3>'+Object.keys(hrs).map(function(k){var hh=+k;return '<div class="hb"><span>'+((hh%12)||12)+(hh<12?' am':' pm')+'</span><i style="width:'+Math.round(hrs[k]/hm*100)+'%"></i><b>'+hrs[k]+'</b></div>'}).join('')+'</div></div>';
+  h+='<div class="acts" style="margin-top:12px"><button type="button" class="btn" data-o="salesCsv">Download this week (CSV)</button></div></div>';
+  return h}
+
+/* ---------- STOCK ---------- */
+var SEED=[['Rice (idly)','kg'],['Urad dal','kg'],['Rava','kg'],['Ragi flour','kg'],['Green gram (pesarattu)','kg'],['Refined oil','litre'],['Ghee','kg'],['Onions','kg'],['Potatoes','kg'],['Green chilli','kg'],['Coconut','pcs'],['Eggs','pcs'],['Paneer','kg'],['Cheese','kg'],['Carrot','kg'],['Beetroot','kg'],['Cashew','kg'],['Tea and coffee','kg'],['Gas cylinder','pcs'],['Takeaway boxes','pcs']];
+function vStock(){
+  var l=OPS.d.inventory.slice().sort(byName),low=l.filter(function(i){return +i.qty<=+i.min&&+i.min>0}),val=l.reduce(function(a,i){return a+(+i.qty||0)*(+i.cost||0)},0);
+  var h='<div class="ops">'+opsHead('Stock','Count what you have, add what arrives, take off what you use. Low items turn red.');
+  h+='<div class="kpis">'+kpi('Items',l.length)+kpi('Running low',low.length,low.length?low.slice(0,3).map(function(i){return esc(i.name)}).join(', '):'all good',low.length?'neg':'pos')+kpi('Stock value',inr(val),'at your cost price')+'</div>';
+  h+='<div class="acts" style="margin-bottom:12px"><button type="button" class="btn ok fill" data-o="itemNew">Add item</button>'+(l.length?'':'<button type="button" class="btn" data-o="seed">Add the usual items</button>')+(l.length?'<button type="button" class="btn quick" data-o="stockCsv">Download CSV</button>':'')+'</div>';
+  if(OPS.panel&&OPS.panel.t==='item'){var it=OPS.panel.id?OPS.d.inventory.filter(function(x){return x._id===OPS.panel.id})[0]||{}:{};
+    h+='<div class="obox pnl"><h3>'+(OPS.panel.id?'Edit item':'New item')+'</h3><div class="fgrid">'+fld('i_name','Name',it.name,'text','maxlength="40"')+sel('i_unit','Unit',['kg','litre','pcs','packet','dozen'],it.unit||'kg')+fld('i_qty','In stock now',it.qty==null?'':it.qty,'number','step="any" min="0" inputmode="decimal"')+fld('i_min','Tell me when below',it.min==null?'':it.min,'number','step="any" min="0" inputmode="decimal"')+fld('i_cost','Cost per unit (₹)',it.cost==null?'':it.cost,'number','step="any" min="0" inputmode="decimal"')+'</div><div class="acts"><button type="button" class="btn ok fill" data-o="itemSave">Save</button><button type="button" class="btn quick" data-o="cancel">Cancel</button></div></div>'}
+  if(!l.length&&!OPS.panel)h+='<p class="empty">No items yet. Add your first item, or tap "Add the usual items" and fill in the counts.</p>';
+  h+='<div class="stk">'+l.map(function(i){var lowI=+i.qty<=+i.min&&+i.min>0,id=esc(i._id);
+    return '<div class="srow'+(lowI?' low':'')+'"><div class="sn"><b>'+esc(i.name)+'</b><small>'+(i.cost?inr(i.cost)+' per '+esc(i.unit):'No cost set')+(i.min?' &middot; alert at '+i.min:'')+'</small></div><div class="sq"><b>'+(+i.qty||0)+'</b><small>'+esc(i.unit)+(lowI?' &middot; LOW':'')+'</small></div>'+
+     '<div class="sa"><input id="n_'+id+'" type="number" inputmode="decimal" step="any" min="0" placeholder="Qty"><button type="button" class="btn sm ok" data-o="stIn" data-id="'+id+'">+ Received</button><button type="button" class="btn sm" data-o="stOut" data-id="'+id+'">- Used</button><button type="button" class="btn sm" data-o="stSet" data-id="'+id+'">Set count</button><button type="button" class="btn sm quick" data-o="itemEdit" data-id="'+id+'">Edit</button></div></div>'}).join('')+'</div></div>';
+  return h}
+function stockMove(id,kind){
+  var it=OPS.d.inventory.filter(function(x){return x._id===id})[0],inp=document.getElementById('n_'+id);if(!it||!inp)return;
+  var q=num(inp.value);if(inp.value===''||q<0){inp.focus();return}
+  var cur=+it.qty||0,nq=kind==='in'?cur+q:kind==='out'?Math.max(0,cur-q):q,hist=(it.hist||[]).slice(-39);
+  hist.push({t:Date.now(),k:kind,q:q,after:nq});
+  osave('inventory',id,{qty:Math.round(nq*1000)/1000,hist:hist});
+}
+
+/* ---------- WASTAGE ---------- */
+var WREASON=['Cooked extra','Spoiled','Expired','Dropped or spilt','Burnt','Customer returned','Other'];
+function vWaste(){
+  var t=dayAgo(0),d7=[],i;for(i=0;i<7;i++)d7.push(dayAgo(i));var d30=[];for(i=0;i<30;i++)d30.push(dayAgo(i));
+  var w=OPS.d.wastage.slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
+  var w7=w.filter(function(x){return d7.indexOf(x.day)>-1}),w30=w.filter(function(x){return d30.indexOf(x.day)>-1}),wt=w.filter(function(x){return x.day===t});
+  var s7=0;d7.forEach(function(d){s7+=sumT(ordersOn(d))});var rs={};w7.forEach(function(x){rs[x.reason]=(rs[x.reason]||0)+(+x.cost||0)});
+  var rk=Object.keys(rs).sort(function(a,b){return rs[b]-rs[a]});
+  var inv=OPS.d.inventory.slice().sort(byName);
+  var h='<div class="ops">'+opsHead('Wastage','Write down anything thrown away. Pick a stock item and it is taken off your stock automatically.');
+  h+='<div class="kpis">'+kpi('Today',inr(sumW(wt)),wt.length+' entries','neg')+kpi('Last 7 days',inr(sumW(w7)),s7?(sumW(w7)/s7*100).toFixed(1)+'% of sales':'','neg')+kpi('Last 30 days',inr(sumW(w30)),w30.length+' entries','neg')+kpi('Biggest cause',rk.length?esc(rk[0]):'-',rk.length?inr(rs[rk[0]])+' this week':'')+'</div>';
+  h+='<div class="obox pnl"><h3>Add wastage</h3><div class="fgrid"><label class="of"><span>Item</span><select id="w_item"><option value="">Other (type below)</option>'+inv.map(function(x){return '<option value="'+esc(x._id)+'">'+esc(x.name)+' ('+esc(x.unit)+')</option>'}).join('')+'</select></label>'+fld('w_name','Name if other','','text','maxlength="40"')+fld('w_qty','Quantity','','number','step="any" min="0" inputmode="decimal"')+fld('w_cost','Cost lost (₹)','','number','step="any" min="0" inputmode="decimal" placeholder="auto"')+sel('w_reason','Reason',WREASON,'Cooked extra')+fld('w_day','Date',t,'date')+'</div><div class="acts"><button type="button" class="btn ok fill" data-o="wasteSave">Save wastage</button></div></div>';
+  if(rk.length)h+='<div class="obox"><h3>Why, this week</h3>'+rk.map(function(k){return '<div class="hb"><span>'+esc(k)+'</span><i style="width:'+Math.round(rs[k]/rs[rk[0]]*100)+'%"></i><b>'+inr(rs[k])+'</b></div>'}).join('')+'</div>';
+  h+='<div class="obox"><h3>Recent entries</h3>'+(w.length?'<table class="tbl"><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Cost</th><th>Reason</th><th></th></tr></thead><tbody>'+w.slice(0,40).map(function(x){return '<tr><td>'+dmy(x.day).replace(/ \d{4}$/,'')+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.qty)+' '+esc(x.unit||'')+'</td><td>'+inr(x.cost)+'</td><td>'+esc(x.reason)+'</td><td><button type="button" class="btn sm quick" data-o="'+(OPS.confirm==='w'+x._id?'wasteDelOk':'wasteDel')+'" data-id="'+esc(x._id)+'">'+(OPS.confirm==='w'+x._id?'Sure?':'Delete')+'</button></td></tr>'}).join('')+'</tbody></table>':'<p class="empty">Nothing written down yet.</p>')+'</div></div>';
+  return h}
+function wasteSave(){
+  var id=gv('w_item'),it=id?OPS.d.inventory.filter(function(x){return x._id===id})[0]:null,q=num(gv('w_qty')),name=it?it.name:gv('w_name'),day=gv('w_day')||dayAgo(0);
+  if(!name||q<=0){OPS.msg='Pick an item (or type a name) and enter a quantity.';OPS.repaint();return}
+  var cost=gv('w_cost')===''?(it?Math.round(q*(+it.cost||0)*100)/100:0):num(gv('w_cost'));
+  OPS.msg='';
+  osave('wastage',null,{day:day,itemId:id||'',name:name,qty:q,unit:it?it.unit:'',cost:cost,reason:gv('w_reason'),at:Date.now()}).then(function(){
+    if(it){var hist=(it.hist||[]).slice(-39),nq=Math.max(0,(+it.qty||0)-q);hist.push({t:Date.now(),k:'waste',q:q,after:nq});return osave('inventory',it._id,{qty:Math.round(nq*1000)/1000,hist:hist})}
+  }).then(function(){OPS.repaint()}).catch(function(){});
+}
+
+/* ---------- STAFF ---------- */
+var ROLES=['Cook','Helper','Cashier','Server','Cleaner','Delivery','Manager','Other'],IDS=['Aadhaar','PAN','Voter ID','Driving licence','Passport','Other'],DOCT=['ID proof','Address proof','Photo','Agreement','Police verification','Medical or food safety','Other'],HT=['Note','Raise','Promotion','Absent','Late','Leave','Warning','Training','Left'];
+function mask(n){n=String(n||'');return n.length>4?n.slice(0,-4).replace(/./g,'X')+n.slice(-4):n}
+function vStaff(){
+  var l=OPS.d.staff.slice().sort(byName);
+  if(OPS.sel&&OPS.sel!=='new')return vStaffOne(OPS.sel);
+  if(OPS.sel==='new')return vStaffForm(null);
+  var act=l.filter(function(s){return s.status!=='left'}),pay=act.reduce(function(a,s){return a+(+s.salary||0)},0);
+  var h='<div class="ops">'+opsHead('Staff','Your team, their documents and their history. Only you can see this after you sign in.');
+  h+='<div class="kpis">'+kpi('Working now',act.length)+kpi('Monthly salaries',inr(pay),'all working staff')+kpi('Left',l.length-act.length)+'</div>';
+  h+='<div class="acts" style="margin-bottom:12px"><button type="button" class="btn ok fill" data-o="staffNew">Add staff member</button>'+(l.length?'<button type="button" class="btn quick" data-o="staffCsv">Download list (CSV)</button>':'')+'</div>';
+  if(!l.length)h+='<p class="empty">No staff added yet.</p>';
+  h+='<div class="stf">'+l.map(function(s){var docs=OPS.d.staffDocs.filter(function(d){return d.staffId===s._id}).length,ab=(s.hist||[]).filter(function(x){return x.type==='Absent'&&x.d>=dayAgo(29)}).length,id=esc(s._id),wa='https://wa.me/91'+esc(String(s.phone||'').replace(/\D/g,'').slice(-10));
+    return '<article class="card scard'+(s.status==='left'?' left':'')+'"><div class="top"><span class="code" style="font-size:22px">'+esc(s.name)+'</span><span class="tag'+(s.status==='left'?'':' upi')+'">'+(s.status==='left'?'Left':esc(s.role||'Staff'))+'</span></div>'+
+     '<div class="who"><a href="tel:'+esc(s.phone)+'">'+esc(s.phone)+'</a><a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
+     '<div class="tags"><span class="tag">Joined '+(s.joined?dmy(s.joined):'-')+'</span><span class="tag">'+(s.status==='left'?'Worked ':'')+tenure(s.joined,s.status==='left'?s.leftOn:'')+'</span>'+(s.salary?'<span class="tag">'+inr(s.salary)+' / month</span>':'')+'<span class="tag">'+docs+' document'+(docs===1?'':'s')+'</span>'+(ab?'<span class="tag" style="color:#FFC9C2">'+ab+' absent, 30 days</span>':'')+'</div>'+
+     '<div class="acts"><button type="button" class="btn ok fill" data-o="staffOpen" data-id="'+id+'">Open profile</button></div></article>'}).join('')+'</div></div>';
+  return h}
+function vStaffForm(s){
+  s=s||{};var h='<div class="ops">'+opsHead(s._id?'Edit '+esc(s.name):'New staff member','Fields marked * are needed. Documents and history can be added after saving.');
+  h+='<div class="obox pnl"><div class="fgrid">'+fld('s_name','Full name *',s.name,'text','maxlength="60"')+sel('s_role','Role',ROLES,s.role||'Helper')+fld('s_phone','Mobile number *',s.phone,'tel','maxlength="10" inputmode="numeric"')+fld('s_joined','Joining date *',s.joined||dayAgo(0),'date')+fld('s_salary','Salary per month (₹)',s.salary,'number','min="0" inputmode="numeric"')+fld('s_dob','Date of birth',s.dob,'date')+fld('s_en','Emergency contact name',s.en,'text','maxlength="60"')+fld('s_ep','Emergency contact number',s.ep,'tel','maxlength="10" inputmode="numeric"')+sel('s_idt','ID type',IDS,s.idt||'Aadhaar')+fld('s_idn','ID number',s.idn,'text','maxlength="20"')+sel('s_status','Status',['Working','Left'],s.status==='left'?'Left':'Working')+fld('s_left','Last working day (if left)',s.leftOn,'date')+'</div>'+
+   '<label class="of"><span>Address</span><textarea id="s_addr" rows="2" maxlength="200">'+esc(s.addr||'')+'</textarea></label>'+
+   '<div class="acts"><button type="button" class="btn ok fill" data-o="staffSave" data-id="'+esc(s._id||'')+'">Save</button><button type="button" class="btn quick" data-o="staffBack">Cancel</button></div></div></div>';
+  return h}
+function vStaffOne(id){
+  var s=OPS.d.staff.filter(function(x){return x._id===id})[0];if(!s){if(OPS.selAt&&Date.now()-OPS.selAt<8000)return '<p class="empty">Saving...</p>';OPS.sel=null;return vStaff()}
+  if(OPS.panel&&OPS.panel.t==='staffEdit')return vStaffForm(s);
+  var docs=OPS.d.staffDocs.filter(function(d){return d.staffId===id}).sort(function(a,b){return (b.at||0)-(a.at||0)}),hist=(s.hist||[]).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))||(b.t||0)-(a.t||0)});
+  var shown=OPS.showId[id],eid=esc(id);
+  var h='<div class="ops"><button type="button" class="btn sm quick" data-o="staffBack" style="margin-bottom:10px">&larr; All staff</button>'+opsHead(esc(s.name),esc(s.role||'')+(s.status==='left'?' &middot; left':''));
+  h+='<div class="obox"><h3>Profile</h3><div class="pf">'+[['Mobile','<a href="tel:'+esc(s.phone)+'" style="color:var(--gold)">'+esc(s.phone)+'</a>'],['Joined',s.joined?dmy(s.joined)+' ('+tenure(s.joined,s.status==='left'?s.leftOn:'')+')':'-'],['Salary',s.salary?inr(s.salary)+' per month':'-'],['Date of birth',s.dob?dmy(s.dob):'-'],['Emergency contact',s.en?esc(s.en)+' '+esc(s.ep||''):'-'],[esc(s.idt||'ID'),s.idn?(shown?esc(s.idn):esc(mask(s.idn)))+' <button type="button" class="btn sm quick" data-o="idToggle" data-id="'+eid+'">'+(shown?'Hide':'Show')+'</button>':'-'],['Address',s.addr?esc(s.addr):'-'],s.status==='left'?['Last working day',s.leftOn?dmy(s.leftOn):'-']:null].filter(Boolean).map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')+'</div><div class="acts"><button type="button" class="btn" data-o="staffEdit" data-id="'+eid+'">Edit profile</button></div></div>';
+  h+='<div class="obox"><h3>Documents</h3><div class="up"><label class="of"><span>Type</span><select id="d_type">'+DOCT.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select></label><label class="btn ok fill upl" for="d_file">'+(OPS.busyUp?'Saving...':'Take photo or choose file')+'</label><input id="d_file" type="file" accept="image/*" hidden data-sid="'+eid+'"></div><p class="hint">Photos are shrunk to save space. Keep originals safe. Only you can open these after signing in.</p>'+
+   (docs.length?'<div class="dgrid">'+docs.map(function(d){return '<figure><img src="'+esc(d.img)+'" alt="'+esc(d.type)+'" data-o="docView" data-id="'+esc(d._id)+'"><figcaption>'+esc(d.type)+'<br><small>'+dmy(istDay(d.at||Date.now()))+'</small></figcaption><button type="button" class="btn sm quick" data-o="'+(OPS.confirm==='d'+d._id?'docDelOk':'docDel')+'" data-id="'+esc(d._id)+'">'+(OPS.confirm==='d'+d._id?'Sure?':'Delete')+'</button></figure>'}).join('')+'</div>':'<p class="empty">No documents yet.</p>')+'</div>';
+  h+='<div class="obox"><h3>History</h3><div class="up">'+sel('h_type','Type',HT,'Note')+fld('h_day','Date',dayAgo(0),'date')+fld('h_note','Note','','text','maxlength="120" placeholder="What happened?"')+'<button type="button" class="btn ok fill" data-o="histAdd" data-id="'+eid+'">Add</button></div>'+
+   '<ol class="tl">'+hist.map(function(x,ix){return '<li><b>'+esc(x.type)+'</b> <small>'+(x.d?dmy(x.d):'')+'</small><div>'+esc(x.note||'')+'</div></li>'}).join('')+'</ol></div>';
+  h+='<div class="obox"><h3>Remove this person</h3><p class="hint">Deletes the profile, documents and history for good. If someone has left, mark them as Left instead.</p><button type="button" class="btn bad" data-o="'+(OPS.confirm==='s'+id?'staffDelOk':'staffDel')+'" data-id="'+eid+'">'+(OPS.confirm==='s'+id?'Tap again to delete for good':'Delete staff member')+'</button></div></div>';
+  return h}
+function staffSave(id){
+  var name=gv('s_name'),ph=gv('s_phone').replace(/\D/g,''),joined=gv('s_joined');
+  if(!name||!/^[6-9]\d{9}$/.test(ph)||!joined){OPS.msg='Enter the name, a valid 10 digit mobile number and the joining date.';OPS.repaint();return}
+  var old=id?OPS.d.staff.filter(function(x){return x._id===id})[0]:null,left=gv('s_status')==='Left',hist=old&&old.hist?old.hist.slice():[{d:joined,type:'Joined',note:gv('s_role'),t:Date.now()}];
+  if(old&&(+old.salary||0)!==num(gv('s_salary'))&&gv('s_salary')!==''&&old.salary)hist.push({d:dayAgo(0),type:'Raise',note:'Salary '+inr(old.salary)+' to '+inr(num(gv('s_salary'))),t:Date.now()});
+  if(left&&(!old||old.status!=='left'))hist.push({d:gv('s_left')||dayAgo(0),type:'Left',note:'',t:Date.now()});
+  var data={name:name,role:gv('s_role'),phone:ph,joined:joined,salary:gv('s_salary')===''?0:num(gv('s_salary')),dob:gv('s_dob'),en:gv('s_en'),ep:gv('s_ep').replace(/\D/g,''),idt:gv('s_idt'),idn:gv('s_idn'),status:left?'left':'working',leftOn:left?(gv('s_left')||dayAgo(0)):'',addr:gv('s_addr'),hist:hist};
+  OPS.msg='';osave('staff',id||null,data).then(function(r){OPS.panel=null;OPS.sel=(r&&r.id)||id||null;OPS.selAt=Date.now();OPS.repaint()}).catch(function(){});
+}
+function shrink(file,cb){
+  var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var mx=1100,k=Math.min(1,mx/Math.max(im.width,im.height)),q=.72,c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',q);while(u.length>650000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}cb(u.length>900000?null:u)};im.onerror=function(){cb(null)};im.src=fr.result};fr.onerror=function(){cb(null)};fr.readAsDataURL(file)}
+
+/* ---------- actions ---------- */
+OPS.views={sales:vSales,stock:vStock,waste:vWaste,staff:vStaff};
+OPS.act=function(a,el){
+  var id=el.getAttribute('data-id');
+  switch(a){
+   case 'cancel':OPS.panel=null;OPS.msg='';break;
+   case 'itemNew':OPS.panel={t:'item',id:''};break;
+   case 'itemEdit':OPS.panel={t:'item',id:id};break;
+   case 'itemSave':{var n=gv('i_name');if(!n){OPS.msg='Type the item name.';break}OPS.msg='';var data={name:n,unit:gv('i_unit'),qty:num(gv('i_qty')),min:num(gv('i_min')),cost:num(gv('i_cost'))},pid=OPS.panel&&OPS.panel.id||null;osave('inventory',pid,data).then(function(){OPS.panel=null;OPS.repaint()}).catch(function(){});return}
+   case 'seed':SEED.forEach(function(x){osave('inventory',null,{name:x[0],unit:x[1],qty:0,min:0,cost:0}).catch(function(){})});return;
+   case 'stIn':stockMove(id,'in');return;case 'stOut':stockMove(id,'out');return;case 'stSet':stockMove(id,'set');return;
+   case 'stockCsv':ocsv('swastha-stock-'+dayAgo(0)+'.csv',[['Item','Unit','In stock','Alert below','Cost per unit','Value']].concat(OPS.d.inventory.slice().sort(byName).map(function(i){return [i.name,i.unit,i.qty,i.min,i.cost,(+i.qty||0)*(+i.cost||0)]})));return;
+   case 'wasteSave':wasteSave();return;
+   case 'wasteDel':OPS.confirm='w'+id;clearTimeout(OPS._c);OPS._c=setTimeout(function(){OPS.confirm=null;if(view==='waste')OPS.repaint()},4000);break;
+   case 'wasteDelOk':OPS.confirm=null;KB.delDoc('wastage',id).then(function(){OPS.repaint()});return;
+   case 'salesCsv':{var rows=[['Day','Orders','Sales','Wastage','After wastage']];for(var i=6;i>=0;i--){var d=dayAgo(i),o=ordersOn(d),w=sumW(wasteOn(d));rows.push([d,o.length,sumT(o),w,sumT(o)-w])}ocsv('swastha-week-'+dayAgo(0)+'.csv',rows);return}
+   case 'staffNew':OPS.sel='new';OPS.msg='';break;
+   case 'staffOpen':OPS.sel=id;OPS.msg='';break;
+   case 'staffBack':OPS.sel=null;OPS.panel=null;OPS.msg='';break;
+   case 'staffEdit':OPS.panel={t:'staffEdit'};break;
+   case 'staffSave':staffSave(id||null);return;
+   case 'idToggle':OPS.showId[id]=!OPS.showId[id];break;
+   case 'histAdd':{var note=gv('h_note'),t=gv('h_type'),s=OPS.d.staff.filter(function(x){return x._id===id})[0];if(!s)return;if(!note&&t==='Note'){OPS.msg='Write a short note.';break}OPS.msg='';var hist=(s.hist||[]).slice();hist.push({d:gv('h_day')||dayAgo(0),type:t,note:note,t:Date.now()});var up={hist:hist};if(t==='Left'){up.status='left';up.leftOn=gv('h_day')||dayAgo(0)}osave('staff',id,up).then(function(){OPS.repaint()}).catch(function(){});return}
+   case 'docView':{var d=OPS.d.staffDocs.filter(function(x){return x._id===id})[0];if(d){var o=document.createElement('div');o.className='ovl';o.innerHTML='<img src="'+esc(d.img)+'" alt="">';o.onclick=function(){o.remove()};document.body.appendChild(o)}return}
+   case 'docDel':OPS.confirm='d'+id;clearTimeout(OPS._c);OPS._c=setTimeout(function(){OPS.confirm=null;if(view==='staff')OPS.repaint()},4000);break;
+   case 'docDelOk':OPS.confirm=null;KB.delDoc('staffDocs',id).then(function(){OPS.repaint()});return;
+   case 'staffDel':OPS.confirm='s'+id;clearTimeout(OPS._c);OPS._c=setTimeout(function(){OPS.confirm=null;if(view==='staff')OPS.repaint()},4000);break;
+   case 'staffDelOk':{OPS.confirm=null;var ds=OPS.d.staffDocs.filter(function(x){return x.staffId===id});Promise.all(ds.map(function(x){return KB.delDoc('staffDocs',x._id)})).then(function(){return KB.delDoc('staff',id)}).then(function(){OPS.sel=null;OPS.repaint()});return}
+  }
+  OPS.repaint();
+};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(b&&isOps(view)){e.preventDefault();OPS.act(b.getAttribute('data-o'),b)}});
+document.addEventListener('input',function(e){
+  if(e.target.id==='w_item'||e.target.id==='w_qty'){var it=OPS.d.inventory.filter(function(x){return x._id===gv('w_item')})[0],c=document.getElementById('w_cost');if(c&&it&&!c.dataset.touched){c.value=Math.round(num(gv('w_qty'))*(+it.cost||0)*100)/100||''}}
+  if(e.target.id==='w_cost')e.target.dataset.touched='1';
+});
+document.addEventListener('change',function(e){
+  if(e.target.id!=='d_file'||!e.target.files||!e.target.files[0])return;
+  var f=e.target.files[0],sid=e.target.getAttribute('data-sid'),type=gv('d_type');OPS.busyUp=true;OPS.repaint();
+  shrink(f,function(u){
+    if(!u){OPS.busyUp=false;OPS.msg='That photo could not be saved. Try a smaller or clearer photo.';OPS.repaint();return}
+    KB.saveDoc('staffDocs',null,{staffId:sid,type:type,img:u,at:Date.now()}).then(function(){OPS.busyUp=false;OPS.msg='';OPS.repaint()}).catch(function(){OPS.busyUp=false;OPS.msg='Could not save the document. Check your internet.';OPS.repaint()});
+  });
+});
+window.OPS=OPS;
+
+/* cancel requests on Live */
+function cxLive(){var l=msgs.filter(function(m){return m.status!=='done'&&/^Cancel order \w+/.test(m.topic||'')});if(!l.length)return '';return '<section class="cxlive"><h2>Cancel requests <i>'+l.length+'</i></h2><div class="list">'+l.map(function(m){return cxcard(m,/^Cancel order (\w+)/.exec(m.topic)[1])}).join('')+'</div></section>'}
+function cxFor(o){return msgs.some(function(m){return m.status!=='done'&&m.topic==='Cancel order '+o.code})}
+OPS.skip=function(){var vc=OPS.lastView!==view;OPS.lastView=view;if(vc){OPS.panel=null;OPS.dirty=false;OPS.confirm=null;if(view!=='staff')OPS.sel=null;return false}if(!isOps(view)||OPS.force)return false;return !!(OPS.panel||OPS.sel==='new'||OPS.dirty)};
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#view'))OPS.dirty=true});
 /* ---------- render ---------- */
 function summary(){
   var a=orders.filter(function(o){return o.status==='new'||o.status==='payment_check'}).length,b=orders.filter(function(o){return o.status==='cooking'}).length,c=orders.filter(function(o){return o.status==='ready'}).length;
@@ -351,11 +601,12 @@ function render(){
   var mnew=msgs.filter(function(m){return m.status!=='done'}).length;
   var nav=[['live','Live']].concat([['done','Done today'],['report','Report']]);
   if(KB.watchMsgs)nav.push(['msgs','Messages']);
+  if(KB.watchCol)nav.push(['sales','Sales'],['stock','Stock'],['waste','Wastage'],['staff','Staff']);
   $('#nav').innerHTML=nav.map(function(n){return '<button type="button" class="chip'+(view===n[0]?' on':'')+'" data-v="'+n[0]+'">'+n[1]+(n[0]==='msgs'&&mnew?'<i>'+mnew+'</i>':'')+'</button>'}).join('')+
     (view==='live'||view==='done'?'<input class="search" id="q" type="search" placeholder="Search code, name, phone" value="'+esc(q)+'" autocomplete="off">':'');
   var h='';
   if(view==='live'){
-    h+=prep();
+    h+=cxLive();h+=prep();
     h+='<div class="nav mtabs" id="mt">'+Object.keys(COLS).map(function(c){return '<button type="button" class="chip'+(mcol===c?' on':'')+'" data-c="'+c+'">'+COLN[c]+(counts[c]?'<i>'+counts[c]+'</i>':'')+'</button>'}).join('')+'</div>';
     h+='<div class="cols">'+Object.keys(COLS).map(function(c){
       var l=orders.filter(function(o){return inCol(o,c)&&match(o)}).sort(function(a,b){return sortKey(a)-sortKey(b)});
@@ -364,8 +615,10 @@ function render(){
     var d=orders.filter(function(o){return DONE.indexOf(o.status)>-1&&today(o)&&match(o)}).sort(function(a,b){return ms(b)-ms(a)});
     h+=d.length?'<div class="list">'+d.map(card).join('')+'</div>':'<p class="empty">Nothing finished yet today.</p>';
   }else if(view==='report')h+=report();
+  else if(isOps(view))h+=OPS.views[view]();
   else{var ml=msgs.slice().sort(function(a,b){return (a.status==='done')-(b.status==='done')||ms(b)-ms(a)});h+=ml.length?'<div class="list">'+ml.map(mcard).join('')+'</div>':'<p class="empty">No messages yet.</p>'}
   var keep=document.activeElement&&document.activeElement.id==='q';
+  if(OPS.skip()){return}
   $('#view').innerHTML=h;
   if(keep){var qq=$('#q');if(qq){qq.focus();var L=qq.value.length;try{qq.setSelectionRange(L,L)}catch(e){}}}
   var act=orders.filter(function(o){return o.status==='new'||o.status==='payment_check'}).length;
@@ -396,7 +649,7 @@ function keepAwake(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&unsub)keepAwake()});
 function show(user){
   $('#login').hidden=!!user;$('#board').hidden=!user;$('#out').hidden=!user;$('#snd').hidden=!user;$('#tvb').hidden=!user;$('#conn').hidden=!user;
-  if(user)start();else{if(unsub){try{unsub()}catch(e){}unsub=null}if(munsub){try{munsub()}catch(e){}munsub=null}orders=[];msgs=[]}
+  if(user){start();if(window.OPS)OPS.start()}else{if(window.OPS)OPS.stop();if(unsub){try{unsub()}catch(e){}unsub=null}if(munsub){try{munsub()}catch(e){}munsub=null}orders=[];msgs=[]}
 }
 function toast(html,fn){var t=$('#toast');t.innerHTML=html;t.hidden=false;t._fn=fn;clearTimeout(t._t);t._t=setTimeout(function(){t.hidden=true},9000)}
 function err(m){$('#berr').hidden=false;$('#berr').textContent=m;clearTimeout(err._t);err._t=setTimeout(function(){$('#berr').hidden=true},8000)}
