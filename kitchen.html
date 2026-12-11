@@ -798,6 +798,47 @@ body.pwopen{overflow:hidden}
 @media(min-width:900px){#nav .secw .mob{display:none!important}}
 
 </style>
+<style id="k14">
+/* v5.4 emoji + motion */
+.k14e{display:inline-block;font-style:normal;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif}
+.chip .k14e{font-size:18px;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.chip:hover .k14e{transform:scale(1.25) rotate(-8deg)}
+.stat .si .k14e{font-size:20px}
+.stat.hot .si .k14e{animation:k14flick 1.8s ease-in-out infinite;transform-origin:50% 90%}
+.col h2{display:flex;align-items:center;gap:6px}
+#greet::after{content:" \1F44B";display:inline-block;transform-origin:70% 80%;animation:k14wave 2.8s ease-in-out .5s 1}
+#greet:hover::after{animation:k14wave 1.6s ease-in-out 1}
+.k14reel{position:relative;height:150px;margin:0 0 16px;border-radius:18px;overflow:hidden;border:1px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.28);isolation:isolate;background:#1d1713}
+.k14reel i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1);will-change:transform,opacity;animation:k14slide 16s ease-in-out infinite;animation-delay:calc(var(--i) * 4s)}
+.k14reel i:first-child{opacity:1}
+.k14reel::before{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));pointer-events:none}
+.k14reel::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.2) 50%,transparent 62%);transform:translateX(-130%);animation:k14shine 7s ease-in-out 1.2s infinite}
+.k14steam{position:absolute;inset:0;z-index:2;pointer-events:none;text-decoration:none}
+.k14steam b,.col .none::after{position:absolute;bottom:-18px;width:46px;height:76px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(9px);opacity:0;animation:k14steam 5.2s ease-in infinite}
+.k14steam b:nth-child(1){left:22%}.k14steam b:nth-child(2){left:48%;animation-delay:1.7s}.k14steam b:nth-child(3){left:72%;animation-delay:3.1s}
+.k14tag{position:absolute;z-index:5;left:12px;bottom:9px;color:#fff;font:700 12.5px/1 var(--font);letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.col .none{position:relative;overflow:hidden}
+.col .none::before{content:"";display:block;width:84px;height:84px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--gold);background:var(--surface2) center/cover no-repeat;box-shadow:0 8px 18px rgba(0,0,0,.28);animation:k14float 4.4s ease-in-out infinite}
+.col.c-todo .none::before{background-image:url(assets/img/dish/idli.jpg)}
+.col.c-cooking .none::before{background-image:url(assets/img/dish/md.jpg)}
+.col.c-ready .none::before{background-image:url(assets/img/dish/vada.jpg)}
+.col .none::after{content:"";left:calc(50% - 23px);top:6px;bottom:auto;width:46px;height:60px}
+.k14toast{position:fixed;z-index:9999;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--brand,#1B7A49);color:#fff;font:800 15px/1 var(--font);box-shadow:0 12px 30px rgba(0,0,0,.35);border:1px solid var(--gold);pointer-events:none;animation:k14toast 2.6s cubic-bezier(.2,1.2,.3,1) both}
+.k14toast .k14e{font-size:20px;transform-origin:50% 8%;animation:k14ring .9s ease-in-out 2}
+.k14fx{position:fixed;left:0;right:0;bottom:0;height:70vh;z-index:9998;pointer-events:none;overflow:hidden}
+.k14fx span{position:absolute;bottom:-40px;left:var(--x);font-size:calc(26px * var(--s));opacity:0;animation:k14rise 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes k14slide{0%{opacity:0;transform:scale(1)}4%{opacity:1}25%{opacity:1;transform:scale(1.12)}31%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
+@keyframes k14shine{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}
+@keyframes k14steam{0%{opacity:0;transform:translate(0,0) scaleX(.8)}20%{opacity:.75}100%{opacity:0;transform:translate(14px,-140px) scaleX(1.7)}}
+@keyframes k14float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes k14wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@keyframes k14flick{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.12) rotate(-5deg)}60%{transform:scale(.95) rotate(4deg)}}
+@keyframes k14ring{0%,100%{transform:rotate(0)}15%{transform:rotate(22deg)}30%{transform:rotate(-20deg)}45%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}75%{transform:rotate(5deg)}}
+@keyframes k14toast{0%{opacity:0;transform:translate(-50%,-30px) scale(.7)}12%{opacity:1;transform:translate(-50%,0) scale(1.06)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px) scale(.96)}}
+@keyframes k14rise{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-62vh) rotate(var(--r)) scale(1.1)}}
+@media(max-width:560px){.k14reel{height:126px}}
+@media(prefers-reduced-motion:reduce){.k14reel i,.k14reel::after,.k14steam b,.col .none::before,.col .none::after,#greet::after,.stat.hot .si .k14e,.k14toast .k14e{animation:none!important}.k14reel i:first-child{opacity:1}.k14steam b,.col .none::after{display:none}.k14toast{animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="swLf" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#4E9E5E"/><stop offset="0.7" stop-color="#2D7A43"/><stop offset="1" stop-color="#1F5E33"/></radialGradient><linearGradient id="swDz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98E"/><stop offset="0.45" stop-color="#E8B05A"/><stop offset="1" stop-color="#B97A2E"/></linearGradient><radialGradient id="swIdl" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.65" stop-color="#F3EDDD"/><stop offset="1" stop-color="#D5C9AB"/></radialGradient><path id="swTop" d="M60 200 A130 130 0 0 1 320 200"/><path id="swBot" d="M27 200 A163 163 0 0 0 353 200"/><g id="swEmblem"><g transform="translate(190 168) scale(0.78) translate(-190 -200)"><circle cx="190" cy="200" r="178" fill="#1E4733" style="transform-origin:190px 200px"/><circle pathLength="1" cx="190" cy="200" r="178" fill="none" stroke="#E8C97A" stroke-width="2.5"/><circle pathLength="1" cx="190" cy="200" r="171" fill="none" stroke="#E8C97A" stroke-width="0.8"/><circle pathLength="1" cx="190" cy="200" r="112" fill="none" stroke="#E8C97A" stroke-width="2.4"/><g><g style="transform-origin:190px 200px"><circle cx="190" cy="200" r="102" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-dasharray="0.1 6" stroke-linecap="round"/></g></g><g><g transform="translate(190 200) scale(1.7) translate(-190 -201)" fill="none" stroke="#E8C97A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M190 160 C213 180 213 220 190 242 C167 220 167 180 190 160 Z"/><path pathLength="1" d="M190 170 L190 238 M190 188 L178 176 M190 188 L202 176 M190 204 L177 191 M190 204 L203 191 M190 220 L179 208 M190 220 L201 208"/></g></g><text style="fill:#E8C97A;font-family:Fraunces,Georgia,serif;font-size:20px;"><textPath href="#swTop" startOffset="50%" text-anchor="middle"><tspan style="letter-spacing:7px">HOMEMADE TIFFINS</tspan></textPath></text><g><g text-anchor="middle" font-family="&apos;Tiro Telugu&apos;,&apos;Noto Serif Telugu&apos;,&apos;Noto Sans Telugu&apos;,&apos;Nirmala UI&apos;,Gautami,serif"><text transform="translate(42.3 268.9) rotate(65)" style="fill:#F6EBD0;font-size:21px">రు</text><text transform="translate(52.5 287.6) rotate(57.5)" style="fill:#F6EBD0;font-size:21px">చి</text><text transform="translate(66.1 305.9) rotate(49.5)" style="fill:#F6EBD0;font-size:21px">లో</text><text transform="translate(88.5 327.6) rotate(38.5)" style="fill:#F6EBD0;font-size:21px">ఆ</text><text transform="translate(108.5 341.2) rotate(30)" style="fill:#F6EBD0;font-size:21px">రో</text><text transform="translate(135.6 353.6) rotate(19.5)" style="fill:#F6EBD0;font-size:21px">గ్యం</text></g><circle cx="168" cy="355.5" r="2.4" fill="#E8C97A"/><text style="fill:#F6EBD0;font-family:Fraunces,Georgia,serif;font-size:15px"><textPath href="#swBot" startOffset="262">HOMEMADE TIFFIN</textPath></text></g><g style="transform-origin:36px 200px;"><circle cx="36" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(26 192) scale(0.36)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><g transform="translate(45 195) scale(0.42)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><ellipse cx="27" cy="218" rx="11" ry="5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M24 217 q5 -6 11 -2 q-5 5 -11 2 Z" fill="#2B6B2B"/><ellipse cx="46" cy="220" rx="10" ry="4.5" fill="#B9C773" stroke="#98A659" stroke-width="0.8"/></g><g style="transform-origin:344px 200px;"><circle cx="344" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(342 190) rotate(-20) scale(0.33)"><ellipse cy="32" rx="68" ry="6" fill="#0B2A17" opacity="0.4"/><rect x="-60" y="-26" width="120" height="52" fill="url(#swDz)"/><ellipse cx="60" cy="0" rx="11" ry="26" fill="#EDBE69" stroke="#C98A38" stroke-width="1.5"/><path d="M-38 -26 Q-20 -4 -34 26 M-6 -26 Q12 -4 0 26 M26 -26 Q42 -6 32 26" stroke="#B8661E" stroke-width="7" fill="none" opacity="0.7" stroke-linecap="round"/><rect x="-56" y="-23" width="112" height="7" rx="3.5" fill="#FBE3A6" opacity="0.55"/><ellipse cx="-60" cy="0" rx="13" ry="26" fill="#8F5A20" stroke="#C98A38" stroke-width="1.5"/><ellipse cx="-58" cy="1" rx="8" ry="18" fill="#D8A24C"/></g><path d="M324 215 Q325 227 335 228 Q345 227 346 215 Z" fill="#1A1A1A"/><ellipse cx="335" cy="215" rx="11" ry="4" fill="#2A2A2A" stroke="#555" stroke-width="0.8"/><ellipse cx="335" cy="215.5" rx="9" ry="3" fill="#C8601A"/><ellipse cx="356" cy="220" rx="9" ry="4.5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M352 219 q5 -6 10 -2 q-5 5 -10 2 Z" fill="#2B6B2B"/></g></g></g></defs></svg>
@@ -818,6 +859,7 @@ body.pwopen{overflow:hidden}
 <div class="pwm" id="pwm" role="dialog" aria-modal="true" aria-labelledby="pwmt" hidden><form id="pwform" autocomplete="off"><h2 id="pwmt">Change password</h2><p>Signed in as <b id="pwwho"></b>. This login is shared, so everyone who uses the kitchen site will need the new password.</p><label for="pwcur">Current password</label><div class="pwrow"><input id="pwcur" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pweye" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A10.7 10.7 0 0 1 12 5.5C18.4 5.5 22 12 22 12a17 17 0 0 1-3.3 4.1M6.5 6.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><label for="pwnew">New password</label><div class="pwrow"><input id="pwnew" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pweye" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A10.7 10.7 0 0 1 12 5.5C18.4 5.5 22 12 22 12a17 17 0 0 1-3.3 4.1M6.5 6.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><label for="pwnew2">New password again</label><div class="pwrow"><input id="pwnew2" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pweye" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A10.7 10.7 0 0 1 12 5.5C18.4 5.5 22 12 22 12a17 17 0 0 1-3.3 4.1M6.5 6.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><p class="lok" id="pwmsg" hidden></p><div class="row"><button class="btn fill" id="pwgo" type="submit">Change password</button><button class="btn mute" type="button" data-pwclose="1">Cancel</button></div><button class="lnk" id="pwreset" type="button">Forgot the current password? Email me a reset link</button></form></div>
 <main class="wrap">
   <form class="login" id="login" hidden>
+    <div class="k14reel" aria-hidden="true"><i style="--i:0;background-image:url(assets/img/dish/idli.jpg)"></i><i style="--i:1;background-image:url(assets/img/dish/md.jpg)"></i><i style="--i:2;background-image:url(assets/img/dish/vada.jpg)"></i><i style="--i:3;background-image:url(assets/img/dish/poori.jpg)"></i><s class="k14steam"><b></b><b></b><b></b></s><span class="k14tag">☕ Fresh from the kitchen</span></div>
     <div class="lemb"><svg viewBox="40 24 300 290" aria-hidden="true"><use href="#swEmblem"/></svg></div><h1>Kitchen sign in</h1><p>For Swastha Tiffins staff only.</p>
     <label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required>
     <label for="pw">Password</label><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="pweye" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A10.7 10.7 0 0 1 12 5.5C18.4 5.5 22 12 22 12a17 17 0 0 1-3.3 4.1M6.5 6.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
@@ -966,7 +1008,7 @@ else if(window.SW_FB&&window.SW_FB.projectId){
 var $=function(s){return document.querySelector(s)};
 var prepOpen=false,orders=[],msgs=[],view='live',mcol='todo',q='',unsub=null,munsub=null,seen=null,mseen=null,soundOn=true,ac=null,armed={},flashIds={},lastBeep=0,wl=null;
 var COLS={todo:['payment_check','new'],cooking:['cooking'],ready:['ready']};
-var COLN={todo:'New orders',cooking:'Preparing',ready:'Ready for pickup'};
+var COLN={todo:'🆕 New orders',cooking:'👩‍🍳 Preparing',ready:'🔔 Ready for pickup'};
 var DONE=['collected','payment_failed','cancelled'];
 var STAT={payment_check:'Check payment',new:'New order',cooking:'Cooking',ready:'Ready',collected:'Collected',payment_failed:'Payment not found',cancelled:'Cancelled'};
 var PRICE={"Idly (4)":40,"Sambar Idly (2)":35,"Ghee Karam Idly (4)":50,"Ghee Karam Idly (2)":30,"Special Idly":50,"Vada (4)":40,"Sambar Vada (2)":35,"Poori (2)":40,"Punugulu":40,"Bajji":40,"Upma":30,"Plain Dosa":40,"Onion Dosa":50,"Masala Dosa":50,"Rava Dosa":50,"Ghee Karam Dosa":50,"Upma Dosa":50,"Uttapam":50,"Egg Dosa":50,"Paneer Dosa":60,"Cheese Dosa":60,"Carrot Dosa":60,"Beetroot Dosa":60,"Kaju Dosa":100,"Pesarattu":40,"Onion Pesarattu":50,"Upma Pesarattu":50,"Ragi Idly (3)":50,"Ragi Dosa":40,"Onion Ragi Dosa":50,"Upma Ragi Dosa":50};
@@ -1438,7 +1480,7 @@ window.OPS=OPS;
 /* cancel requests on Live */
 function cxLive(){var l=msgs.filter(function(m){return m.status!=='done'&&/^Cancel order \w+/.test(m.topic||'')});if(!l.length)return '';return '<section class="cxlive"><h2>Cancel requests <i>'+l.length+'</i></h2><div class="list">'+l.map(function(m){return cxcard(m,/^Cancel order (\w+)/.exec(m.topic)[1])}).join('')+'</div></section>'}
 function isCod(o){return o.pay==='cod'}
-var PAYCUT=1796999307347;
+var PAYCUT=1797009339084;
 function owes(o){if(!isCod(o)||o.counterPaid)return false;if(o.status==='cancelled'||o.status==='payment_failed'||o.status==='payment_check')return false;if(o.status==='collected'&&ms(o)<PAYCUT)return false;return Date.now()-ms(o)<7*86400000}
 function owedList(){return orders.filter(owes).sort(function(a,b){return ms(a)-ms(b)})}
 function owedSum(l){return l.reduce(function(a,o){return a+(+o.tot||0)},0)}
@@ -1479,12 +1521,14 @@ var IC={
  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 function ic(n,c){return '<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
-var COLS_S={todo:'New',cooking:'Preparing',ready:'Ready'};
+var COLS_S={todo:'🆕 New',cooking:'👩‍🍳 Preparing',ready:'🔔 Ready'};
 var NI={live:['Orders','bag'],done:['Done today','check'],msgs:['Messages','chat'],cancel:['Cancelled','ban'],sales:['Sales','chart'],report:['Report','doc'],menu:['Menu','menu'],shop:['Shop','store'],stock:['Stock','box'],waste:['Wastage','leaf'],staff:['Staff','users']};
 var flt='all',accArm=false,owedOpen=null;
+var K14E={live:'🍽️',done:'✅',msgs:'💬',cancel:'🚫',sales:'📈',report:'🧾',menu:'📋',shop:'🏪',stock:'📦',waste:'♻️',staff:'👥'},K14T={flame:'🔥',bag:'🍽️',rupee:'💰',wallet:'💵',qr:'📲',alert:'⏳',timer:'⏱️'};
+function k14e(m,k,fb){var e=m[k];return e?'<span class="k14e" aria-hidden="true">'+e+'</span>':ic(fb)}
 function navPaint(nav,mnew){
   var have={};nav.forEach(function(n){have[n[0]]=1});
-  function b(k,x){if(!have[k])return '';var n=NI[k];return '<button type="button" class="chip'+(x?' '+x:'')+(view===k?' on':'')+'" data-v="'+k+'">'+ic(n[1])+'<span class="lb">'+n[0]+'</span>'+(k==='msgs'&&mnew?'<i>'+mnew+'</i>':'')+(k==='cancel'&&typeof kcDue==='function'&&kcDue()?'<i>'+kcDue()+'</i>':'')+'</button>'}
+  function b(k,x){if(!have[k])return '';var n=NI[k];return '<button type="button" class="chip'+(x?' '+x:'')+(view===k?' on':'')+'" data-v="'+k+'">'+k14e(K14E,k,n[1])+'<span class="lb">'+n[0]+'</span>'+(k==='msgs'&&mnew?'<i>'+mnew+'</i>':'')+(k==='cancel'&&typeof kcDue==='function'&&kcDue()?'<i>'+kcDue()+'</i>':'')+'</button>'}
   var thm='<button type="button" class="chip thm" data-thm="1">'+ic('moon')+'<span class="lb">Dark mode</span><span class="tk"></span></button>';
   var pwc='<button type="button" class="chip pwc" data-pw="1">'+ic('lock')+'<span class="lb">Password</span></button>';
   var out='<button type="button" class="chip out" data-out="1">'+ic('out')+'<span class="lb">Sign out</span></button>';
@@ -1540,7 +1584,7 @@ function stats(){
   var yd=dayAgo(1),cut=Date.now()-864e5,yo=orders.filter(function(o){return istDay(ms(o))===yd&&ms(o)<=cut&&o.status!=='cancelled'&&o.status!=='payment_failed'});
   var yrev=yo.reduce(function(a,o){return a+(+o.tot||0)},0);
   var wk=[];for(var i=6;i>=0;i--)wk.push(sumT(ordersOn(dayAgo(i))));
-  function tile(cls,icn,val,lab,extra){return '<div class="stat'+(cls?' '+cls:'')+'"><span class="si">'+ic(icn)+'</span><b>'+val+'</b><span class="l">'+lab+'</span>'+(extra||'')+'</div>'}
+  function tile(cls,icn,val,lab,extra){return '<div class="stat'+(cls?' '+cls:'')+'"><span class="si">'+k14e(K14T,icn,icn)+'</span><b>'+val+'</b><span class="l">'+lab+'</span>'+(extra||'')+'</div>'}
   $('#stats').innerHTML=
    tile('hot','flame',waiting,'Active orders')+
    tile('','bag',ok.length,'Orders today',dlt(ok.length,yo.length).replace('vs yesterday','vs yesterday'))+
@@ -2421,12 +2465,18 @@ function render(){
   al+=kcBanner();$('#alerts').innerHTML=al;
 }
 /* ---------- data ---------- */
+function kSan(o){try{var t=function(v,n){return v==null?'':String(v).slice(0,n)},num=function(v){return typeof v==='number'&&isFinite(v)?v:0},ts=function(v){return typeof v==='number'&&isFinite(v)&&v>1e12&&v<4102444800000?v:0};
+if('code' in o)o.code=t(o.code,12)||'?';if('name' in o)o.name=t(o.name,60);if('phone' in o)o.phone=t(o.phone,10);if('notes' in o)o.notes=t(o.notes,200);if('arriveLabel' in o)o.arriveLabel=t(o.arriveLabel,60);
+if('tot' in o)o.tot=num(o.tot);if('later' in o)o.later=o.later===true;if('pay' in o&&o.pay!=='upi')o.pay='cod';
+if('readyAtMs' in o)o.readyAtMs=ts(o.readyAtMs);if('clientAt' in o)o.clientAt=ts(o.clientAt);
+var L=Array.isArray(o.lines)?o.lines:[];o.lines=L.filter(function(l){return l&&typeof l==='object'&&!Array.isArray(l)}).slice(0,40).map(function(l){var q=num(l.q);return {n:t(l.n,120),q:q<0?0:Math.min(q,999),a:num(l.a)}})}catch(e){o.lines=[]}return o}
 function onOrders(list,fromCache){
+  list=(list||[]).map(kSan);
   var first=seen===null;if(first)seen={};
   var fresh=false;
   list.forEach(function(o){if(!seen[o._id]){seen[o._id]=1;if(!first&&(o.status==='new'||o.status==='payment_check')){fresh=true;flashIds[o._id]=1;setTimeout(function(id){delete flashIds[id]}.bind(null,o._id),6000)}}});
   orders=list;
-  if(fresh){beep();mcol='todo';if(view!=='live')view='live'}
+  if(fresh){beep();try{if(window.k14Pop)k14Pop()}catch(e){}mcol='todo';if(view!=='live')view='live'}
   render();
   $('#dot').className='dot on';$('#connT').textContent=fromCache?'Offline, saved orders':'Live';
 }
@@ -2490,6 +2540,17 @@ setInterval(function(){tick();if(!$('#board').hidden&&document.activeElement.id!
 /* repeat the chime every 2 minutes while a new order is still waiting */
 setInterval(function(){if(!unsub||!soundOn)return;var w=orders.some(function(o){return (o.status==='new'||o.status==='payment_check')&&Date.now()-ms(o)>120000});if(w&&Date.now()-lastBeep>120000)beep()},5000);
 window.addEventListener('error',function(e){try{err('Something went wrong. Refresh the page.')}catch(x){}});
+})();
+</script>
+<script id="k14js">
+(function(){var red=false;try{red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+window.k14Pop=function(){try{
+var t=document.createElement('div');t.className='k14toast';t.setAttribute('role','status');t.innerHTML='<span class="k14e" aria-hidden="true">🔔</span> New order!';document.body.appendChild(t);setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},2700);
+if(red)return;
+var f=document.createElement('div');f.className='k14fx';f.setAttribute('aria-hidden','true');
+var E=['🍽️','✨','🔔','🎉','😋','🥳','🧡'];
+for(var i=0;i<16;i++){var p=document.createElement('span');p.textContent=E[i%E.length];p.style.setProperty('--x',(Math.random()*76+10)+'%');p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--r',(Math.random()*80-40)+'deg');p.style.setProperty('--s',(Math.random()*.8+.9).toFixed(2));p.style.animationDelay=(Math.random()*.5).toFixed(2)+'s';f.appendChild(p)}
+document.body.appendChild(f);setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f)},2900)}catch(e){}};
 })();
 </script>
 </body>
