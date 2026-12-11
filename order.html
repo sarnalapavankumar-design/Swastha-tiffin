@@ -2414,11 +2414,11 @@ function payHtml(o){
   var panel=ph?('<p class="hint">Tap your payment app. The amount and your order number are filled in for you.</p>'+
       '<div class="row2"><a class="btn center" href="'+upiLink()+'">Pay '+rs(o.tot)+' now</a></div>'+
       '<div class="row3"><a class="btn ghost center" href="tez://upi/pay?'+qs+'">Google Pay</a><a class="btn ghost center" href="phonepe://pay?'+qs+'">PhonePe</a><a class="btn ghost center" href="paytmmp://pay?'+qs+'">Paytm</a></div>'+
-      '<p class="hint">The first button opens a list of every UPI app on your phone. When you are done, come back here and tap the button at the bottom.</p>'+
-      '<details class="alt"><summary>Show QR code or pay by hand</summary>'+manual+'</details>')
+      '<p class="hint">The first button opens a list of every UPI app on your phone. After you pay, come back to this page and we send your order to our kitchen by ourselves. If that does not happen, tap the button at the bottom.</p>'+
+      '<details class="alt"><summary>Trouble paying? Show QR code or pay by hand</summary>'+manual+'</details>')
     :('<p class="hint">You are on a computer, which cannot open payment apps. Scan the code with the UPI app on your phone, or open this page on your phone to pay in one tap.</p>'+
       '<div class="upiqr" id="upiQr" aria-label="UPI QR code"></div><p class="hint" style="text-align:center">Scan with Google Pay, PhonePe, Paytm, WhatsApp or any UPI app</p>'+
-      '<details class="alt"><summary>Pay by hand instead</summary>'+
+      '<details class="alt"><summary>Trouble paying? Pay by hand instead</summary>'+
       '<div class="upibox"><div><small>UPI ID</small><b id="upiTxt">'+CFG.upiId+'</b></div><button class="btn ghost center" type="button" id="copyUpi">Copy</button></div>'+
       '<div class="upibox"><div><small>Amount</small><b>'+rs(o.tot)+'</b></div><button class="btn ghost center" type="button" id="copyAmt">Copy</button></div>'+
       '<p class="hint">Write <b>'+o.id+'</b> in the payment note.</p></details>');
@@ -2668,9 +2668,16 @@ function onPaid(){
 var payTapped=false;
 function askPaid(){var d=$('#payAsk');if(!d){d=document.createElement('div');d.id='payAsk';d.className='payask';d.innerHTML='<b>Did your payment go through?</b><div><button type="button" class="btn" id="payYes">Yes, I have paid</button><button type="button" class="btn ghost" id="payNo">Not yet</button></div>';document.body.appendChild(d)}d.hidden=false}
 function hideAsk(){var d=$('#payAsk');if(d)d.hidden=true}
-document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&/^(upi|tez|phonepe|paytmmp):/i.test(a.getAttribute('href')||'')&&order&&order.fb&&order.pay==='upi'&&!order.sent)payTapped=true},true);
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&payTapped&&order&&order.fb&&!order.sent&&!order.sending){payTapped=false;askPaid()}});
-window.addEventListener('pageshow',function(){if(payTapped&&order&&order.fb&&!order.sent&&!order.sending){payTapped=false;askPaid()}});
+var hiddenAt=0,AWAY=6000;
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(a&&/^(upi|tez|phonepe|paytmmp):/i.test(a.getAttribute('href')||'')&&order&&order.fb&&order.pay==='upi'&&!order.sent){payTapped=true;hiddenAt=0;order.payOpenedAt=Date.now();persist()}},true);
+function autoSend(){if(!order||!order.fb||order.sent||order.sending||order.pay!=='upi')return;order.paid=true;order.go=true;order.auto=1;paid=true;hideAsk();persist();sendOrder()}
+function returned(){
+  if(!payTapped||!order||!order.fb||order.sent||order.sending||order.pay!=='upi')return;
+  payTapped=false;var away=hiddenAt?Date.now()-hiddenAt:0;hiddenAt=0;
+  if(away>=AWAY)autoSend();else askPaid();
+}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){if(payTapped&&!hiddenAt)hiddenAt=Date.now()}else returned()});
+window.addEventListener('pageshow',function(){returned()});
 var unsub=null,wid=null;
 function stopWatch(){try{if(unsub)unsub()}catch(e){}unsub=null;wid=null}
 function startWatch(){
@@ -2813,6 +2820,7 @@ document.addEventListener('click',function(e){
 },true);
 if(order&&order.fb&&!order.sent&&Date.now()-order.at>30*60000){order=null;try{localStorage.removeItem('sv_order')}catch(e){}}
 if(order&&order.fb&&order.sent)whenFB(startWatch);
+if(order&&order.fb&&!order.sent&&order.pay==='upi'&&order.payOpenedAt&&Date.now()-order.payOpenedAt>AWAY&&Date.now()-order.payOpenedAt<30*60000)whenFB(function(){autoSend()});
 })();
 </script>
 
