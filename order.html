@@ -309,7 +309,7 @@ body{background:radial-gradient(1000px 500px at 100% -10%,rgba(232,201,122,.07),
 .top{background:rgba(10,11,9,.88);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(232,201,122,.16)}
 .brand{gap:16px;padding-block:12px 10px}
 .lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-right:auto;min-width:0}
-.lockup .em{width:48px;height:46px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.lockup .em{width:60px;height:58px;flex:none}
 .lockup b{display:block;font:500 20px/1 var(--display)!important;letter-spacing:.3em!important;color:var(--gold)}
 .lockup small{display:block;font:400 13.5px/1.25 var(--telugu)!important;color:var(--fg)!important;opacity:.88;margin-top:5px;white-space:nowrap}
 .pnav{display:flex;gap:24px}
@@ -328,7 +328,7 @@ body{background:radial-gradient(1000px 500px at 100% -10%,rgba(232,201,122,.07),
 .tab{border-color:rgba(232,201,122,.22)!important;color:var(--fg);font:600 13px var(--body)!important;padding:8px 16px!important;transition:background .3s,color .3s,border-color .3s}
 .tab:hover,.tab.on{background:var(--gold);color:var(--btn-fg);border-color:var(--gold)!important}
 @media (max-width:860px){.pnav{display:none}}
-@media (max-width:520px){.lockup small{font-size:12px!important}.lockup b{font-size:17px!important;letter-spacing:.24em!important}.lockup .em{width:42px;height:40px}.pill{font-size:11px;padding:8px 10px;max-width:118px;white-space:normal;line-height:1.2;text-align:center}}
+@media (max-width:520px){.lockup small{font-size:12px!important}.lockup b{font-size:17px!important;letter-spacing:.24em!important}.lockup .em{width:52px;height:50px}.pill{font-size:11px;padding:8px 10px;max-width:118px;white-space:normal;line-height:1.2;text-align:center}}
 
 /* hero banner */
 .phero{position:relative;margin-top:22px;border-radius:28px;overflow:hidden;min-height:400px;display:flex;align-items:flex-end;isolation:isolate;border:1px solid rgba(232,201,122,.22);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
@@ -382,6 +382,7 @@ body{background:radial-gradient(1000px 500px at 100% -10%,rgba(232,201,122,.07),
 #menu .add:hover{transform:translateY(-1px)}
 #menu .step{border-color:var(--gold)!important;background:rgba(232,201,122,.08)}
 #menu .wi{color:var(--gold)!important;text-decoration:none!important;font-weight:700!important;opacity:.9}
+@media (pointer:coarse){.wi{padding:10px 0;min-height:36px}}
 #menu .wi i{display:none}
 #menu .wi::after{content:" \2192";transition:margin .3s}
 #menu .row:hover .wi::after{margin-left:4px}
@@ -928,7 +929,7 @@ function heroPhotos(){var C=[["Bonda", "\u0c2c\u0c4b\u0c02\u0c21\u0c3e"], ["Ragi
 function heroRun(){var el=$('#heroPic'),s=el.querySelectorAll('.hs'),d=el.querySelectorAll('.dots i'),C=[["Bonda", "\u0c2c\u0c4b\u0c02\u0c21\u0c3e"], ["Ragi Dosa", "\u0c30\u0c3e\u0c17\u0c3f \u0c26\u0c4b\u0c36"], ["Rava Dosa", "\u0c30\u0c35\u0c4d\u0c35 \u0c26\u0c4b\u0c36"], ["Masala Dosa", "\u0c2e\u0c38\u0c3e\u0c32\u0c3e \u0c26\u0c4b\u0c36"], ["Poori", "\u0c2a\u0c42\u0c30\u0c40"]],i=0;
   function show(n){s.forEach(function(x,k){x.classList.toggle('on',k===n)});d.forEach(function(x,k){x.classList.toggle('on',k===n)});$('#hcB').textContent=C[n][0];$('#hcT').textContent=C[n][1]}
   show(0);if(s.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(function(){i=(i+1)%s.length;show(i)},4500)}
-function greetNow(){var h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).format(new Date());return h<5?'Fresh batches start at 5 AM':h<11?'Good morning. Breakfast is hot.':h<13?'Good morning. Last tiffins till 1 PM.':'Thank you for visiting today. See you tomorrow from 5 AM.'}
+function greetNow(){var h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false}).format(new Date());return h<5?'Fresh batches start at 5 AM':h<11?'Good morning. Breakfast is hot.':h<12?'Good morning. Last tiffins till 12 PM.':'Thank you for visiting today. See you tomorrow from 5 AM.'}
 function specialShow(){var s=CFG.special;if(s&&s.name){$('#specN').textContent=s.name+(s.price?' - \u20B9'+s.price:'');$('#specT').textContent=s.note||'';$('#spec').hidden=false}}
 function heroSvg(){
   return '<svg viewBox="0 0 360 170" role="img" aria-label="Idli, dosa, vada and chutneys on a banana leaf">'+
