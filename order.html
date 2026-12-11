@@ -608,6 +608,16 @@ body{background:
 #tabs .tab.on{background:var(--gold)!important;color:#0A0B09!important}
 .unl{box-shadow:0 0 60px -25px rgba(63,166,107,.6)}
 .netBar{position:fixed;top:0;left:0;right:0;z-index:120;background:#7A4A12;color:#FFF3DA;text-align:center;font:700 13.5px var(--body);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+
+/* ===== cancel order ===== */
+#cxBtn{background:none;border:0;color:var(--muted,#B7BFAE);text-decoration:underline;font:600 14px var(--body,inherit);padding:10px 4px;margin-top:6px;cursor:pointer}
+#cxBox{margin-top:10px;padding:14px;border-radius:16px;border:1px solid rgba(239,122,110,.5);background:rgba(239,122,110,.08);text-align:left}
+#cxBox h4{margin:0 0 6px;font:600 16px var(--body,inherit);color:var(--fg,#F5EEE3)}
+#cxBox p,#cxBox label{font-size:14px;line-height:1.45;color:var(--muted,#B7BFAE)}
+#cxBox select,#cxBox input{width:100%;margin:6px 0 10px;padding:12px;border-radius:12px;border:1px solid var(--line,#2A3326);background:#0E120C;color:var(--fg,#F5EEE3);font:500 16px var(--body,inherit)}
+#cxBox .row2{display:flex;gap:8px;flex-wrap:wrap}
+#cxBox .btn.bad{background:#C0483B;color:#fff;border-color:transparent}
+#cxDone{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(63,166,107,.12);border:1px solid rgba(63,166,107,.5);font-size:14px;line-height:1.45;color:var(--fg,#F5EEE3)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="swLf" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#4E9E5E"/><stop offset="0.7" stop-color="#2D7A43"/><stop offset="1" stop-color="#1F5E33"/></radialGradient><linearGradient id="swDz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98E"/><stop offset="0.45" stop-color="#E8B05A"/><stop offset="1" stop-color="#B97A2E"/></linearGradient><radialGradient id="swIdl" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.65" stop-color="#F3EDDD"/><stop offset="1" stop-color="#D5C9AB"/></radialGradient><path id="swTop" d="M60 200 A130 130 0 0 1 320 200"/><path id="swBot" d="M27 200 A163 163 0 0 0 353 200"/><g id="swEmblem"><g transform="translate(190 168) scale(0.78) translate(-190 -200)"><circle cx="190" cy="200" r="178" fill="#1E4733" style="transform-origin:190px 200px"/><circle pathLength="1" cx="190" cy="200" r="178" fill="none" stroke="#E8C97A" stroke-width="2.5"/><circle pathLength="1" cx="190" cy="200" r="171" fill="none" stroke="#E8C97A" stroke-width="0.8"/><circle pathLength="1" cx="190" cy="200" r="112" fill="none" stroke="#E8C97A" stroke-width="2.4"/><g><g style="transform-origin:190px 200px"><circle cx="190" cy="200" r="102" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-dasharray="0.1 6" stroke-linecap="round"/></g></g><g><g transform="translate(190 200) scale(1.7) translate(-190 -201)" fill="none" stroke="#E8C97A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M190 160 C213 180 213 220 190 242 C167 220 167 180 190 160 Z"/><path pathLength="1" d="M190 170 L190 238 M190 188 L178 176 M190 188 L202 176 M190 204 L177 191 M190 204 L203 191 M190 220 L179 208 M190 220 L201 208"/></g></g><text style="fill:#E8C97A;font-family:Fraunces,Georgia,serif;font-size:20px;"><textPath href="#swTop" startOffset="50%" text-anchor="middle"><tspan style="letter-spacing:7px">HOMEMADE TIFFINS</tspan></textPath></text><g><g text-anchor="middle" font-family="&apos;Tiro Telugu&apos;,&apos;Noto Serif Telugu&apos;,&apos;Noto Sans Telugu&apos;,&apos;Nirmala UI&apos;,Gautami,serif"><text transform="translate(42.3 268.9) rotate(65)" style="fill:#F6EBD0;font-size:21px">రు</text><text transform="translate(52.5 287.6) rotate(57.5)" style="fill:#F6EBD0;font-size:21px">చి</text><text transform="translate(66.1 305.9) rotate(49.5)" style="fill:#F6EBD0;font-size:21px">లో</text><text transform="translate(88.5 327.6) rotate(38.5)" style="fill:#F6EBD0;font-size:21px">ఆ</text><text transform="translate(108.5 341.2) rotate(30)" style="fill:#F6EBD0;font-size:21px">రో</text><text transform="translate(135.6 353.6) rotate(19.5)" style="fill:#F6EBD0;font-size:21px">గ్యం</text></g><circle cx="168" cy="355.5" r="2.4" fill="#E8C97A"/><text style="fill:#F6EBD0;font-family:Fraunces,Georgia,serif;font-size:15px"><textPath href="#swBot" startOffset="262">HOMEMADE TIFFIN</textPath></text></g><g style="transform-origin:36px 200px;"><circle cx="36" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(26 192) scale(0.36)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><g transform="translate(45 195) scale(0.42)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><ellipse cx="27" cy="218" rx="11" ry="5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M24 217 q5 -6 11 -2 q-5 5 -11 2 Z" fill="#2B6B2B"/><ellipse cx="46" cy="220" rx="10" ry="4.5" fill="#B9C773" stroke="#98A659" stroke-width="0.8"/></g><g style="transform-origin:344px 200px;"><circle cx="344" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(342 190) rotate(-20) scale(0.33)"><ellipse cy="32" rx="68" ry="6" fill="#0B2A17" opacity="0.4"/><rect x="-60" y="-26" width="120" height="52" fill="url(#swDz)"/><ellipse cx="60" cy="0" rx="11" ry="26" fill="#EDBE69" stroke="#C98A38" stroke-width="1.5"/><path d="M-38 -26 Q-20 -4 -34 26 M-6 -26 Q12 -4 0 26 M26 -26 Q42 -6 32 26" stroke="#B8661E" stroke-width="7" fill="none" opacity="0.7" stroke-linecap="round"/><rect x="-56" y="-23" width="112" height="7" rx="3.5" fill="#FBE3A6" opacity="0.55"/><ellipse cx="-60" cy="0" rx="13" ry="26" fill="#8F5A20" stroke="#C98A38" stroke-width="1.5"/><ellipse cx="-58" cy="1" rx="8" ry="18" fill="#D8A24C"/></g><path d="M324 215 Q325 227 335 228 Q345 227 346 215 Z" fill="#1A1A1A"/><ellipse cx="335" cy="215" rx="11" ry="4" fill="#2A2A2A" stroke="#555" stroke-width="0.8"/><ellipse cx="335" cy="215.5" rx="9" ry="3" fill="#C8601A"/><ellipse cx="356" cy="220" rx="9" ry="4.5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M352 219 q5 -6 10 -2 q-5 5 -10 2 Z" fill="#2B6B2B"/></g></g></g></defs></svg>
@@ -2536,6 +2546,7 @@ else if(window.SW_FB&&window.SW_FB.projectId){
     const db=S.getFirestore(A.initializeApp(window.SW_FB));
     window.FB={ready:true,
       create:function(id,data){data.createdAt=S.serverTimestamp();return S.setDoc(S.doc(db,'orders',id),data)},
+      sendMsg:function(d){d.createdAt=S.serverTimestamp();return S.addDoc(S.collection(db,'messages'),d)},
       watch:function(id,cb){return S.onSnapshot(S.doc(db,'orders',id),function(s){cb(s.exists()?s.data():null)},function(e){console.warn(e)})}};
     window.dispatchEvent(new Event('fbready'));
   }catch(e){console.warn('Live ordering not available, using WhatsApp',e)}
@@ -2639,6 +2650,54 @@ function paintFb(){
   try{window.__tick&&window.__tick()}catch(e){}
 }
 var _pd2=paintDone;paintDone=function(){_pd2();paintFb()};
+
+
+(function(){
+function q(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[<>&"]/g,'')}
+var live=function(){return order&&order.live||'new'};
+function cxUI(){
+  try{
+  if(!order||!order.fb||!order.sent)return;
+  var a=q('#waSend');if(!a)return;var host=a.parentNode;
+  var b=q('#cxBtn'),box=q('#cxBox'),dn=q('#cxDone');
+  if(!b){b=document.createElement('button');b.type='button';b.id='cxBtn';b.textContent='Cancel this order';host.appendChild(b);
+    b.addEventListener('click',function(){var bx=q('#cxBox');if(bx)bx.hidden=!bx.hidden});
+    box=document.createElement('div');box.id='cxBox';box.hidden=true;host.appendChild(box);
+    dn=document.createElement('div');dn.id='cxDone';dn.hidden=true;host.appendChild(dn);
+  }
+  var st=live(),paid=order.pay==='upi'&&['cooking','ready','collected','payment_check','new'].indexOf(st)>-1;
+  var can=(st==='new'||st==='payment_check')&&!order.cx;
+  b.hidden=!can;
+  if(!can){box.hidden=true}
+  if(order.cx&&st!=='cancelled'){dn.hidden=false;dn.innerHTML='<b>Cancel request sent.</b> Our kitchen will confirm on WhatsApp'+(order.pay==='upi'?'. If you already paid by UPI, your refund is sent from our UPI to the number or UPI ID you gave, usually within 24 hours.':'.')}
+  else if(st==='cancelled'){dn.hidden=false;dn.innerHTML='<b>Your order is cancelled.</b>'+(order.pay==='upi'?' If you paid by UPI, we will send your refund to the same UPI within 24 hours. Message us on WhatsApp if it has not arrived.':' Nothing to pay.')}
+  else if(st==='cooking'||st==='ready'){dn.hidden=false;dn.innerHTML='Your order is already being prepared, so it cannot be cancelled here. Please message us on WhatsApp.'}
+  else dn.hidden=true;
+  if(can&&!box.dataset.built){
+    box.dataset.built=1;
+    box.innerHTML='<h4>Cancel order '+esc(order.id)+'?</h4><p>You can cancel until we start cooking.'+(order.pay==='upi'?' If you already paid, we refund the full amount by UPI.':'')+'</p>'+
+     '<label for="cxWhy">Reason</label><select id="cxWhy"><option>Changed my mind</option><option>Ordered by mistake</option><option>Will take too long</option><option>Other</option></select>'+
+     (order.pay==='upi'?'<label for="cxUpi">Refund to (optional): UPI ID or mobile number</label><input id="cxUpi" inputmode="text" autocomplete="off" maxlength="60" placeholder="Leave empty to refund to the number you ordered with"><p style="font-size:12.5px">Only enter a UPI ID that belongs to you. We never ask for card numbers, PINs or OTPs.</p>':'')+
+     '<div class="row2"><button type="button" class="btn bad" id="cxSend">Send cancel request</button><button type="button" class="btn" id="cxKeep">Keep my order</button></div><p id="cxErr" style="color:#FFB4A9;display:none"></p>';
+    q('#cxKeep').addEventListener('click',function(){box.hidden=true});
+    q('#cxSend').addEventListener('click',function(){
+      var btn=this,why=q('#cxWhy').value,u=q('#cxUpi')?q('#cxUpi').value.trim():'',er=q('#cxErr');er.style.display='none';
+      if(u&&!/^[A-Za-z0-9._\-]{2,40}@[A-Za-z]{2,20}$/.test(u)&&!/^[6-9]\d{9}$/.test(u)){er.textContent='Enter a valid UPI ID like name@bank, or a 10 digit mobile number.';er.style.display='block';return}
+      if(!window.FB||!FB.sendMsg){er.textContent='Cancel is not available right now. Please message us on WhatsApp.';er.style.display='block';return}
+      btn.disabled=true;btn.textContent='Sending...';
+      var msg='Order '+order.id+' (Rs '+order.tot+', '+(order.pay==='upi'?'UPI':'cash')+') cancel request.\nReason: '+why+(order.pay==='upi'?'\nRefund to: '+(u||('number '+order.phone)):'');
+      FB.sendMsg({name:order.name,phone:order.phone,email:'',topic:'Cancel order '+order.id,message:msg,status:'new'}).then(function(){
+        order.cx=Date.now();persist();box.hidden=true;cxUI();
+      }).catch(function(){btn.disabled=false;btn.textContent='Send cancel request';er.textContent='Could not send. Check your internet or message us on WhatsApp.';er.style.display='block'});
+    });
+  }
+  }catch(e){console.warn(e)}
+}
+var _pf=paintFb;paintFb=function(){_pf();cxUI()};
+})();
+
+
 var _p2=place;
 place=function(){
   var before=order;_p2();

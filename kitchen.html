@@ -146,6 +146,12 @@ body.tv .stats{display:none}
 .prep.open .items{max-height:900px}
 .prep h3{display:flex;align-items:center;justify-content:space-between}
 .prep h3 button{border:0;background:none;color:var(--gold);font-size:13px;font-weight:600;padding:2px 4px}
+.cxcard{border-color:rgba(239,122,110,.7)!important}
+.cxcard .tag.red{background:rgba(239,122,110,.2);color:#FFC9C2;border-color:rgba(239,122,110,.6)}
+.refund{padding:10px 12px;border-radius:10px;background:rgba(227,167,63,.14);border:1px solid var(--gold);font-weight:600;font-size:15px}
+.refund small{display:block;font-weight:500;color:var(--muted);margin-top:3px}
+.refund code{font:700 17px ui-monospace,monospace;color:var(--gold);user-select:all}
+.warnbox{padding:10px 12px;border-radius:10px;background:rgba(239,122,110,.15);border:1px solid rgba(239,122,110,.6);color:#FFC9C2;font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
@@ -200,6 +206,7 @@ else if(window.SW_FB&&window.SW_FB.projectId){
       setStatus:function(id,st){var u={status:st,updatedAt:S.serverTimestamp()};u['t_'+st]=Date.now();return S.updateDoc(S.doc(db,'orders',id),u)},
       watchMsgs:function(cb,err){var q=S.query(S.collection(db,'messages'),S.orderBy('createdAt','desc'),S.limit(100));
         return S.onSnapshot(q,function(s){cb(s.docs.map(norm))},err)},
+      setRefund:function(id){return S.updateDoc(S.doc(db,'orders',id),{refunded:true,refundedAt:Date.now(),updatedAt:S.serverTimestamp()})},
       closeMsg:function(id){return S.updateDoc(S.doc(db,'messages',id),{status:'done'})}};
     window.dispatchEvent(new Event('kbready'));
   }catch(e){console.warn(e);window.dispatchEvent(new Event('kbfail'))}
@@ -283,14 +290,32 @@ function card(o){
    '<span class="agebar"></span><div class="top"><span class="code">'+esc(o.code)+'</span><span class="tag">'+esc(STAT[o.status]||o.status)+'</span><span class="ago">'+ago(ms(o))+'</span></div>'+
    '<div class="who">'+esc(o.name)+'<a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a><a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
    '<div class="tags"><span class="tag '+(upi?'upi':'cash')+'">'+(upi?'UPI: check '+rs(o.tot)+' for '+esc(o.code):'Cash at pickup')+'</span>'+pickup(o)+'</div>'+
-   (pi==null?'':'<div class="pcheck">&#9888; Price check: menu prices add up to '+rs(pi)+', but this order says '+rs(o.tot)+'. Check before accepting.</div>')+
+   ((o.status==='cancelled'&&upi&&!o.refunded)?'<div class="refund">Refund due: '+rs(o.tot)+' by UPI<small>Pay it back from your UPI app, then tap Mark refunded.</small></div><div class="acts"><button type="button" class="btn ok fill" data-refund="'+id+'">Mark refunded</button></div>':'')+(o.refunded?'<div class="tag cash">Refunded</div>':'')+(pi==null?'':'<div class="pcheck">&#9888; Price check: menu prices add up to '+rs(pi)+', but this order says '+rs(o.tot)+'. Check before accepting.</div>')+
    '<ul class="lines">'+lines+'</ul>'+(o.notes?'<div class="note">Note: '+esc(o.notes)+'</div>':'')+
    '<div class="tot"><span>Total</span><span>'+rs(o.tot)+'</span></div>'+(a?'<div class="acts">'+a+'</div>':'')+'</article>';
 }
-function mcard(m){var id=esc(m._id),wa='https://wa.me/91'+esc(m.phone);
+function mcard(m){var mm=/^Cancel order (\w+)/.exec(m.topic||'');if(mm)return cxcard(m,mm[1]);var id=esc(m._id),wa='https://wa.me/91'+esc(m.phone);
   return '<article class="card"><div class="top"><span class="code" style="font-size:20px">'+esc(m.topic||'Message')+'</span><span class="tag">'+(m.status==='done'?'Done':'New')+'</span><span class="ago">'+ago(ms(m))+'</span></div>'+
    '<div class="who">'+esc(m.name)+'<a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a><a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+(m.email?'<div><a style="color:var(--gold)" href="mailto:'+esc(m.email)+'">'+esc(m.email)+'</a></div>':'')+
    '<div class="note" style="white-space:pre-wrap">'+esc(m.message)+'</div>'+(m.status!=='done'?'<div class="acts"><button type="button" class="btn ok fill" data-msg="'+id+'">Mark as replied</button></div>':'')+'</article>'}
+function cxcard(m,code){
+  var id=esc(m._id),wa='https://wa.me/91'+esc(m.phone),o=orders.filter(function(x){return x.code===code})[0],done=m.status==='done',h;
+  h='<article class="card cxcard"><div class="top"><span class="code" style="font-size:22px">Cancel '+esc(code)+'</span><span class="tag red">'+(done?'Handled':'CANCEL REQUEST')+'</span><span class="ago">'+ago(ms(m))+'</span></div>'+
+   '<div class="who">'+esc(m.name)+'<a href="tel:'+esc(m.phone)+'">'+esc(m.phone)+'</a><a href="'+wa+'" target="_blank" rel="noopener">WhatsApp</a></div>'+
+   '<div class="note" style="white-space:pre-wrap">'+esc(m.message)+'</div>';
+  if(!o){return h+'<div class="warnbox">Order not found in today\'s list. Check the order number before doing anything.</div>'+(done?'':'<div class="acts"><button type="button" class="btn ok fill" data-msg="'+id+'">Mark as handled</button></div>')+'</article>'}
+  var upi=o.pay==='upi',match=String(o.phone).slice(-10)===String(m.phone).slice(-10),st=o.status,cancelled=st==='cancelled';
+  h+='<div class="tags"><span class="tag">Order now: '+esc(STAT[st]||st)+'</span><span class="tag '+(upi?'upi':'cash')+'">'+(upi?'UPI '+rs(o.tot):'Cash '+rs(o.tot))+'</span></div>';
+  if(!match)h+='<div class="warnbox">&#9888; The phone number does not match the order. Do NOT refund. Call the customer on the number saved with the order first.</div>';
+  var cookingNow=(st==='cooking'||st==='ready'||st==='collected');
+  if(cookingNow&&!cancelled)h+='<div class="warnbox">Already '+esc(STAT[st]||st)+'. Cancel only if you agree.</div>';
+  if(upi&&match){var mu=/Refund to: (.+)/.exec(m.message||'');h+='<div class="refund">Refund '+rs(o.tot)+' to: <code>'+esc(mu?mu[1].replace(/^number /,''):o.phone)+'</code><small>First check the money really reached your account (bank or UPI app). Then open your own UPI app and send the refund yourself. Never share your UPI PIN.</small></div>'}
+  if(!done){h+='<div class="acts">';
+    if(!cancelled&&st!=='collected')h+='<button type="button" class="btn bad" data-cxo="'+esc(o._id)+'" data-cxm="'+id+'">Cancel order</button>';
+    if(cancelled&&upi&&!o.refunded&&match)h+='<button type="button" class="btn ok fill" data-refund="'+esc(o._id)+'" data-cxm="'+id+'">Mark refunded</button>';
+    if(cancelled&&(!upi||o.refunded))h+='<button type="button" class="btn ok fill" data-msg="'+id+'">Done</button>';
+    h+='<button type="button" class="btn quick" data-msg="'+id+'">Reject, close</button></div>'}
+  return h+'</article>'}
 /* ---------- report ---------- */
 function report(){
   var t=orders.filter(today).filter(function(o){return o.status!=='cancelled'&&o.status!=='payment_failed'});
@@ -396,6 +421,8 @@ document.addEventListener('click',function(e){
   var u=t.closest('#toast [data-undo]');if(u){var tt=$('#toast');tt.hidden=true;if(tt._fn)tt._fn();return}
   var v=t.closest('[data-v]');if(v){view=v.getAttribute('data-v');render();return}
   var c=t.closest('[data-c]:not(button[data-st])');if(c&&c.classList.contains('chip')){mcol=c.getAttribute('data-c');render();return}
+  var cx=t.closest('button[data-cxo]');if(cx){cx.disabled=true;KB.setStatus(cx.getAttribute('data-cxo'),'cancelled').catch(function(){cx.disabled=false;err('Could not cancel. Check your internet and try again.')});return}
+  var rf=t.closest('button[data-refund]');if(rf){rf.disabled=true;var rid=rf.getAttribute('data-refund'),rm=rf.getAttribute('data-cxm');KB.setRefund(rid).then(function(){if(rm)return KB.closeMsg(rm)}).catch(function(){rf.disabled=false;err('Could not save. Check your internet and try again.')});return}
   var mb=t.closest('button[data-msg]');if(mb){mb.disabled=true;KB.closeMsg(mb.getAttribute('data-msg')).catch(function(){mb.disabled=false;err('Could not update. Check your internet and try again.')});return}
   var b=t.closest('button[data-st]');if(!b)return;
   var id=b.getAttribute('data-id'),st=b.getAttribute('data-st'),o=orders.filter(function(x){return x._id===id})[0],prev=o&&o.status;
