@@ -314,3 +314,50 @@ body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:
 .popgrid .cd:hover img{transform:scale(1.12)}
 .popgrid .cd span{position:absolute;left:8px;bottom:8px;padding:5px 11px;border-radius:999px;background:rgba(10,26,17,.82);border:1px solid rgba(232,201,122,.5);color:#F6E7BB;font:700 12.5px/1 var(--body,inherit);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){.popgrid .rw>div{animation:none}.popgrid .rw{overflow-x:auto}}
+
+/* v5.3 depth and motion. Realistic, transform and opacity only, switched off for reduced motion. */
+:root{--mz:cubic-bezier(.16,1,.3,1)}
+.zhint{margin:12px 0 0;text-align:center;font:600 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(245,238,227,.6)}
+.popgrid .cd,.gal figure{cursor:zoom-in}
+@media (prefers-reduced-motion:no-preference){
+  /* section pop-up: rises out of the page with a little depth, then settles */
+  .rv{opacity:0;transform:perspective(900px) translate3d(0,38px,-70px) rotateX(7deg) scale(.96);transform-origin:50% 100%;transition:opacity .9s var(--mz),transform 1.15s var(--mz)}
+  .rv.in{opacity:1;transform:none}
+  /* dish cards pop in one after another */
+  .rail.in .dish{animation:mzPop .95s var(--mz) backwards}
+  .rail.in .dish:nth-child(2){animation-delay:.09s}.rail.in .dish:nth-child(3){animation-delay:.18s}
+  .rail.in .dish:nth-child(4){animation-delay:.27s}.rail.in .dish:nth-child(n+5){animation-delay:.34s}
+  @keyframes mzPop{from{opacity:0;transform:perspective(900px) translate3d(0,34px,-90px) rotateX(9deg) scale(.93)}to{opacity:1;transform:none}}
+  /* hero: slow settle-in zoom, then a gentle follow of the pointer */
+  .hero video,.hero .poster{scale:1.06;animation:mzHero 2.8s var(--mz) both;translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-9px);transition:translate .8s var(--mz);will-change:transform}
+  @keyframes mzHero{from{scale:1.2}to{scale:1.06}}
+  /* depth tilt that follows the pointer (mouse only, set by script) */
+  .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--mz),box-shadow .6s var(--mz)}
+  .tilt.on{transition:transform .14s linear,box-shadow .4s;box-shadow:0 28px 54px -26px rgba(0,0,0,.8)}
+  .dish img{transition:scale 1.2s var(--mz),transform .2s}
+  .dish:hover img{transform:none;scale:1.08}
+  .gal figure img,.band figure img{scale:var(--zs,1.04);will-change:scale}
+  .gal figure:hover img{transform:none}
+  .btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+}
+@media (hover:none){.tilt{transform:none}}
+
+/* photo viewer: opens out of the photo you touched, with zoom in and out */
+.lb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overscroll-behavior:contain}
+.lb[hidden]{display:none}
+.lbBg{position:absolute;inset:0;background:rgba(5,12,8,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lbFig{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100vw;padding:0 12px}
+.lbStage{touch-action:none;cursor:grab;transform-origin:50% 50%;display:block;border-radius:12px;overflow:hidden;box-shadow:0 40px 90px -30px #000;-webkit-user-select:none;user-select:none}
+.lbStage.pan{cursor:grabbing}
+.lbStage.anim{transition:transform .28s var(--mz)}
+.lbStage img{display:block;max-height:74vh;max-width:92vw;width:auto;height:auto;-webkit-user-drag:none;pointer-events:none}
+.lbCap{font:400 22px/1.2 var(--display);color:var(--ivory);text-align:center;min-height:26px}
+.lbBar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(11,34,23,.9);border:1px solid rgba(232,201,122,.45);box-shadow:0 14px 30px -14px #000}
+.lbBar button{width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:var(--ivory);font:500 24px/1 var(--body);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.lbBar button:hover{background:rgba(232,201,122,.2)}
+.lbBar button:active{transform:scale(.92)}
+.lbBar button:focus-visible{outline:2px solid var(--turmeric);outline-offset:1px}
+.lbBar button[disabled]{opacity:.35;cursor:default}
+.lbPct{min-width:56px;text-align:center;font:700 13px/1 var(--body);color:#F6E7BB;letter-spacing:.04em}
+.lbX{margin-left:6px;background:rgba(232,201,122,.16)!important}
+@media (prefers-reduced-motion:reduce){.lbStage.anim{transition:none}}
