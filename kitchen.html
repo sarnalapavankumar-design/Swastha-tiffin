@@ -180,6 +180,7 @@ header{flex-wrap:wrap;row-gap:6px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:10px}
 .of{display:block}.of span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
 .of input,.of select,.of textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#120E0B;color:var(--fg,#F5EEE3);font:500 16px var(--font);box-sizing:border-box}
+.sgrp{margin-bottom:14px}.sgh{margin:16px 2px 8px;font:800 12px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.sgh span{color:var(--muted);font-weight:700;margin-left:6px}.sn .use{display:block;color:var(--muted);margin-top:2px}.risk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.risk small{display:block;color:#FFB4A9}.so2{font-weight:700;color:#FFC9C2;font-size:12.5px}
 .srow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;margin-bottom:8px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .srow.low{border-color:rgba(239,122,110,.7);background:rgba(239,122,110,.07)}
 .sn{flex:1 1 180px;min-width:0}.sn b{font-size:17px}.sn small,.sq small{display:block;color:var(--muted);font-size:12px}
@@ -193,7 +194,7 @@ header{flex-wrap:wrap;row-gap:6px}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.dgrid figure{margin:0;text-align:center}.dgrid img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}.dgrid figcaption{font-size:12px;margin:4px 0}
 .tl{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line)}.tl li{position:relative;padding:0 0 12px 12px}.tl li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--gold)}.tl small{color:var(--muted)}
 .ovl{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px;cursor:zoom-out}.ovl img{max-width:100%;max-height:100%;border-radius:10px}
-.msec{padding:10px}.mshd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.mshd b{font:700 17px var(--font)}.mshd small{color:var(--muted)}.mbt{display:flex;gap:6px;flex-wrap:wrap}
+.ta{width:100%;background:var(--surface-2,#0f2a1d);color:inherit;border:1px solid var(--line,#2e5842);border-radius:10px;padding:10px;font:inherit;line-height:1.5;resize:vertical;margin:4px 0 10px}.lk{list-style:none;margin:0;padding:0}.lk li{padding:6px 0;border-top:1px solid var(--line,#2e5842);display:flex;gap:10px;flex-wrap:wrap}.lk li:first-child{border-top:0}.lk b{min-width:120px}.msec{padding:10px}.mshd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.mshd b{font:700 17px var(--font)}.mshd small{color:var(--muted)}.mbt{display:flex;gap:6px;flex-wrap:wrap}
 .mrow{display:flex;align-items:center;gap:8px;padding:8px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.mrow.off{opacity:.65}
 .mth{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;background:#1b2a20}.mth.ph{display:grid;place-items:center;font:700 18px var(--font);color:var(--gold)}
 .mn{flex:1 1 140px;min-width:0}.mn b{display:block;font-size:15.5px}.mn small{color:var(--muted);font-size:12.5px}.mp{font:800 17px var(--font);min-width:54px;text-align:right}.mud{display:inline-flex;gap:4px}
@@ -394,7 +395,7 @@ function csv(){
 /* ===== OPS: sales, stock, wastage, staff (owner only) ===== */
 var OPS={d:{inventory:[],wastage:[],staff:[],staffDocs:[],config:[],menuPhotos:[]},subs:[],panel:null,sel:null,confirm:null,force:false,showId:{},busyUp:false,msg:''};
 var OCOLS=['inventory','wastage','staff','staffDocs','config','menuPhotos'];
-function isOps(v){return v==='menu'||v==='sales'||v==='stock'||v==='waste'||v==='staff'}
+function isOps(v){return v==='menu'||v==='shop'||v==='sales'||v==='stock'||v==='waste'||v==='staff'}
 OPS.start=function(){
   if(!KB.watchCol||OPS.subs.length)return;
   OCOLS.forEach(function(c){OPS.subs.push(KB.watchCol(c,function(l){OPS.d[c]=l;if(c==='config')mPriceSync();if(isOps(view))render()},function(){OPS.msg='Could not load '+c+'. Check the security rules and your internet.';if(isOps(view))render()}))});
@@ -448,25 +449,43 @@ function vSales(){
   return h}
 
 /* ---------- STOCK ---------- */
-var SEED=[['Rice (idly)','kg'],['Urad dal','kg'],['Rava','kg'],['Ragi flour','kg'],['Green gram (pesarattu)','kg'],['Refined oil','litre'],['Ghee','kg'],['Onions','kg'],['Potatoes','kg'],['Green chilli','kg'],['Coconut','pcs'],['Eggs','pcs'],['Paneer','kg'],['Cheese','kg'],['Carrot','kg'],['Beetroot','kg'],['Cashew','kg'],['Tea and coffee','kg'],['Gas cylinder','pcs'],['Takeaway boxes','pcs']];
+var MGRP=["Batter and grains", "Dals, spices and pantry", "Oil, ghee, dairy and eggs", "Vegetables, leaves and coconut", "Dry fruit", "Gas and packing"];
+var MSTOCK=[["Idly rice", "kg", 55, "w", 0], ["Urad dal", "kg", 130, "w", 0], ["Rava (sooji)", "kg", 59, "w", 0], ["Ragi flour", "kg", 65, "e", 0], ["Green gram (moong whole)", "kg", 120, "w", 0], ["Rice flour", "kg", 60, "e", 0], ["Besan (gram flour)", "kg", 100, "e", 0], ["Wheat flour (atta)", "kg", 42, "e", 0], ["Toor dal", "kg", 140, "w", 1], ["Chana dal", "kg", 90, "w", 1], ["Roasted gram (putnala pappu)", "kg", 120, "e", 1], ["Peanuts", "kg", 152, "w", 1], ["Tamarind", "kg", 150, "e", 1], ["Dry red chilli", "kg", 320, "w", 1], ["Sambar powder", "kg", 300, "e", 1], ["Turmeric powder", "kg", 220, "e", 1], ["Mustard seeds", "kg", 120, "e", 1], ["Cumin (jeera)", "kg", 350, "e", 1], ["Fenugreek seeds (methi)", "kg", 150, "e", 1], ["Salt", "kg", 25, "e", 1], ["Sunflower oil", "litre", 180, "w", 2], ["Ghee", "kg", 750, "e", 2], ["Paneer", "kg", 450, "e", 2], ["Cheese", "kg", 500, "e", 2], ["Eggs", "pcs", 7, "w", 2], ["Onions", "kg", 55, "w", 3], ["Potatoes", "kg", 45, "w", 3], ["Tomatoes", "kg", 45, "w", 3], ["Green chilli", "kg", 40, "w", 3], ["Carrot", "kg", 65, "w", 3], ["Beetroot", "kg", 60, "w", 3], ["Ginger", "kg", 110, "w", 3], ["Raw banana", "kg", 60, "w", 3], ["Coriander leaves (bunch)", "pcs", 20, "w", 3], ["Curry leaves (bunch)", "pcs", 10, "e", 3], ["Coconut", "pcs", 32, "w", 3], ["Cashew", "kg", 800, "e", 4], ["Gas cylinder (19 kg commercial)", "pcs", 3200, "e", 5], ["Takeaway boxes", "pcs", 5, "e", 5], ["Sambar and chutney cups", "pcs", 2, "e", 5], ["Carry bags", "pcs", 2, "e", 5]];
+var DMAP={"idli": ["Idly rice", "Urad dal", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "sid": ["Idly rice", "Urad dal", "Toor dal", "Tomatoes", "Tamarind", "Sambar powder", "Onions", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "gki": ["Idly rice", "Urad dal", "Ghee", "Dry red chilli", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "gki2": ["Idly rice", "Urad dal", "Ghee", "Dry red chilli", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "spi": ["Idly rice", "Urad dal", "Ghee", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "vada": ["Urad dal", "Onions", "Green chilli", "Sunflower oil", "Coconut", "Roasted gram (putnala pappu)"], "sv": ["Urad dal", "Onions", "Green chilli", "Sunflower oil", "Toor dal", "Tomatoes", "Tamarind", "Sambar powder", "Coconut", "Roasted gram (putnala pappu)"], "poori": ["Wheat flour (atta)", "Sunflower oil", "Potatoes", "Onions"], "pun": ["Idly rice", "Urad dal", "Sunflower oil", "Onions", "Green chilli", "Coconut", "Roasted gram (putnala pappu)"], "bajji": ["Besan (gram flour)", "Rice flour", "Sunflower oil", "Raw banana", "Green chilli"], "upma": ["Rava (sooji)", "Sunflower oil", "Onions", "Green chilli", "Ginger", "Coconut", "Roasted gram (putnala pappu)"], "pd": ["Idly rice", "Urad dal", "Sunflower oil", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "od": ["Idly rice", "Urad dal", "Sunflower oil", "Onions", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "md": ["Idly rice", "Urad dal", "Sunflower oil", "Onions", "Potatoes", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "rd": ["Rava (sooji)", "Rice flour", "Sunflower oil", "Onions", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "gkdo": ["Idly rice", "Urad dal", "Ghee", "Dry red chilli", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "upd": ["Idly rice", "Urad dal", "Rava (sooji)", "Sunflower oil", "Onions", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "utt": ["Idly rice", "Urad dal", "Sunflower oil", "Onions", "Tomatoes", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "gkd": ["Idly rice", "Urad dal", "Sunflower oil", "Eggs", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "paneer": ["Idly rice", "Urad dal", "Sunflower oil", "Paneer", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "cheese": ["Idly rice", "Urad dal", "Sunflower oil", "Cheese", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "carrot": ["Idly rice", "Urad dal", "Sunflower oil", "Carrot", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "beet": ["Idly rice", "Urad dal", "Sunflower oil", "Beetroot", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "kaju": ["Idly rice", "Urad dal", "Ghee", "Cashew", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "pes": ["Green gram (moong whole)", "Green chilli", "Ginger", "Sunflower oil", "Coconut", "Roasted gram (putnala pappu)"], "opes": ["Green gram (moong whole)", "Green chilli", "Ginger", "Sunflower oil", "Onions", "Coconut", "Roasted gram (putnala pappu)"], "upes": ["Green gram (moong whole)", "Green chilli", "Ginger", "Sunflower oil", "Onions", "Rava (sooji)", "Coconut", "Roasted gram (putnala pappu)"], "ri": ["Ragi flour", "Urad dal", "Idly rice", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "ragd": ["Ragi flour", "Sunflower oil", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "ordg": ["Ragi flour", "Sunflower oil", "Onions", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"], "upr": ["Ragi flour", "Sunflower oil", "Onions", "Rava (sooji)", "Coconut", "Roasted gram (putnala pappu)", "Green chilli"]};
+var PRICED='11 Dec 2026';
+function stGrp(i){if(i.grp!=null&&MGRP[i.grp]!=null)return +i.grp;var n=String(i.name||'').toLowerCase();for(var k=0;k<MSTOCK.length;k++)if(MSTOCK[k][0].toLowerCase()===n)return MSTOCK[k][4];return -1}
+function stHas(n){n=n.toLowerCase();return OPS.d.inventory.filter(function(i){return String(i.name||'').toLowerCase()===n})[0]}
+function stMissing(){return MSTOCK.filter(function(m){return !stHas(m[0])}).length}
+function stCounted(i){return (i.hist&&i.hist.length>0)||+i.qty>0}
+function stUsedIn(name){var d=mDoc(),out=[];mSecs().forEach(function(s){s.items.forEach(function(it){var l=DMAP[it.id];if(l&&l.indexOf(name)>-1)out.push(it.n)})});return out}
+function stRisk(){var res=[],any=false;OPS.d.inventory.forEach(function(i){if(stCounted(i))any=true});if(!any)return null;
+  mSecs().forEach(function(s){s.items.forEach(function(it){var l=DMAP[it.id];if(!l)return;var why=[];l.forEach(function(n){var inv=stHas(n);if(!inv||!stCounted(inv))return;var q=+inv.qty||0;if(q<=0)why.push(n+' is out');else if(+inv.min>0&&q<=+inv.min)why.push(n+' is low')});if(why.length)res.push({id:it.id,n:it.n,off:!!it.off,why:why})})});return res}
 function vStock(){
   var l=OPS.d.inventory.slice().sort(byName),low=l.filter(function(i){return +i.qty<=+i.min&&+i.min>0}),val=l.reduce(function(a,i){return a+(+i.qty||0)*(+i.cost||0)},0);
   var h='<div class="ops">'+opsHead('Stock','Count what you have, add what arrives, take off what you use. Low items turn red.');
   h+='<div class="kpis">'+kpi('Items',l.length)+kpi('Running low',low.length,low.length?low.slice(0,3).map(function(i){return esc(i.name)}).join(', '):'all good',low.length?'neg':'pos')+kpi('Stock value',inr(val),'at your cost price')+'</div>';
-  h+='<div class="acts" style="margin-bottom:12px"><button type="button" class="btn ok fill" data-o="itemNew">Add item</button>'+(l.length?'':'<button type="button" class="btn" data-o="seed">Add the usual items</button>')+(l.length?'<button type="button" class="btn quick" data-o="stockCsv">Download CSV</button>':'')+'</div>';
+  h+='<div class="acts" style="margin-bottom:12px"><button type="button" class="btn ok fill" data-o="itemNew">Add item</button>'+(stMissing()?'<button type="button" class="btn" data-o="seed">Load stock list for my menu ('+stMissing()+' items)</button>':'')+(l.length?'<button type="button" class="btn quick" data-o="stockCsv">Download CSV</button>':'')+'</div>';
   if(OPS.panel&&OPS.panel.t==='item'){var it=OPS.panel.id?OPS.d.inventory.filter(function(x){return x._id===OPS.panel.id})[0]||{}:{};
     h+='<div class="obox pnl"><h3>'+(OPS.panel.id?'Edit item':'New item')+'</h3><div class="fgrid">'+fld('i_name','Name',it.name,'text','maxlength="40"')+sel('i_unit','Unit',['kg','litre','pcs','packet','dozen'],it.unit||'kg')+fld('i_qty','In stock now',it.qty==null?'':it.qty,'number','step="any" min="0" inputmode="decimal"')+fld('i_min','Tell me when below',it.min==null?'':it.min,'number','step="any" min="0" inputmode="decimal"')+fld('i_cost','Cost per unit (₹)',it.cost==null?'':it.cost,'number','step="any" min="0" inputmode="decimal"')+'</div><div class="acts"><button type="button" class="btn ok fill" data-o="itemSave">Save</button><button type="button" class="btn quick" data-o="cancel">Cancel</button></div></div>'}
-  if(!l.length&&!OPS.panel)h+='<p class="empty">No items yet. Add your first item, or tap "Add the usual items" and fill in the counts.</p>';
-  h+='<div class="stk">'+l.map(function(i){var lowI=+i.qty<=+i.min&&+i.min>0,id=esc(i._id);
-    return '<div class="srow'+(lowI?' low':'')+'"><div class="sn"><b>'+esc(i.name)+'</b><small>'+(i.cost?inr(i.cost)+' per '+esc(i.unit):'No cost set')+(i.min?' &middot; alert at '+i.min:'')+'</small></div><div class="sq"><b>'+(+i.qty||0)+'</b><small>'+esc(i.unit)+(lowI?' &middot; LOW':'')+'</small></div>'+
-     '<div class="sa"><input id="n_'+id+'" type="number" inputmode="decimal" step="any" min="0" placeholder="Qty"><button type="button" class="btn sm ok" data-o="stIn" data-id="'+id+'">+ Received</button><button type="button" class="btn sm" data-o="stOut" data-id="'+id+'">- Used</button><button type="button" class="btn sm" data-o="stSet" data-id="'+id+'">Set count</button><button type="button" class="btn sm quick" data-o="itemEdit" data-id="'+id+'">Edit</button></div></div>'}).join('')+'</div></div>';
+  if(!l.length&&!OPS.panel)h+='<p class="empty">No items yet. Add your first item, or tap "Load stock list for my menu" to add every ingredient your dishes need, with market prices, then fill in the counts.</p>';
+  var rk=stRisk();
+  if(rk===null){if(l.length)h+='<div class="obox"><h3>Dishes at risk</h3><p class="hint">Enter your counts below (tap Set count) and this box will tell you which dishes are about to run out, with a button to mark them Sold out for customers.</p></div>'}
+  else if(!rk.length)h+='<div class="obox" style="border-color:#4c9a67"><b style="color:var(--ok)">Every dish on your menu is covered by the stock you have counted.</b></div>';
+  else h+='<div class="obox" style="border-color:rgba(239,122,110,.7)"><h3>Dishes at risk ('+rk.length+')</h3><p class="hint">These dishes use an ingredient that is out or low. Tap Sold out so customers cannot order them.</p>'+rk.map(function(r){return '<div class="risk"><div><b>'+esc(r.n)+'</b><small>'+esc(r.why.join(', '))+'</small></div>'+(r.off?'<span class="so2">Sold out</span>':'<button type="button" class="btn sm bad" data-o="stSold" data-id="'+esc(r.id)+'">Mark sold out</button>')+'</div>'}).join('')+'</div>';
+  var gs={};l.forEach(function(i){var g=stGrp(i);(gs[g]=gs[g]||[]).push(i)});
+  function row(i){var lowI=+i.qty<=+i.min&&+i.min>0,id=esc(i._id),ui=stUsedIn(i.name),src=i.src==='w'?'market rate, '+(i.priced||PRICED):i.src==='e'?'estimate, check with your shop':i.src==='o'?'your price':'';
+    return '<div class="srow'+(lowI?' low':'')+'"><div class="sn"><b>'+esc(i.name)+'</b><small>'+(i.cost?inr(i.cost)+' per '+esc(i.unit)+(src?' &middot; '+src:''):'No cost set')+(i.min?' &middot; alert at '+i.min:'')+'</small>'+(ui.length?'<small class="use">Used in: '+esc(ui.slice(0,4).join(', '))+(ui.length>4?' +'+(ui.length-4)+' more':'')+'</small>':'')+'</div><div class="sq"><b>'+(+i.qty||0)+'</b><small>'+esc(i.unit)+(lowI?' &middot; LOW':'')+'</small></div>'+
+     '<div class="sa"><input id="n_'+id+'" type="number" inputmode="decimal" step="any" min="0" placeholder="Qty"><button type="button" class="btn sm ok" data-o="stIn" data-id="'+id+'">+ Received</button><button type="button" class="btn sm" data-o="stOut" data-id="'+id+'">- Used</button><button type="button" class="btn sm" data-o="stSet" data-id="'+id+'">Set count</button><button type="button" class="btn sm quick" data-o="itemEdit" data-id="'+id+'">Edit</button></div></div>'}
+  h+='<div class="stk">';
+  MGRP.concat(['Other']).forEach(function(nm,gi){var arr=gs[gi===MGRP.length?-1:gi];if(!arr||!arr.length)return;h+='<div class="sgrp"><h4 class="sgh">'+esc(nm)+' <span>'+arr.length+'</span></h4>'+arr.map(row).join('')+'</div>'});
+  h+='</div></div>';
   return h}
 function stockMove(id,kind){
   var it=OPS.d.inventory.filter(function(x){return x._id===id})[0],inp=document.getElementById('n_'+id);if(!it||!inp)return;
   var q=num(inp.value);if(inp.value===''||q<0){inp.focus();return}
   var cur=+it.qty||0,nq=kind==='in'?cur+q:kind==='out'?Math.max(0,cur-q):q,hist=(it.hist||[]).slice(-39);
   hist.push({t:Date.now(),k:kind,q:q,after:nq});
-  osave('inventory',id,{qty:Math.round(nq*1000)/1000,hist:hist});
+  osave('inventory',id,{qty:Math.round(nq*1000)/1000,hist:hist}).then(function(){OPS.repaint()}).catch(function(){});
 }
 
 /* ---------- WASTAGE ---------- */
@@ -595,8 +614,8 @@ function mItemSave(){
   }
   it.n=n;it.t=gv('m_t');it.p=Math.round(+p);it.b=gv('m_b');if(!old)it.off=false;
   var jobs=[];
-  if(OPS.mp&&OPS.mp.data){jobs.push(osave('menuPhotos',it.id,{d:OPS.mp.data}));it.ph=1;it.img=''}
-  else if(OPS.mp&&OPS.mp.clear){if(it.ph)jobs.push(KB.delDoc('menuPhotos',it.id));it.ph=0;it.img=''}
+  if(OPS.mp&&OPS.mp.data){jobs.push(osave('menuPhotos',it.id,{d:OPS.mp.data}));it.ph=1;it.img='';it.pr=Date.now()}
+  else if(OPS.mp&&OPS.mp.clear){if(it.ph)jobs.push(KB.delDoc('menuPhotos',it.id));it.ph=0;it.img='';it.pr=Date.now()}
   var tgt=0;secs.forEach(function(s,i){if(s.c===gv('m_sec'))tgt=i});
   if(old){if(tgt!==P.si){secs[P.si].items.splice(P.ii,1);secs[tgt].items.push(it)}}else secs[tgt].items.push(it);
   Promise.all(jobs).then(function(){return mSave(secs)}).catch(function(){OPS.msg='Could not save. Check your internet connection.';OPS.repaint()});
@@ -631,17 +650,51 @@ document.addEventListener('change',function(e){
   });
 });
 
+/* ---------- SHOP SETTINGS: hours, pause, notice, terms ---------- */
+var TSEED="These terms apply when you order from Swastha Tiffins through this website or app, or visit our counter in Gunadala, Vijayawada. By placing an order you agree to them.\n\n# Orders\n- Online orders are for pickup only, during opening hours, 5:00 AM to 12:00 PM every day.\n- Pickup times shown in the app are estimates. We will try our best to have your order ready on time.\n- Please give your correct name and a 10-digit mobile number, so we can reach you about your order.\n- Show your order number at the counter when you collect your order.\n\n# Prices and menu\n- Prices are in Indian Rupees and are shown on the menu when you order.\n- Items depend on availability. If an item runs out, we will contact you to change it or remove it from the order.\n- Ingredient and allergen notes on the menu are a guide. If you have an allergy, tell us in the note for the kitchen or speak to us before ordering.\n\n# Payment\n- You can pay by UPI, using the payment buttons or QR code in the app, or pay at the counter when you collect.\n- For UPI orders, the kitchen starts cooking after we confirm that the payment reached us.\n- We never ask for your UPI PIN, card number or bank password. Do not share them with anyone.\n\n# Cancellations and refunds\n- You can cancel an order before we start cooking it. Message us on WhatsApp with your order number.\n- If you paid by UPI and the order is cancelled before cooking, or we cannot prepare it, we refund the full amount to the UPI account you paid from.\n- Once an order is cooking or ready, it cannot be cancelled. If something is wrong with your food, tell us at the counter or on WhatsApp and we will make it right.\n- Orders not collected by closing time may not be refundable, because the food is cooked fresh for you.\n\n# Unlimited Tiffins\n\nThe Unlimited Tiffins offer at ₹169 is for dine-in at our counter only and is not available for online orders or takeaway.\n\n# Using this website\n\nPlease do not place fake orders or misuse the ordering system. We may refuse or cancel orders that look fraudulent. The Swastha name, logo, photos and text on this website belong to Swastha Tiffins.\n\n# Changes\n\nWe may update these terms from time to time. The date at the top shows the latest version.\n\n# Contact\n\nSwastha Tiffins, Gunadala, Vijayawada. Email swasthatiffins@gmail.com or WhatsApp +91 93462 52033.";
+function sDoc(){var d=OPS.d.config.filter(function(x){return x._id==='shop'})[0];return d||{}}
+function sSave(patch){OPS.msg='';var d=sDoc(),o={};for(var k in d){if(k!=='_id'&&k!=='updatedAt'&&k!=='createdAt')o[k]=d[k]}for(var k2 in patch){if(k2!=='_ok')o[k2]=patch[k2]}o.rev=Date.now();return osave('config','shop',o).then(function(){OPS.sok=patch._ok||'Saved.';OPS.repaint();setTimeout(function(){OPS.sok='';if(view==='shop')OPS.repaint()},3500)}).catch(function(){})}
+function tm12(s){var a=String(s||'').split(':'),h=+a[0],m=+a[1];if(isNaN(h)||isNaN(m))return '';return (h%12||12)+':'+('0'+m).slice(-2)+' '+(h>=12?'PM':'AM')}
+function todayLong(){var d=new Date(Date.now()+19800000+new Date().getTimezoneOffset()*60000);return d.getDate()+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][d.getMonth()]+' '+d.getFullYear()}
+function vShop(){
+  var d=sDoc(),op=d.open||'05:00',cl=d.close||'12:00',h='<div class="ops">'+opsHead('Shop settings','Opening hours, pause orders, a notice for customers, and your Terms and conditions. Customers see changes within seconds.');
+  if(OPS.sok)h+='<div class="obox" style="border-color:#4c9a67"><b style="color:var(--ok)">'+esc(OPS.sok)+'</b></div>';
+  h+='<div class="obox"><h3>Opening hours</h3><p class="hint">Every day. Orders for "as soon as it is ready" close 15 minutes before the closing time. Now showing: <b>'+tm12(op)+' to '+tm12(cl)+'</b></p><div class="fgrid">'+fld('s_open','Opens',op,'time')+fld('s_close','Closes',cl,'time')+'</div><div class="acts"><button type="button" class="btn ok fill" data-o="sHours">Save hours</button></div></div>';
+  h+='<div class="obox"><h3>Pause online orders</h3><p class="hint">Use this when you run out of batter, the kitchen is closed for a day, or a festival. Customers see the message and cannot place orders until you switch it back.</p>'+
+   '<p style="margin:0 0 10px"><b style="color:'+(d.paused?'var(--danger)':'var(--ok)')+'">'+(d.paused?'Orders are PAUSED':'Taking orders')+'</b></p>'+fld('s_pmsg','Message to customers',d.pauseMsg||'','text','maxlength="120" placeholder="Closed today for a festival. Back tomorrow at 5 AM."')+
+   '<div class="acts"><button type="button" class="btn '+(d.paused?'ok':'bad')+' fill" data-o="sPause">'+(d.paused?'Start taking orders again':'Pause orders now')+'</button></div></div>';
+  h+='<div class="obox"><h3>Notice on the order page</h3><p class="hint">A short line at the top, for example a grand opening, a holiday timing or a new dish. Leave empty to hide it.</p>'+fld('s_note','Notice',d.banner||'','text','maxlength="140" placeholder="Grand opening Sunday 13 December. Welcome!"')+'<div class="acts"><button type="button" class="btn ok fill" data-o="sNote">Save notice</button></div></div>';
+  h+='<div class="obox"><h3>Terms and conditions</h3><p class="hint">Write plain text. Start a line with <b>#</b> for a heading and with <b>-</b> for a bullet point. Other lines are paragraphs. The date at the top of the page updates when you save.</p>'+
+   '<textarea id="s_terms" class="ta" rows="18" spellcheck="true">'+esc(d.terms!=null&&d.terms!==''?d.terms:TSEED)+'</textarea><div class="acts"><button type="button" class="btn ok fill" data-o="sTerms">Save terms</button>'+(d.terms?'<button type="button" class="btn quick" data-o="'+(OPS.confirm==='sreset'?'sTermsResetOk':'sTermsReset')+'">'+(OPS.confirm==='sreset'?'Tap again to confirm':'Back to built-in terms')+'</button>':'')+'<a class="btn" href="/terms" target="_blank" rel="noopener">View page</a></div>'+(d.termsDate?'<p class="hint" style="margin:8px 0 0">Last saved '+esc(d.termsDate)+'</p>':'')+'</div>';
+  h+='<div class="obox"><h3>Your links</h3><ul class="lk"><li><b>Website</b> <a href="https://swasthatiffins.com/" target="_blank" rel="noopener">swasthatiffins.com</a></li><li><b>Order page</b> <a href="https://swasthatiffins.com/order" target="_blank" rel="noopener">swasthatiffins.com/order</a></li><li><b>This kitchen page</b> <a href="https://swasthatiffins.com/kitchen.html">swasthatiffins.com/kitchen.html</a></li></ul><p class="hint" style="margin:8px 0 0">Menu, prices, photos and sold-out: <b>Menu</b> tab. Stock, wastage, staff: their own tabs. Page design and new features need a developer.</p></div>';
+  return h+'</div>';
+}
+OPS.sAct=function(a){
+  switch(a){
+   case 'sHours':{var o=gv('s_open'),c=gv('s_close');if(!/^\d\d:\d\d$/.test(o)||!/^\d\d:\d\d$/.test(c)){OPS.msg='Choose both times.';OPS.repaint();return true}
+     var om=+o.slice(0,2)*60+ +o.slice(3),cm=+c.slice(0,2)*60+ +c.slice(3);if(cm-om<60){OPS.msg='Closing time must be at least one hour after opening.';OPS.repaint();return true}
+     sSave({open:o,close:c,_ok:'Hours saved: '+tm12(o)+' to '+tm12(c)});return true}
+   case 'sPause':{var d=sDoc();sSave({paused:!d.paused,pauseMsg:gv('s_pmsg'),_ok:d.paused?'Orders are back on.':'Orders paused.'});return true}
+   case 'sNote':sSave({banner:gv('s_note'),_ok:gv('s_note')?'Notice saved.':'Notice removed.'});return true;
+   case 'sTerms':{var t=(document.getElementById('s_terms').value||'').trim();if(t.length<40){OPS.msg='The terms look too short. Write them out or use Back to built-in terms.';OPS.repaint();return true}sSave({terms:t,termsDate:todayLong(),_ok:'Terms saved. The page now shows today\'s date.'});return true}
+   case 'sTermsReset':OPS.confirm='sreset';clearTimeout(OPS._c);OPS._c=setTimeout(function(){OPS.confirm=null;if(view==='shop')OPS.repaint()},4000);return 'r';
+   case 'sTermsResetOk':OPS.confirm=null;sSave({terms:'',termsDate:'',_ok:'Built-in terms restored.'});return true;
+  }
+  return false;
+};
+
 /* ---------- actions ---------- */
-OPS.views={menu:vMenu,sales:vSales,stock:vStock,waste:vWaste,staff:vStaff};
+OPS.views={shop:vShop,menu:vMenu,sales:vSales,stock:vStock,waste:vWaste,staff:vStaff};
 OPS.act=function(a,el){
-  var rr=OPS.mAct(a,el);if(rr){if(rr==='r')OPS.repaint();return}
+  var rr=OPS.mAct(a,el)||OPS.sAct(a);if(rr){if(rr==='r')OPS.repaint();return}
   var id=el.getAttribute('data-id');
   switch(a){
    case 'cancel':OPS.panel=null;OPS.msg='';break;
    case 'itemNew':OPS.panel={t:'item',id:''};break;
    case 'itemEdit':OPS.panel={t:'item',id:id};break;
-   case 'itemSave':{var n=gv('i_name');if(!n){OPS.msg='Type the item name.';break}OPS.msg='';var data={name:n,unit:gv('i_unit'),qty:num(gv('i_qty')),min:num(gv('i_min')),cost:num(gv('i_cost'))},pid=OPS.panel&&OPS.panel.id||null;osave('inventory',pid,data).then(function(){OPS.panel=null;OPS.repaint()}).catch(function(){});return}
-   case 'seed':SEED.forEach(function(x){osave('inventory',null,{name:x[0],unit:x[1],qty:0,min:0,cost:0}).catch(function(){})});return;
+   case 'itemSave':{var n=gv('i_name');if(!n){OPS.msg='Type the item name.';break}OPS.msg='';var data={name:n,unit:gv('i_unit'),qty:num(gv('i_qty')),min:num(gv('i_min')),cost:num(gv('i_cost'))},pid=OPS.panel&&OPS.panel.id||null;var exI=pid?OPS.d.inventory.filter(function(x){return x._id===pid})[0]:null;if(data.cost>0&&(!exI||+exI.cost!==data.cost))data.src='o';osave('inventory',pid,data).then(function(){OPS.panel=null;OPS.repaint()}).catch(function(){});return}
+   case 'seed':MSTOCK.forEach(function(m){var ex=stHas(m[0]);if(!ex){osave('inventory',null,{name:m[0],unit:m[1],qty:0,min:0,cost:m[2],grp:m[4],src:m[3],priced:PRICED}).catch(function(){})}else if(!(+ex.cost)){osave('inventory',ex._id,{cost:m[2],grp:m[4],src:m[3],priced:PRICED}).catch(function(){})}else if(ex.grp==null){osave('inventory',ex._id,{grp:m[4]}).catch(function(){})}});return;
+   case 'stSold':{var secs2=mSecs(),done=false;secs2.forEach(function(sc){sc.items.forEach(function(it){if(it.id===id){it.off=true;done=true}})});if(done)mSave(secs2);return}
    case 'stIn':stockMove(id,'in');return;case 'stOut':stockMove(id,'out');return;case 'stSet':stockMove(id,'set');return;
    case 'stockCsv':ocsv('swastha-stock-'+dayAgo(0)+'.csv',[['Item','Unit','In stock','Alert below','Cost per unit','Value']].concat(OPS.d.inventory.slice().sort(byName).map(function(i){return [i.name,i.unit,i.qty,i.min,i.cost,(+i.qty||0)*(+i.cost||0)]})));return;
    case 'wasteSave':wasteSave();return;
@@ -695,7 +748,7 @@ function render(){
   var mnew=msgs.filter(function(m){return m.status!=='done'}).length;
   var nav=[['live','Live']].concat([['done','Done today'],['report','Report']]);
   if(KB.watchMsgs)nav.push(['msgs','Messages']);
-  if(KB.watchCol)nav.push(['menu','Menu'],['sales','Sales'],['stock','Stock'],['waste','Wastage'],['staff','Staff']);
+  if(KB.watchCol)nav.push(['menu','Menu'],['shop','Shop'],['sales','Sales'],['stock','Stock'],['waste','Wastage'],['staff','Staff']);
   $('#nav').innerHTML=nav.map(function(n){return '<button type="button" class="chip'+(view===n[0]?' on':'')+'" data-v="'+n[0]+'">'+n[1]+(n[0]==='msgs'&&mnew?'<i>'+mnew+'</i>':'')+'</button>'}).join('')+
     (view==='live'||view==='done'?'<input class="search" id="q" type="search" placeholder="Search code, name, phone" value="'+esc(q)+'" autocomplete="off">':'');
   var h='';
