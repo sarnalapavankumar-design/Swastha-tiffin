@@ -40,13 +40,13 @@
   }
   onScroll();
 
-  /* open hours, Indian Standard Time, 5:00 AM to 1:00 PM */
+  /* open hours, Indian Standard Time, 5:00 AM to 12:00 PM */
   function ist(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var h=+p.hour;if(h===24)h=0;return h*60+ +p.minute}
   d.querySelectorAll('[data-status]').forEach(function(el){
     try{
-      var m=ist(),open=m>=300&&m<780,t=el.querySelector('span');
+      var m=ist(),open=m>=300&&m<720,t=el.querySelector('span');
       el.classList.toggle('closed',!open);
-      if(t)t.textContent=open?'Open now · until 1:00 PM':(m<300?'Opens today at 5:00 AM':'Closed · opens tomorrow 5:00 AM');
+      if(t)t.textContent=open?'Open now · until 12:00 PM':(m<300?'Opens today at 5:00 AM':'Closed · opens tomorrow 5:00 AM');
     }catch(e){}
   });
 
