@@ -279,10 +279,11 @@ body.tv{padding-left:0}body.tv #nav{display:none}
  #nav .secw .chip.on{border-color:var(--brand)}
  #nav .secw .thm{grid-column:1/-1;flex-direction:row;min-height:46px;justify-content:center;gap:10px}
  #nav .secw .thm .tk{margin-left:0}
+ #nav .secw .pwc{grid-column:1/-1;flex-direction:row;min-height:46px;justify-content:center;gap:10px}
  #nav .secw .out{grid-column:1/-1;flex-direction:row;min-height:46px;justify-content:center;gap:10px;color:var(--bad)}
  #nav .secw .ngrp{display:none}
 }
-@media(min-width:900px){#nav .secw .thm,#nav .secw .out{display:none}}
+@media(min-width:900px){#nav .secw .thm,#nav .secw .out,#nav .secw .pwc{display:none}}
 
 /* ----- top bar ----- */
 header.tb{position:sticky;top:0;z-index:25;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
@@ -736,6 +737,32 @@ svg.dn{width:128px;height:128px;flex:none}
 .k6s .k6b>.fgrid{max-width:340px;margin-bottom:0}
 
 </style>
+<style id="k10">
+/* ----- sign-in help ----- */
+.pwrow{position:relative;display:block}
+.pwrow input{padding-right:48px!important}
+.pweye{position:absolute;right:4px;top:4px;bottom:0;margin:0;width:42px;height:calc(100% - 4px);display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:10px;color:var(--muted);cursor:pointer;padding:0}
+.pweye:hover{color:var(--fg)}.pweye:focus-visible{outline:2px solid var(--brand)}
+.pweye svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pweye .eo{display:none}.pweye[aria-pressed=true] .ec{display:none}.pweye[aria-pressed=true] .eo{display:block}
+.login .lnk,.pwm .lnk{display:block;width:100%;margin:12px 0 0;padding:8px;background:transparent;border:0;color:var(--brand);font:600 13.5px var(--font);cursor:pointer;text-align:center;border-radius:10px}
+.login .lnk:hover,.pwm .lnk:hover{text-decoration:underline}.login .lnk:disabled,.pwm .lnk:disabled{opacity:.55;cursor:default;text-decoration:none}
+.lok{color:var(--brand);font-size:13px;margin:10px 0 0;line-height:1.45}
+.login .err{line-height:1.45}
+.pwm{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,25,20,.5);backdrop-filter:blur(3px)}
+.pwm[hidden]{display:none}
+.pwm form{width:100%;max-width:400px;max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow2);padding:22px}
+.pwm h2{margin:0 0 4px;font:800 20px var(--font);color:var(--fg)}
+.pwm p{margin:0 0 6px;color:var(--muted);font-size:13px;line-height:1.45}
+.pwm p b{color:var(--fg);word-break:break-all}
+.pwm label{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+.pwm input{width:100%;margin-top:4px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:600 15px var(--font)}
+.pwm input:focus{outline:2px solid var(--brand);border-color:transparent}
+.pwm .row{display:flex;gap:10px;margin-top:16px}.pwm .row .btn{flex:1;padding:12px;border-radius:14px}
+.pwm .err,.pwm .lok{margin-top:12px}
+body.pwopen{overflow:hidden}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="swLf" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#4E9E5E"/><stop offset="0.7" stop-color="#2D7A43"/><stop offset="1" stop-color="#1F5E33"/></radialGradient><linearGradient id="swDz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D98E"/><stop offset="0.45" stop-color="#E8B05A"/><stop offset="1" stop-color="#B97A2E"/></linearGradient><radialGradient id="swIdl" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.65" stop-color="#F3EDDD"/><stop offset="1" stop-color="#D5C9AB"/></radialGradient><path id="swTop" d="M60 200 A130 130 0 0 1 320 200"/><path id="swBot" d="M27 200 A163 163 0 0 0 353 200"/><g id="swEmblem"><g transform="translate(190 168) scale(0.78) translate(-190 -200)"><circle cx="190" cy="200" r="178" fill="#1E4733" style="transform-origin:190px 200px"/><circle pathLength="1" cx="190" cy="200" r="178" fill="none" stroke="#E8C97A" stroke-width="2.5"/><circle pathLength="1" cx="190" cy="200" r="171" fill="none" stroke="#E8C97A" stroke-width="0.8"/><circle pathLength="1" cx="190" cy="200" r="112" fill="none" stroke="#E8C97A" stroke-width="2.4"/><g><g style="transform-origin:190px 200px"><circle cx="190" cy="200" r="102" fill="none" stroke="#E8C97A" stroke-width="2.4" stroke-dasharray="0.1 6" stroke-linecap="round"/></g></g><g><g transform="translate(190 200) scale(1.7) translate(-190 -201)" fill="none" stroke="#E8C97A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M190 160 C213 180 213 220 190 242 C167 220 167 180 190 160 Z"/><path pathLength="1" d="M190 170 L190 238 M190 188 L178 176 M190 188 L202 176 M190 204 L177 191 M190 204 L203 191 M190 220 L179 208 M190 220 L201 208"/></g></g><text style="fill:#E8C97A;font-family:Fraunces,Georgia,serif;font-size:20px;"><textPath href="#swTop" startOffset="50%" text-anchor="middle"><tspan style="letter-spacing:7px">HOMEMADE TIFFINS</tspan></textPath></text><g><g text-anchor="middle" font-family="&apos;Tiro Telugu&apos;,&apos;Noto Serif Telugu&apos;,&apos;Noto Sans Telugu&apos;,&apos;Nirmala UI&apos;,Gautami,serif"><text transform="translate(42.3 268.9) rotate(65)" style="fill:#F6EBD0;font-size:21px">రు</text><text transform="translate(52.5 287.6) rotate(57.5)" style="fill:#F6EBD0;font-size:21px">చి</text><text transform="translate(66.1 305.9) rotate(49.5)" style="fill:#F6EBD0;font-size:21px">లో</text><text transform="translate(88.5 327.6) rotate(38.5)" style="fill:#F6EBD0;font-size:21px">ఆ</text><text transform="translate(108.5 341.2) rotate(30)" style="fill:#F6EBD0;font-size:21px">రో</text><text transform="translate(135.6 353.6) rotate(19.5)" style="fill:#F6EBD0;font-size:21px">గ్యం</text></g><circle cx="168" cy="355.5" r="2.4" fill="#E8C97A"/><text style="fill:#F6EBD0;font-family:Fraunces,Georgia,serif;font-size:15px"><textPath href="#swBot" startOffset="262">HOMEMADE TIFFIN</textPath></text></g><g style="transform-origin:36px 200px;"><circle cx="36" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(26 192) scale(0.36)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><g transform="translate(45 195) scale(0.42)"><ellipse cy="26" rx="42" ry="8" fill="#0B2A17" opacity="0.4"/><path d="M-38 6C-40 -30 -18 -38 0 -38C18 -38 40 -30 38 6C36 22 -36 22 -38 6Z" fill="url(#swIdl)" stroke="#CFC3A5" stroke-width="1.5"/><path d="M-38 6Q0 24 38 6" fill="none" stroke="#D5C9AB" stroke-width="2.5"/><ellipse cx="-10" cy="-24" rx="16" ry="6" fill="#FFFFFF" opacity="0.7"/><circle cx="6" cy="-12" r="1.4" fill="#D3C8AB"/><circle cx="-14" cy="-6" r="1.4" fill="#D3C8AB"/><circle cx="18" cy="-2" r="1.4" fill="#D3C8AB"/></g><ellipse cx="27" cy="218" rx="11" ry="5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M24 217 q5 -6 11 -2 q-5 5 -11 2 Z" fill="#2B6B2B"/><ellipse cx="46" cy="220" rx="10" ry="4.5" fill="#B9C773" stroke="#98A659" stroke-width="0.8"/></g><g style="transform-origin:344px 200px;"><circle cx="344" cy="200" r="32" fill="url(#swLf)" stroke="#E8C97A" stroke-width="2"/><g transform="translate(342 190) rotate(-20) scale(0.33)"><ellipse cy="32" rx="68" ry="6" fill="#0B2A17" opacity="0.4"/><rect x="-60" y="-26" width="120" height="52" fill="url(#swDz)"/><ellipse cx="60" cy="0" rx="11" ry="26" fill="#EDBE69" stroke="#C98A38" stroke-width="1.5"/><path d="M-38 -26 Q-20 -4 -34 26 M-6 -26 Q12 -4 0 26 M26 -26 Q42 -6 32 26" stroke="#B8661E" stroke-width="7" fill="none" opacity="0.7" stroke-linecap="round"/><rect x="-56" y="-23" width="112" height="7" rx="3.5" fill="#FBE3A6" opacity="0.55"/><ellipse cx="-60" cy="0" rx="13" ry="26" fill="#8F5A20" stroke="#C98A38" stroke-width="1.5"/><ellipse cx="-58" cy="1" rx="8" ry="18" fill="#D8A24C"/></g><path d="M324 215 Q325 227 335 228 Q345 227 346 215 Z" fill="#1A1A1A"/><ellipse cx="335" cy="215" rx="11" ry="4" fill="#2A2A2A" stroke="#555" stroke-width="0.8"/><ellipse cx="335" cy="215.5" rx="9" ry="3" fill="#C8601A"/><ellipse cx="356" cy="220" rx="9" ry="4.5" fill="#F5F2E8" stroke="#D8D2C0" stroke-width="0.8"/><path d="M352 219 q5 -6 10 -2 q-5 5 -10 2 Z" fill="#2B6B2B"/></g></g></g></defs></svg>
@@ -753,13 +780,16 @@ svg.dn{width:128px;height:128px;flex:none}
   <button class="btn sm mute" id="out" type="button" hidden>Sign out</button>
 </div></header>
 
+<div class="pwm" id="pwm" role="dialog" aria-modal="true" aria-labelledby="pwmt" hidden><form id="pwform" autocomplete="off"><h2 id="pwmt">Change password</h2><p>Signed in as <b id="pwwho"></b>. This login is shared, so everyone who uses the kitchen site will need the new password.</p><label for="pwcur">Current password</label><div class="pwrow"><input id="pwcur" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pweye" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A10.7 10.7 0 0 1 12 5.5C18.4 5.5 22 12 22 12a17 17 0 0 1-3.3 4.1M6.5 6.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><label for="pwnew">New password</label><div class="pwrow"><input id="pwnew" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pweye" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A10.7 10.7 0 0 1 12 5.5C18.4 5.5 22 12 22 12a17 17 0 0 1-3.3 4.1M6.5 6.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><label for="pwnew2">New password again</label><div class="pwrow"><input id="pwnew2" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" class="pweye" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A10.7 10.7 0 0 1 12 5.5C18.4 5.5 22 12 22 12a17 17 0 0 1-3.3 4.1M6.5 6.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div><p class="lok" id="pwmsg" hidden></p><div class="row"><button class="btn fill" id="pwgo" type="submit">Change password</button><button class="btn mute" type="button" data-pwclose="1">Cancel</button></div><button class="lnk" id="pwreset" type="button">Forgot the current password? Email me a reset link</button></form></div>
 <main class="wrap">
   <form class="login" id="login" hidden>
     <div class="lemb"><svg viewBox="40 24 300 290" aria-hidden="true"><use href="#swEmblem"/></svg></div><h1>Kitchen sign in</h1><p>For Swastha Tiffins staff only.</p>
-    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
-    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <label for="pw">Password</label><div class="pwrow"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="pweye" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.7A10.7 10.7 0 0 1 12 5.5C18.4 5.5 22 12 22 12a17 17 0 0 1-3.3 4.1M6.5 6.9A16.6 16.6 0 0 0 2 12s3.6 6.5 10 6.5c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
     <p class="err" id="lerr" hidden></p>
     <button class="btn fill" type="submit">Sign in</button>
+    <button class="lnk" id="forgot" type="button">Forgot password? Email me a reset link</button>
+    <p class="lok" id="lok" hidden></p>
   </form>
   <p class="empty" id="setup" hidden>Live ordering is not set up yet. Add the Firebase settings in fbconfig.js.</p>
 
@@ -786,6 +816,9 @@ else if(window.SW_FB&&window.SW_FB.projectId){
     window.KB={ready:true,
       onAuth:function(cb){return U.onAuthStateChanged(auth,cb)},
       signIn:function(e,p){return U.signInWithEmailAndPassword(auth,e,p)},
+      resetPassword:function(e){return U.sendPasswordResetEmail(auth,e)},
+      changePassword:function(cur,nw){var u=auth.currentUser;if(!u||!u.email)return Promise.reject({code:'auth/requires-recent-login'});return U.reauthenticateWithCredential(u,U.EmailAuthProvider.credential(u.email,cur)).then(function(){return U.updatePassword(u,nw)})},
+      email:function(){return auth.currentUser&&auth.currentUser.email||''},
       signOut:function(){return U.signOut(auth)},
       watch:function(cb,err){
         var q=S.query(S.collection(db,'orders'),S.orderBy('createdAt','desc'),S.limit(1500));
@@ -802,6 +835,96 @@ else if(window.SW_FB&&window.SW_FB.projectId){
     window.dispatchEvent(new Event('kbready'));
   }catch(e){console.warn(e);window.dispatchEvent(new Event('kbfail'))}
 }else window.dispatchEvent(new Event('kbfail'));
+</script>
+<script>
+/* ---------- sign-in help: show password, clear errors, forgot / change password ---------- */
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function codeOf(e){return (e&&e.code)||''}
+  function loginMsg(e){
+    var c=codeOf(e);
+    if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-login-credentials')
+      return 'That email and password do not match. Check the email spelling, a space at the end, and caps lock. You can also tap Forgot password to get a reset link by email.';
+    if(c==='auth/invalid-email')return 'That email address does not look right. Check it and try again.';
+    if(c==='auth/too-many-requests')return 'Too many tries. For safety, sign-in from this device is paused for a while (Firebase decides how long, usually under an hour). Tap Forgot password to get a reset link by email, or try again later.';
+    if(c==='auth/network-request-failed')return 'No internet connection. Check Wi-Fi or mobile data and try again.';
+    if(c==='auth/user-disabled')return 'This login has been switched off in Firebase. Ask the owner to turn it back on.';
+    return 'Could not sign in right now ('+(c||'unknown error')+'). Please tell the developer this code.';
+  }
+  function resetMsg(e){
+    var c=codeOf(e);
+    if(c==='auth/invalid-email')return 'That email address does not look right.';
+    if(c==='auth/too-many-requests')return 'Too many requests. Please wait a while and try again.';
+    if(c==='auth/network-request-failed')return 'No internet connection. Try again when you are online.';
+    return 'Could not send the email right now ('+(c||'unknown error')+').';
+  }
+  function changeMsg(e){
+    var c=codeOf(e);
+    if(c==='auth/invalid-credential'||c==='auth/wrong-password')return 'The current password is not correct.';
+    if(c==='auth/too-many-requests')return 'Too many tries. Please wait a while, or use the email reset link below.';
+    if(c==='auth/weak-password'||c==='auth/password-does-not-meet-requirements')return 'That new password is too weak. Use at least 8 characters with a mix of letters and numbers.';
+    if(c==='auth/network-request-failed')return 'No internet connection. Try again when you are online.';
+    if(c==='auth/requires-recent-login')return 'For safety, please sign out, sign in again, and then change the password.';
+    return 'Could not change the password right now ('+(c||'unknown error')+').';
+  }
+  window.K10={loginMsg:loginMsg,open:function(){openPw()}};
+
+  /* show / hide password eye (works for every .pweye button) */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.pweye');if(!b)return;
+    e.preventDefault();
+    var inp=b.parentNode.querySelector('input');if(!inp)return;
+    var on=inp.type==='password';inp.type=on?'text':'password';
+    b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'Hide password':'Show password');b.title=on?'Hide password':'Show password';
+  });
+
+  /* forgot password (sign-in screen) */
+  var cool=0;
+  function note(sel,txt,bad){var p=$(sel);if(!p)return;p.hidden=!txt;p.textContent=txt||'';p.className=bad?'err':'lok'}
+  function sendReset(email,msgSel,btn){
+    if(Date.now()<cool){note(msgSel,'A reset link was just sent. Please wait a moment before asking again.',true);return}
+    if(!/^\S+@\S+\.\S+$/.test(email)){note(msgSel,'Type your email address first, then tap Forgot password.',true);return}
+    btn.disabled=true;note(msgSel,'Sending...',false);
+    KB.resetPassword(email).then(function(){
+      cool=Date.now()+30000;
+      note(msgSel,'If '+email+' has a login here, a password reset link is on its way. Check the Inbox and the Spam folder. Open the link, choose a new password, then come back and sign in.',false);
+    }).catch(function(x){note(msgSel,resetMsg(x),true)}).then(function(){setTimeout(function(){btn.disabled=false},3000)});
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('#forgot');
+    if(t){e.preventDefault();$('#lerr').hidden=true;sendReset($('#em').value.trim(),'#lok',t)}
+    var u=e.target.closest&&e.target.closest('#pwreset');
+    if(u){e.preventDefault();sendReset(KB.email?KB.email():'','#pwmsg',u)}
+    var c=e.target.closest&&e.target.closest('[data-pwclose]');
+    if(c){e.preventDefault();closePw()}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#pwm').hidden)closePw()});
+
+  /* change password (signed in) */
+  function openPw(){
+    var m=$('#pwm');['#pwcur','#pwnew','#pwnew2'].forEach(function(s){var i=$(s);i.value='';i.type='password';var b=i.parentNode.querySelector('.pweye');if(b){b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Show password');b.title='Show password'}});
+    note('#pwmsg','',false);$('#pwwho').textContent=KB.email?KB.email():'';$('#pwgo').disabled=false;$('#pwgo').textContent='Change password';
+    m.hidden=false;document.body.classList.add('pwopen');setTimeout(function(){$('#pwcur').focus()},50);
+  }
+  function closePw(){$('#pwm').hidden=true;document.body.classList.remove('pwopen');['#pwcur','#pwnew','#pwnew2'].forEach(function(s){$(s).value=''})}
+  document.addEventListener('submit',function(e){
+    if(e.target.id!=='pwform')return;
+    e.preventDefault();
+    var cur=$('#pwcur').value,nw=$('#pwnew').value,n2=$('#pwnew2').value;
+    if(!cur){note('#pwmsg','Type your current password.',true);return}
+    if(nw.length<8){note('#pwmsg','The new password needs at least 8 characters.',true);return}
+    if(nw!==nw.trim()){note('#pwmsg','Remove the spaces at the start or end of the new password.',true);return}
+    if(nw!==n2){note('#pwmsg','The two new passwords are not the same.',true);return}
+    if(nw===cur){note('#pwmsg','The new password must be different from the current one.',true);return}
+    var b=$('#pwgo');b.disabled=true;note('#pwmsg','Changing...',false);
+    KB.changePassword(cur,nw).then(function(){
+      ['#pwcur','#pwnew','#pwnew2'].forEach(function(s){$(s).value=''});
+      note('#pwmsg','Password changed. Use the new password next time you sign in. Tell the other people who use this login.',false);
+      b.textContent='Done';b.disabled=false;b.type='button';b.setAttribute('data-pwclose','1');
+    }).catch(function(x){note('#pwmsg',changeMsg(x),true);b.disabled=false});
+  });
+})();
+
 </script>
 <script>
 (function(){
@@ -1280,7 +1403,7 @@ window.OPS=OPS;
 /* cancel requests on Live */
 function cxLive(){var l=msgs.filter(function(m){return m.status!=='done'&&/^Cancel order \w+/.test(m.topic||'')});if(!l.length)return '';return '<section class="cxlive"><h2>Cancel requests <i>'+l.length+'</i></h2><div class="list">'+l.map(function(m){return cxcard(m,/^Cancel order (\w+)/.exec(m.topic)[1])}).join('')+'</div></section>'}
 function isCod(o){return o.pay==='cod'}
-var PAYCUT=1796993488063;
+var PAYCUT=1796997024064;
 function owes(o){if(!isCod(o)||o.counterPaid)return false;if(o.status==='cancelled'||o.status==='payment_failed'||o.status==='payment_check')return false;if(o.status==='collected'&&ms(o)<PAYCUT)return false;return Date.now()-ms(o)<7*86400000}
 function owedList(){return orders.filter(owes).sort(function(a,b){return ms(a)-ms(b)})}
 function owedSum(l){return l.reduce(function(a,o){return a+(+o.tot||0)},0)}
@@ -1316,7 +1439,8 @@ var IC={
  qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v6h-3"/>',
  play:'<path d="M8 5l11 7-11 7V5z"/>',
  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>',
- alert:'<path d="M12 4l9 16H3L12 4zM12 10v4M12 17v.5"/>'
+ alert:'<path d="M12 4l9 16H3L12 4zM12 10v4M12 17v.5"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 function ic(n,c){return '<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
 var COLS_S={todo:'New',cooking:'Preparing',ready:'Ready'};
@@ -1326,14 +1450,15 @@ function navPaint(nav,mnew){
   var have={};nav.forEach(function(n){have[n[0]]=1});
   function b(k){if(!have[k])return '';var n=NI[k];return '<button type="button" class="chip'+(view===k?' on':'')+'" data-v="'+k+'">'+ic(n[1])+'<span class="lb">'+n[0]+'</span>'+(k==='msgs'&&mnew?'<i>'+mnew+'</i>':'')+'</button>'}
   var thm='<button type="button" class="chip thm" data-thm="1">'+ic('moon')+'<span class="lb">Dark mode</span><span class="tk"></span></button>';
+  var pwc='<button type="button" class="chip pwc" data-pw="1">'+ic('lock')+'<span class="lb">Password</span></button>';
   var out='<button type="button" class="chip out" data-out="1">'+ic('out')+'<span class="lb">Sign out</span></button>';
   var secOn=['report','menu','shop','stock','waste','staff'].indexOf(view)>-1;
   $('#nav').innerHTML='<div class="sbrand"><svg viewBox="40 24 300 290" aria-hidden="true"><use href="#swEmblem"/></svg><div class="bt"><b>SWASTHA</b><small>Kitchen</small></div></div>'+
    '<div class="ngrp">Orders</div>'+b('live')+b('done')+b('msgs')+
    '<div class="ngrp">Insights</div>'+b('sales')+
-   '<div class="secw">'+b('report')+(have.menu?'<div class="ngrp">Manage</div>':'')+b('menu')+b('shop')+b('stock')+b('waste')+b('staff')+thm+out+'</div>'+
+   '<div class="secw">'+b('report')+(have.menu?'<div class="ngrp">Manage</div>':'')+b('menu')+b('shop')+b('stock')+b('waste')+b('staff')+thm+pwc+out+'</div>'+
    '<button type="button" class="chip more-b'+(secOn?' on':'')+'" data-more="1">'+ic('more')+'<span class="lb">More</span></button>'+
-   '<div class="sfoot">'+thm+out+'</div>';
+   '<div class="sfoot">'+thm+pwc+out+'</div>';
 }
 /* ---------- theme ---------- */
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('sw_theme',t)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='dark'?'#0D1310':'#F2EFE7')}
@@ -1440,6 +1565,7 @@ document.addEventListener('click',function(e){
   if(t.closest('#nav [data-v]')||!t.closest('#nav'))nv.classList.remove('more');
   var f=t.closest('[data-f]');if(f){flt=f.getAttribute('data-f');render();return}
   if(t.closest('[data-thm]')){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');return}
+  if(t.closest('[data-pw]')){if(window.K10)K10.open();return}
   if(t.closest('[data-out]')){KB.signOut();return}
   if(t.closest('[data-owedt]')){var cur=owedOpen==null?owedList().length<=3:owedOpen;owedOpen=!cur;render();return}
   var kp=t.closest('[data-kot]');if(kp){var kid=kp.getAttribute('data-kot'),ko=orders.filter(function(x){return x._id===kid})[0];if(ko)printKot(ko);return}
@@ -2183,7 +2309,7 @@ function start(){
 function keepAwake(){try{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&unsub)keepAwake()});
 function show(user){
-  $('#login').hidden=!!user;$('#board').hidden=!user;$('#out').hidden=!user;$('#snd').hidden=!user;$('#tvb').hidden=!user;$('#conn').hidden=!user;
+  $('#login').hidden=!!user;$('#board').hidden=!user;$('#out').hidden=!user;if(!user&&$('#pwm'))$('#pwm').hidden=true;$('#snd').hidden=!user;$('#tvb').hidden=!user;$('#conn').hidden=!user;
   if(user){start();if(window.OPS)OPS.start()}else{if(window.OPS)OPS.stop();if(unsub){try{unsub()}catch(e){}unsub=null}if(munsub){try{munsub()}catch(e){}munsub=null}orders=[];msgs=[]}
 }
 function toast(html,fn){var t=$('#toast');t.innerHTML=html;t.hidden=false;t._fn=fn;clearTimeout(t._t);t._t=setTimeout(function(){t.hidden=true},9000)}
@@ -2193,7 +2319,8 @@ function ready(){
   $('#login').addEventListener('submit',function(e){
     e.preventDefault();var b=$('#login .btn');b.disabled=true;$('#lerr').hidden=true;
     try{var A=window.AudioContext||window.webkitAudioContext;ac=ac||new A();ac.resume()}catch(x){}
-    KB.signIn($('#em').value.trim(),$('#pw').value).catch(function(){$('#lerr').hidden=false;$('#lerr').textContent='Wrong email or password.'}).then(function(){b.disabled=false});
+    var em=$('#em').value.trim(),pw=$('#pw').value;$('#lok').hidden=true;
+    KB.signIn(em,pw).catch(function(e){var c=e&&e.code||'';if((c==='auth/invalid-credential'||c==='auth/wrong-password')&&pw!==pw.trim()&&pw.trim())return KB.signIn(em,pw.trim());throw e}).catch(function(e){$('#lerr').hidden=false;$('#lerr').textContent=K10.loginMsg(e)}).then(function(){b.disabled=false});
   });
   $('#out').onclick=function(){KB.signOut()};
   try{if(localStorage.getItem('sw_tv')==='1'){document.body.classList.add('tv');$('#tvb').textContent='Normal size'}}catch(e){}
