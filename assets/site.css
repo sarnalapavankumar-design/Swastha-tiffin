@@ -1,7 +1,7 @@
 /* Swastha Tiffins — design system
    Espresso, ivory, turmeric and chili. Fraunces for display, Manrope for text. */
 :root{
-  --ink:#0A0B09; --ink-2:#111310; --ink-3:#1A1D17;
+  --ink:#0C1A13; --ink-2:#10231A; --ink-3:#173022;
   --green:#123D29; --green-2:#1E6B45; --green-hi:#3FA66B;
   --ivory:#F4EEDF; --paper:#0F110E; --sand:#E9DFC4;
   --turmeric:#E8C97A; --turmeric-d:#E8C97A; --chili:#C9643A; --leaf:#3FA66B;
@@ -43,7 +43,7 @@ em.it{font-style:italic;color:var(--turmeric)}
 /* header */
 .hdr{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s,transform .4s var(--ease);border-bottom:1px solid transparent}
 .hdr .wrap{display:flex;align-items:center;gap:20px;height:78px}
-.hdr.solid{background:rgba(10,11,9,.86);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
+.hdr.solid{background:rgba(12,26,19,.88);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
 .hdr.hide{transform:translateY(-110%)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ivory);margin-right:auto}
 .logo svg{color:var(--turmeric);flex:none}
@@ -71,7 +71,7 @@ em.it{font-style:italic;color:var(--turmeric)}
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,11,9,.6) 0%,rgba(10,11,9,.12) 34%,rgba(10,11,9,.4) 62%,rgba(10,11,9,.96) 100%),radial-gradient(120% 80% at 0% 100%,rgba(10,11,9,.8),transparent 62%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,26,19,.55) 0%,rgba(12,26,19,.08) 34%,rgba(12,26,19,.35) 62%,rgba(12,26,19,.95) 100%),radial-gradient(120% 80% at 0% 100%,rgba(12,26,19,.75),transparent 62%)}
 .hero .wrap{width:100%;padding-bottom:clamp(36px,7vh,80px);padding-top:120px}
 .hero .h1{max-width:12ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .hero .lead{color:rgba(245,238,227,.86);margin:22px 0 32px}
@@ -269,3 +269,40 @@ section{position:relative}
 .railDots{display:flex;gap:8px;justify-content:center;margin-top:18px}
 .railDots i{width:7px;height:7px;border-radius:99px;background:rgba(232,201,122,.3);transition:width .4s var(--ease),background .4s}
 .railDots i.on{width:26px;background:var(--turmeric)}
+
+/* ===== cream sections: green, gold and cream ===== */
+.light{background:radial-gradient(60% 60% at 100% 0%,rgba(30,107,69,.09),transparent 60%),radial-gradient(50% 50% at 0% 100%,rgba(232,201,122,.18),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23B08A3A' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M80 20c26 22 26 98 0 120C54 118 54 42 80 20Z'/%3E%3Cpath d='M80 32v100M80 60l-14-12M80 60l14-12M80 84l-16-14M80 84l16-14M80 108l-14-12M80 108l14-12'/%3E%3C/g%3E%3C/svg%3E"),#F6EFE0!important;color:#13261B!important;--muted:#5B685D;--line:rgba(19,38,27,.13);border-block:0!important}
+.light .eyebrow{color:#9A6B12!important}
+.light .eyebrow::before{background:#1E6B45}
+.light em.it{color:#1E6B45!important}
+.light .lead{color:#4E5B50}
+.light .card{background:#fff!important;border-color:rgba(19,38,27,.1)}
+.light .card:hover{border-color:rgba(154,107,18,.45)}
+.light .cat:hover{background:linear-gradient(90deg,rgba(30,107,69,.08),transparent)}
+.light .cat .n,.light .promise b{color:#1E6B45!important}
+.light .story figure figcaption{background:rgba(12,26,19,.8)}
+.light .field label{color:#13261B}
+.light .field input,.light .field select,.light .field textarea{background:#fff!important;color:#13261B!important;border-color:rgba(19,38,27,.18)!important}
+.light .field select option{background:#fff;color:#13261B}
+.light .field .err,.light .err{color:#A3321A!important}
+.light .formMsg.ok{background:#E3F1E6;color:#1F5A2A;border-color:#9FD1B0}
+.light .formMsg.bad{background:#FBE4DC;color:#8E2A12;border-color:#E8B4A0}
+.light .prose p,.light .prose li{color:#3D4A40!important}
+.light .prose h2{color:#13261B}
+.light .prose a{color:#1E6B45!important}
+.light .note{background:#EFE5CF!important;color:#13261B!important}
+.light .card a{color:#1E6B45}
+.light .card p{color:#5B685D}
+.light .h3{color:#13261B}
+.gal figure{box-shadow:0 18px 40px -24px rgba(19,38,27,.45)}
+
+/* v4 mobile action bar + grand opening */
+.grand{display:inline-block;margin:10px 0 0 0;padding:6px 14px;border-radius:999px;font:700 12px/1 var(--body,inherit);letter-spacing:.14em;text-transform:uppercase;color:#14100D;background:linear-gradient(135deg,#F2D98A,#D9A93E);box-shadow:0 10px 30px -10px rgba(217,169,62,.7)}
+.mbar{display:none}
+@media (max-width:700px){
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:9px max(12px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(12,15,11,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(232,201,122,.25)}
+ .mbar a{flex:1;text-align:center;padding:13px 8px;border-radius:999px;font:600 14px/1 var(--body,inherit);color:#F5EEE3;text-decoration:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+ .mbar a.mb-o{flex:1.5;background:linear-gradient(135deg,#F2D98A,#D9A93E);color:#14100D;border-color:transparent;box-shadow:0 8px 24px -8px rgba(217,169,62,.7)}
+ body{padding-bottom:76px}
+ .wa{display:none!important}
+}
