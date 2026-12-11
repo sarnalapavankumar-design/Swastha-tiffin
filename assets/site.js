@@ -107,30 +107,13 @@
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
 
-/* v4.5 animated unlimited showcase (3D carousel) */
+/* v4.6 animated unlimited showcase (two-row marquee) */
 (function(){
 function swPop(el,items){
   if(!el||!items.length)return;
-  var L=items.length,k=0,cards=[];
-  el.innerHTML='';
-  items.forEach(function(it,i){var c=document.createElement('div');c.className='cf';var im=new Image();im.alt=it[0];im.decoding='async';if(i<4)im.src=it[1];else im.setAttribute('data-s',it[1]);c.appendChild(im);c.addEventListener('click',function(){k=i;lay()});el.appendChild(c);cards.push(c)});
-  var nm=document.createElement('div');nm.className='nm';el.appendChild(nm);
-  var dt=document.createElement('div');dt.className='dots';el.appendChild(dt);
-  function lay(){
-    var w=el.clientWidth,step=Math.min(w*.26,170);
-    cards.forEach(function(c,i){
-      var d=((i-k+L/2)%L+L)%L-L/2,a=Math.abs(d);
-      var im=c.firstChild;if(a<=3&&im.getAttribute('data-s')){im.src=im.getAttribute('data-s');im.removeAttribute('data-s')}
-      c.classList.toggle('act',d===0);
-      c.style.opacity=a>2.6?0:1;c.style.pointerEvents=a>2.6?'none':'auto';
-      c.style.zIndex=10-Math.round(a);
-      c.style.filter=d===0?'none':'brightness('+(0.62-0.08*a)+') saturate(.9)';
-      c.style.transform='translate(-50%,-50%) translateX('+(d*step)+'px) translateZ('+(-a*90)+'px) rotateY('+(-d*30)+'deg) scale('+(1-a*.1)+')';
-    });
-    var cur=items[k%L];nm.innerHTML='<span>'+cur[0]+'</span>';dt.textContent=(k+1)+' / '+L;
-  }
-  lay();window.addEventListener('resize',lay);
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var t=setInterval(function(){if(!document.hidden){k=(k+1)%L;lay()}},2600);
+  function card(it){return '<div class="cd"><img src="'+it[1]+'" alt="'+it[0]+'" loading="lazy" decoding="async"><span>'+it[0]+'</span></div>'}
+  var h=Math.ceil(items.length/2),a=items.slice(0,h),b=items.slice(h).concat(items.slice(0,0));
+  function row(list,cls){var s=list.map(card).join('');return '<div class="rw '+cls+'"><div>'+s+s+'</div></div>'}
+  el.innerHTML=row(a,'r1')+row(b,'r2');
 }
 var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish/idli.jpg"], ["Sambar Idly", "assets/img/dish/sid.jpg"], ["Ghee Karam Idly", "assets/img/dish/gki.jpg"], ["Special Idly", "assets/img/dish/spi.jpg"], ["Vada", "assets/img/dish/vada.jpg"], ["Sambar Vada", "assets/img/dish/sv.jpg"], ["Poori", "assets/img/dish/poori.jpg"], ["Punugulu", "assets/img/dish/pun.jpg"], ["Bajji", "assets/img/dish/bajji.jpg"], ["Upma", "assets/img/dish/upma.jpg"], ["Plain Dosa", "assets/img/dish/pd.jpg"], ["Onion Dosa", "assets/img/dish/od.jpg"], ["Masala Dosa", "assets/img/dish/md.jpg"], ["Rava Dosa", "assets/img/dish/rd.jpg"], ["Ghee Karam Dosa", "assets/img/dish/gkdo.jpg"], ["Upma Dosa", "assets/img/dish/upd.jpg"], ["Uttapam", "assets/img/dish/utt.jpg"], ["Egg Dosa", "assets/img/dish/gkd.jpg"], ["Pesarattu", "assets/img/dish/pes.jpg"], ["Onion Pesarattu", "assets/img/dish/opes.jpg"], ["Upma Pesarattu", "assets/img/dish/upes.jpg"], ["Ragi Dosa", "assets/img/dish/ragd.jpg"], ["Onion Ragi Dosa", "assets/img/dish/ragd.jpg"], ["Upma Ragi Dosa", "assets/img/dish/ragd.jpg"]])})();
