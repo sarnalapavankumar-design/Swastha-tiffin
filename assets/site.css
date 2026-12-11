@@ -306,3 +306,6 @@ section{position:relative}
  body{padding-bottom:76px}
  .wa{display:none!important}
 }
+
+/* v4.1 leaf pattern and green theme (home) */
+body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'><g fill='%233FA66B' fill-opacity='.38'><path d='M40 60c26-34 62-34 78-8-18 30-52 40-78 8z' transform='rotate(-24 70 60)'/><path d='M170 40c20-26 48-26 60-6-14 22-40 30-60 6z' transform='rotate(30 200 40)'/><path d='M120 170c26-34 62-34 78-8-18 30-52 40-78 8z' transform='rotate(14 150 170)'/><path d='M20 200c18-24 44-24 56-6-13 20-38 28-56 6z' transform='rotate(-40 45 200)'/></g><g stroke='%233FA66B' stroke-opacity='.32' stroke-width='1.6' fill='none' stroke-linecap='round'><path d='M48 72c14-10 36-14 62-8'/><path d='M176 50c10-8 28-10 44-4'/><path d='M128 182c14-10 36-14 62-8'/></g></svg>"),radial-gradient(900px 560px at 90% -6%,rgba(63,166,107,.22),transparent 62%),radial-gradient(800px 640px at -8% 40%,rgba(30,107,69,.30),transparent 60%);background-size:260px 260px,auto,auto;background-attachment:fixed}
