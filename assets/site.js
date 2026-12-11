@@ -49,9 +49,9 @@
   window.swPaintStatus=function(){
     d.querySelectorAll('[data-status]').forEach(function(el){
       try{
-        var H=window.SWH,m=ist(),open=m>=H.o&&m<H.c,t=el.querySelector('span');
+        var H=window.SWH,m=ist(),pre=Date.now()<Date.UTC(2026,11,12,23,30),open=!pre&&m>=H.o&&m<H.c,t=el.querySelector('span');
         el.classList.toggle('closed',!open);
-        if(t)t.textContent=open?'Open now \u00b7 until '+t12h(H.c):(m<H.o?'Opens today at '+t12h(H.o):'Closed \u00b7 opens tomorrow '+t12h(H.o));
+        if(t)t.textContent=pre?'Opens Sunday 13 Dec at '+t12h(H.o):open?'Open now \u00b7 until '+t12h(H.c):(m<H.o?'Opens today at '+t12h(H.o):'Closed \u00b7 opens tomorrow '+t12h(H.o));
       }catch(e){}
     });
   };
