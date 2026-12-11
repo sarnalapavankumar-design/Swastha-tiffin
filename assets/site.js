@@ -34,7 +34,7 @@
   }else rv.forEach(function(el){el.classList.add('in')});
 
   /* gentle parallax for marked images */
-  var px=[].slice.call(d.querySelectorAll('[data-px]'));
+  var px=[]; /* v5.4: parallax switched off, photos stay still while scrolling */
   function parallax(){
     if(reduce||!px.length)return;
     var h=window.innerHeight;
@@ -147,7 +147,7 @@ var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 
-/* v5.3 depth and motion: hero settle and scroll zoom, pointer tilt, photo zoom on scroll, tap-to-zoom photo viewer */
+/* v5.4 calm motion: tap-to-zoom photo viewer, hero text fade. No tilt, no picture zoom or parallax. */
 (function(){
   var d=document,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -266,56 +266,16 @@ var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish
 
   if(reduce)return;
 
-  /* ---------- hero: scroll zoom and fade, pointer follow ---------- */
+  /* ---------- hero: text fades as you scroll away. The picture itself stays still (v5.4). ---------- */
   var hero=d.querySelector('.hero');
   if(hero){
-    var media=[].slice.call(hero.querySelectorAll('video,.poster')),wrap=hero.querySelector('.wrap'),lastP=-1,tk=false;
+    var wrap=hero.querySelector('.wrap'),lastP=-1,tk=false;
     var hs=function(){
       tk=false;var y=window.scrollY||0,h=hero.offsetHeight||700,p=clamp(y/(h*.9),0,1);
       if(Math.abs(p-lastP)<.002)return;lastP=p;
-      media.forEach(function(m){m.style.transform=p>0?'scale('+(1+p*.1).toFixed(4)+')':''});
-      if(wrap){wrap.style.transform=p>0?'translate3d(0,'+(-p*52).toFixed(1)+'px,0)':'';wrap.style.opacity=p>0?(1-p*.88).toFixed(3):''}
+      if(wrap){wrap.style.opacity=p>0?(1-p*.88).toFixed(3):''}
     };
     window.addEventListener('scroll',function(){if(!tk){tk=true;raf(hs)}},{passive:true});hs();
-    if(fine){
-      var pk=false,px=0,py=0;
-      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;if(!pk){pk=true;raf(function(){pk=false;hero.style.setProperty('--mx',(px*2).toFixed(3));hero.style.setProperty('--my',(py*2).toFixed(3))})}});
-      hero.addEventListener('pointerleave',function(){hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
-    }
   }
 
-  /* ---------- pointer tilt for cards (mouse only) ---------- */
-  var TILT='.dish,.step,.card,.gal figure';
-  var tl=[].slice.call(d.querySelectorAll(TILT));
-  if(fine){
-    tl.forEach(function(el){
-      var pend=false,rx=0,ry=0;
-      el.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;el.classList.add('tilt');el.classList.add('on')});
-      el.addEventListener('pointermove',function(e){
-        if(e.pointerType==='touch')return;
-        var r=el.getBoundingClientRect();rx=-((e.clientY-r.top)/r.height-.5)*8;ry=((e.clientX-r.left)/r.width-.5)*10;
-        if(!pend){pend=true;raf(function(){pend=false;el.style.setProperty('--rx',rx.toFixed(2)+'deg');el.style.setProperty('--ry',ry.toFixed(2)+'deg')})}
-      });
-      el.addEventListener('pointerleave',function(){el.classList.remove('on');el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
-    });
-    /* once a revealed card has finished popping up, hand its transform over to the tilt */
-    if('IntersectionObserver' in window){
-      var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;io2.unobserve(el);setTimeout(function(){el.classList.remove('rv','in','d1','d2','d3')},1800)}})},{threshold:.08});
-      tl.forEach(function(el){if(el.classList.contains('rv'))io2.observe(el)});
-    }
-  }
-
-  /* ---------- photos breathe: zoom in towards the middle of the screen, out again as they leave ---------- */
-  var zs=[].slice.call(d.querySelectorAll('.gal figure img,.band figure img')),zt=false;
-  if(zs.length){
-    var zp=function(){
-      zt=false;var vh=window.innerHeight;
-      zs.forEach(function(img){
-        var r=img.parentNode.getBoundingClientRect();if(r.bottom<-40||r.top>vh+40)return;
-        var p=clamp(((r.top+r.height/2)-vh/2)/(vh/2+r.height/2),-1,1);
-        img.style.setProperty('--zs',(1.02+(1-Math.abs(p))*.11).toFixed(3));
-      });
-    };
-    window.addEventListener('scroll',function(){if(!zt){zt=true;raf(zp)}},{passive:true});window.addEventListener('resize',zp);zp();
-  }
 })();

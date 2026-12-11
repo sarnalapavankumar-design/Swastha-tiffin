@@ -111,7 +111,7 @@ section{position:relative}
 /* story */
 .story{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
 .story figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
-.story figure img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.story figure img{width:100%;height:100%;object-fit:cover}
 .story figure figcaption{position:absolute;left:16px;bottom:16px;background:rgba(7,16,11,.75);color:var(--ivory);font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border-radius:999px;backdrop-filter:blur(6px)}
 .promises{display:grid;gap:0;margin-top:36px;border-top:1px solid var(--line)}
 .promise{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
@@ -244,18 +244,18 @@ section{position:relative}
 @media (max-width:700px){.wa{opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .4s,transform .4s var(--ease)}.wa.show{opacity:1;pointer-events:auto;transform:none}}
 
 /* logo lockup: original Swastha emblem, wordmark and Telugu */
-.logo .em{width:50px;height:48px;flex:none;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
-.logo b{font:500 21px/1 var(--display);letter-spacing:.3em;color:var(--turmeric)}
-.logo small.tel{font:400 14px/1.2 var(--telugu);letter-spacing:.02em;text-transform:none;color:var(--ivory);margin-top:5px;opacity:.9}
+.logo .em{width:78px;height:75px;flex:none}
+.logo b{font:500 23px/1 var(--display);letter-spacing:.3em;color:var(--turmeric)}
+.logo small.tel{font:400 15px/1.2 var(--telugu);letter-spacing:.02em;text-transform:none;color:var(--ivory);margin-top:5px;opacity:.9}
 .tel{font-family:var(--telugu)}
 .teluguLine{font:400 clamp(20px,2.4vw,28px)/1.3 var(--telugu);color:var(--turmeric);margin:0 0 6px}
 .ftrLogo{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ivory)}
-.ftrLogo svg{width:96px;height:93px;flex:none}
+.ftrLogo svg{width:132px;height:128px;flex:none}
 .ftrLogo b{display:block;font:500 26px/1 var(--display);letter-spacing:.3em;color:var(--turmeric)}
 .ftrLogo span.tel{display:block;font-size:20px;color:var(--turmeric);margin-top:6px}
 .emblemFloat{animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px) rotate(-1.5deg)}}
-@media (max-width:480px){.logo .em{width:42px;height:40px}.logo b{font-size:18px}.logo small.tel{font-size:12.5px}}
+@media (max-width:480px){.logo .em{width:62px;height:60px}.logo b{font-size:18px}.logo small.tel{font-size:12.5px}}
 
 /* green highlights */
 .eyebrow::before{content:"";display:inline-block;width:18px;height:1px;background:var(--green-hi);vertical-align:middle;margin-right:10px}
@@ -303,8 +303,8 @@ body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:
 
 .popgrid{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;justify-content:center;min-height:340px;height:100%;padding:12px 0;background:radial-gradient(90% 70% at 50% 30%,rgba(63,166,107,.30),transparent 70%),#0B2217;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .popgrid .rw{flex:1;min-height:0;overflow:hidden}
-.popgrid .rw>div{display:flex;gap:10px;height:100%;width:max-content;animation:swL 70s linear infinite}
-.popgrid .rw.r2>div{animation-name:swR;animation-duration:80s}
+.popgrid .rw>div{display:flex;gap:10px;height:100%;width:max-content;animation:swL 140s linear infinite}
+.popgrid .rw.r2>div{animation-name:swR;animation-duration:160s}
 .popgrid:hover .rw>div{animation-play-state:paused}
 @keyframes swL{to{transform:translateX(-50%)}}
 @keyframes swR{from{transform:translateX(-50%)}to{transform:none}}
@@ -321,26 +321,18 @@ body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:
 .popgrid .cd,.gal figure{cursor:zoom-in}
 @media (prefers-reduced-motion:no-preference){
   /* section pop-up: rises out of the page with a little depth, then settles */
-  .rv{opacity:0;transform:perspective(900px) translate3d(0,38px,-70px) rotateX(7deg) scale(.96);transform-origin:50% 100%;transition:opacity .9s var(--mz),transform 1.15s var(--mz)}
+  .rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s var(--mz),transform .9s var(--mz)}
   .rv.in{opacity:1;transform:none}
   /* dish cards pop in one after another */
   .rail.in .dish{animation:mzPop .95s var(--mz) backwards}
   .rail.in .dish:nth-child(2){animation-delay:.09s}.rail.in .dish:nth-child(3){animation-delay:.18s}
   .rail.in .dish:nth-child(4){animation-delay:.27s}.rail.in .dish:nth-child(n+5){animation-delay:.34s}
-  @keyframes mzPop{from{opacity:0;transform:perspective(900px) translate3d(0,34px,-90px) rotateX(9deg) scale(.93)}to{opacity:1;transform:none}}
-  /* hero: slow settle-in zoom, then a gentle follow of the pointer */
-  .hero video,.hero .poster{scale:1.06;animation:mzHero 2.8s var(--mz) both;translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-9px);transition:translate .8s var(--mz);will-change:transform}
-  @keyframes mzHero{from{scale:1.2}to{scale:1.06}}
-  /* depth tilt that follows the pointer (mouse only, set by script) */
-  .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--mz),box-shadow .6s var(--mz)}
-  .tilt.on{transition:transform .14s linear,box-shadow .4s;box-shadow:0 28px 54px -26px rgba(0,0,0,.8)}
+  @keyframes mzPop{from{opacity:0;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
   .dish img{transition:scale 1.2s var(--mz),transform .2s}
   .dish:hover img{transform:none;scale:1.08}
-  .gal figure img,.band figure img{scale:var(--zs,1.04);will-change:scale}
-  .gal figure:hover img{transform:none}
+    .gal figure:hover img{transform:none}
   .btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
 }
-@media (hover:none){.tilt{transform:none}}
 
 /* photo viewer: opens out of the photo you touched, with zoom in and out */
 .lb{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overscroll-behavior:contain}
@@ -361,3 +353,5 @@ body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:
 .lbPct{min-width:56px;text-align:center;font:700 13px/1 var(--body);color:#F6E7BB;letter-spacing:.04em}
 .lbX{margin-left:6px;background:rgba(232,201,122,.16)!important}
 @media (prefers-reduced-motion:reduce){.lbStage.anim{transition:none}}
+/* v5.4 bigger tap targets for touch screens */
+@media (pointer:coarse){.ftr li a,.visit .card p a{display:inline-block;padding:5px 0}}
