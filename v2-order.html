@@ -585,7 +585,9 @@ function toMin(s){var a=s.split(':');return +a[0]*60+ +a[1]}
 var SL=CFG.slots.map(function(x){return [toMin(x[0]),toMin(x[1])]});
 function istNow(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var h=+p.hour;if(h===24)h=0;return h*60+ +p.minute}
 function t12(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+String(mm).padStart(2,'0')+' '+(h>=12?'PM':'AM')}
-function lab(a){var d=Math.floor(a/1440);return (d===0?'Today ':d===1?'Tomorrow ':'')+t12(a)}
+function istDay0(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return Date.UTC(+p.year,+p.month-1,+p.day)}
+function dayLab(n){var x=new Date(istDay0()+n*86400000);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]+' '+x.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getUTCMonth()]}
+function lab(a){var d=Math.floor(a/1440);return (d===0?'Today ':d===1?'Tomorrow ':d>=2?dayLab(d)+' ':'')+t12(a)}
 function count(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]},0)}
 function sub(){return Object.keys(cart).reduce(function(s,k){return s+cart[k]*ITEMS[k].p},0)}
 function fee(){var s=sub();return s===0||s>=CFG.freeAbove?0:CFG.fee}
@@ -687,6 +689,38 @@ function paintNow(){
   else{opt.classList.add('off');$('#whenNow').disabled=true;if($('#whenNow').checked){$('#whenLater').checked=true}$('#nowTxt').textContent='We are closed. Next pickup '+lab(st.next)}
   fillSlots();
 }
+
+/* grand opening: until Sunday 13 Dec 2026, 5:00 AM IST the shop says so, and pickup is offered from opening morning only.
+   After that moment everything runs as normal. Add ?preview=1 to the address to test ordering before opening. */
+(function(){
+  var LAUNCH=Date.UTC(2026,11,12,23,30);
+  var PREVIEW=/[?&]preview=1(&|$)/.test(location.search);
+  function pz(){return typeof PAUSED!=='undefined'&&PAUSED}
+  function pre(){return !PREVIEW&&Date.now()<LAUNCH&&!pz()}
+  function dayOff(){return Math.round((Date.UTC(2026,11,13)-istDay0())/86400000)}
+  function openMin(){return dayOff()*1440+SL[0][0]}
+  var _st=status,_ps=paintStatus,_val=validate,_so=slotOptions,_gn=greetNow;
+  greetNow=function(){return pre()?'Grand opening Sunday 13 December at '+t12(SL[0][0]).replace(':00','')+'':_gn()};
+  status=function(){var s=_st();if(!pre())return s;return {now:s.now,open:false,end:0,next:openMin()}};
+  function lnote(show){var n=document.getElementById('launchNote');
+    if(!show){if(n)n.hidden=true;return}
+    if(!n){n=document.createElement('div');n.id='launchNote';n.className='shopnote';n.setAttribute('role','status');document.body.insertAdjacentElement('afterbegin',n)}
+    n.textContent='Grand opening Sunday 13 December at '+t12(SL[0][0])+'. You can order ahead and pick up on opening morning.';n.hidden=false}
+  paintStatus=function(){_ps();var g=document.getElementById('greet');if(g)g.textContent=greetNow();if(!pre()){lnote(false);return}lnote(true);
+    var p=$('#pill');p.className='pill closed';p.textContent='Opens Sunday 13 Dec, '+t12(SL[0][0]);
+    $('#etaK').textContent='Grand opening Sunday 13 December';
+    $('#etaV').textContent='First tiffins at '+t12(SL[0][0]);
+    $('#etaS').textContent='You can order ahead for opening morning and choose a pickup time.'};
+  slotOptions=function(st){if(!pre())return _so(st);
+    var out=[],d=dayOff(),i,t;
+    for(i=0;i<SL.length;i++){t=Math.ceil((SL[i][0]+lo())/15)*15;for(;t<=SL[i][1];t+=15)out.push(d*1440+t)}
+    return out.slice(0,40)};
+  validate=function(){var m=_val();if(m||!pre())return m;
+    if($('#whenLater').checked&&+$('#slot').value<openMin())return 'We open on Sunday 13 December at '+t12(SL[0][0])+'. Please pick a pickup time on or after opening morning.';
+    return ''};
+  try{paintStatus()}catch(e){}
+})();
+
 function fillSlots(){
   var st=status(),sel=$('#slot'),keep=sel.value,o=slotOptions(st);
   sel.innerHTML=o.map(function(a){return '<option value="'+a+'">'+lab(a)+'</option>'}).join('');
@@ -2056,7 +2090,7 @@ $('#waHelp').href='https://wa.me/'+CFG.whatsapp;
 $('#name').value=cust.name||'';$('#phone').value=cust.phone||'';
 $('#whenNow').checked=true;
 paintMenu();paintStatus();
-setInterval(paintStatus,30000);
+setInterval(function(){paintStatus()},30000);
 
 (function(){
  var f='all';
