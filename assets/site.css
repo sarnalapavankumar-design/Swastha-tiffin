@@ -198,7 +198,8 @@ section{position:relative}
 .ftr a:hover{color:var(--ivory)}
 .ftr p{color:var(--muted);margin:14px 0 0;max-width:34ch}
 .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-@media (max-width:860px){.ftrGrid{grid-template-columns:1fr 1fr}.ftrGrid>div:first-child{grid-column:1/-1}}
+@media (max-width:860px){.ftrGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ftrGrid>div:first-child{grid-column:1/-1}.ftr a{overflow-wrap:anywhere}}
+@media (max-width:360px){.ftrGrid{grid-template-columns:minmax(0,1fr)}}
 
 /* floating whatsapp */
 .wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transition:transform .35s var(--ease)}
@@ -255,6 +256,7 @@ section{position:relative}
 .ftrLogo span.tel{display:block;font-size:20px;color:var(--turmeric);margin-top:6px}
 .emblemFloat{animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+@media (max-width:900px){.logo .em{width:64px;height:62px}}
 @media (max-width:480px){.logo .em{width:62px;height:60px}.logo b{font-size:18px}.logo small.tel{font-size:12.5px}}
 
 /* green highlights */
@@ -353,5 +355,7 @@ body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:
 .lbPct{min-width:56px;text-align:center;font:700 13px/1 var(--body);color:#F6E7BB;letter-spacing:.04em}
 .lbX{margin-left:6px;background:rgba(232,201,122,.16)!important}
 @media (prefers-reduced-motion:reduce){.lbStage.anim{transition:none}}
+/* v5.4 very small phones: footer logo fits */
+@media (max-width:360px){.ftrLogo svg{width:88px;height:85px}.ftrLogo b{font-size:20px;letter-spacing:.22em}.ftrLogo{gap:10px}}
 /* v5.4 bigger tap targets for touch screens */
 @media (pointer:coarse){.ftr li a,.visit .card p a{display:inline-block;padding:5px 0}}
