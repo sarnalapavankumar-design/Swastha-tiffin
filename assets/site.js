@@ -42,13 +42,18 @@
 
   /* open hours, Indian Standard Time, 5:00 AM to 12:00 PM */
   function ist(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var h=+p.hour;if(h===24)h=0;return h*60+ +p.minute}
-  d.querySelectorAll('[data-status]').forEach(function(el){
-    try{
-      var m=ist(),open=m>=300&&m<720,t=el.querySelector('span');
-      el.classList.toggle('closed',!open);
-      if(t)t.textContent=open?'Open now · until 12:00 PM':(m<300?'Opens today at 5:00 AM':'Closed · opens tomorrow 5:00 AM');
-    }catch(e){}
-  });
+  window.SWH={o:300,c:720};
+  function t12h(m){var h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+('0'+mm).slice(-2)+' '+(h>=12?'PM':'AM')}
+  window.swPaintStatus=function(){
+    d.querySelectorAll('[data-status]').forEach(function(el){
+      try{
+        var H=window.SWH,m=ist(),open=m>=H.o&&m<H.c,t=el.querySelector('span');
+        el.classList.toggle('closed',!open);
+        if(t)t.textContent=open?'Open now \u00b7 until '+t12h(H.c):(m<H.o?'Opens today at '+t12h(H.o):'Closed \u00b7 opens tomorrow '+t12h(H.o));
+      }catch(e){}
+    });
+  };
+  window.swPaintStatus();
 
   /* signature carousel: arrows loop round, dots, gentle autoplay that pauses on hover, touch or focus */
   d.querySelectorAll('[data-rail]').forEach(function(nav){
@@ -117,3 +122,25 @@ function swPop(el,items){
   el.innerHTML=row(a,'r1')+row(b,'r2');
 }
 var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish/idli.jpg"], ["Sambar Idly", "assets/img/dish/sid.jpg"], ["Ghee Karam Idly", "assets/img/dish/gki.jpg"], ["Special Idly", "assets/img/dish/spi.jpg"], ["Vada", "assets/img/dish/vada.jpg"], ["Sambar Vada", "assets/img/dish/sv.jpg"], ["Poori", "assets/img/dish/poori.jpg"], ["Punugulu", "assets/img/dish/pun.jpg"], ["Bajji", "assets/img/dish/bajji.jpg"], ["Upma", "assets/img/dish/upma.jpg"], ["Plain Dosa", "assets/img/dish/pd.jpg"], ["Onion Dosa", "assets/img/dish/od.jpg"], ["Masala Dosa", "assets/img/dish/md.jpg"], ["Rava Dosa", "assets/img/dish/rd.jpg"], ["Ghee Karam Dosa", "assets/img/dish/gkdo.jpg"], ["Upma Dosa", "assets/img/dish/upd.jpg"], ["Uttapam", "assets/img/dish/utt.jpg"], ["Egg Dosa", "assets/img/dish/gkd.jpg"], ["Pesarattu", "assets/img/dish/pes.jpg"], ["Onion Pesarattu", "assets/img/dish/opes.jpg"], ["Upma Pesarattu", "assets/img/dish/upes.jpg"], ["Ragi Dosa", "assets/img/dish/ragd.jpg"], ["Onion Ragi Dosa", "assets/img/dish/ragd.jpg"], ["Upma Ragi Dosa", "assets/img/dish/ragd.jpg"]])})();
+
+/* v4.7 live shop settings: opening hours and Terms text come from the owner's Shop tab */
+(function(){
+  var U='https://firestore.googleapis.com/v1/projects/swastha-tiffins/databases/(default)/documents/config/shop';
+  function t12(s){var a=String(s||'').split(':'),h=+a[0],m=+a[1];if(isNaN(h)||isNaN(m))return '';return (h%12||12)+':'+('0'+m).slice(-2)+' '+(h>=12?'PM':'AM')}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function link(s){return esc(s).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g,'<a href="$1" rel="noopener">$1</a>').replace(/([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g,'<a href="mailto:$1">$1</a>')}
+  function lite(t){var out=[],ul=false;String(t).split(/\r?\n/).forEach(function(l){l=l.trim();
+    if(/^-\s+/.test(l)){if(!ul){out.push('<ul>');ul=true}out.push('<li>'+link(l.replace(/^-\s+/,''))+'</li>');return}
+    if(ul){out.push('</ul>');ul=false}
+    if(/^#\s+/.test(l))out.push('<h2>'+esc(l.replace(/^#\s+/,''))+'</h2>');else if(l)out.push('<p>'+link(l)+'</p>')});
+    if(ul)out.push('</ul>');return out.join('')}
+  function go(){
+    fetch(U).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.fields)return;var d={};for(var k in j.fields){var v=j.fields[k];d[k]=v.stringValue!=null?v.stringValue:v.booleanValue}
+      if(d.open&&d.close&&t12(d.open)&&t12(d.close)){var h=t12(d.open)+' to '+t12(d.close);document.querySelectorAll('[data-hrs]').forEach(function(e){e.textContent=h});var ho=d.open.split(':'),hc=d.close.split(':');window.SWH={o:+ho[0]*60+ +ho[1],c:+hc[0]*60+ +hc[1]};if(window.swPaintStatus)window.swPaintStatus()}
+      var pr=document.querySelector('.prose');
+      if(d.terms&&pr&&/terms/i.test(location.pathname)){pr.innerHTML=lite(d.terms);if(d.termsDate){var ld=document.querySelector('.pageHead .lead');if(ld)ld.textContent='Last updated '+d.termsDate}}
+    }).catch(function(){})
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
