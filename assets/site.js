@@ -112,11 +112,15 @@
 function swPop(el,items,n,gap){
   if(!el||!items.length)return;
   items.forEach(function(i){var p=new Image();p.src=i[1]});
-  var tiles=[],idx=0,k=0,L=items.length;
-  for(var a=0;a<n;a++){var d=document.createElement('div');d.className='pt';d.innerHTML='<img alt="" decoding="async"><span></span>';el.appendChild(d);tiles.push(d)}
-  function show(t,it,delay){var im=t.firstChild,sp=t.lastChild;t.classList.remove('in');void t.offsetWidth;im.src=it[1];im.alt=it[0];sp.textContent=it[0].replace(/ \(\d\)/,'');t.style.animationDelay=(delay||0)+'ms';t.classList.add('in')}
-  tiles.forEach(function(t,i){show(t,items[idx++%L],i*130)});
+  el.innerHTML='<div class="sl"><img alt=""></div><div class="sl"><img alt=""></div><span class="tag"></span><div class="mq"><div>'+items.concat(items).map(function(i){return '<img src="'+i[1]+'" alt="" loading="lazy">'}).join('')+'</div></div>';
+  var sl=el.querySelectorAll('.sl'),tag=el.querySelector('.tag'),k=0,cur=0;
+  function show(){var it=items[k%items.length],s=sl[cur],o=sl[1-cur],im=s.firstChild;
+    im.src=it[1];im.alt=it[0];s.style.setProperty('--kb','swKB'+(k%3));
+    s.classList.remove('on');void s.offsetWidth;s.classList.add('on');o.classList.remove('on');
+    tag.textContent=it[0].replace(/ \(\d\)/,'');tag.classList.remove('in');void tag.offsetWidth;tag.classList.add('in');
+    cur=1-cur;k++}
+  show();
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  setInterval(function(){if(document.hidden)return;show(tiles[k%n],items[idx++%L],0);k++},gap||1000);
+  setInterval(function(){if(!document.hidden)show()},3200);
 }
 var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish/idli.jpg"], ["Sambar Idly", "assets/img/dish/sid.jpg"], ["Ghee Karam Idly", "assets/img/dish/gki.jpg"], ["Special Idly", "assets/img/dish/spi.jpg"], ["Vada", "assets/img/dish/vada.jpg"], ["Sambar Vada", "assets/img/dish/sv.jpg"], ["Poori", "assets/img/dish/poori.jpg"], ["Punugulu", "assets/img/dish/pun.jpg"], ["Bajji", "assets/img/dish/bajji.jpg"], ["Upma", "assets/img/dish/upma.jpg"], ["Plain Dosa", "assets/img/dish/pd.jpg"], ["Onion Dosa", "assets/img/dish/od.jpg"], ["Masala Dosa", "assets/img/dish/md.jpg"], ["Rava Dosa", "assets/img/dish/rd.jpg"], ["Ghee Karam Dosa", "assets/img/dish/gkdo.jpg"], ["Upma Dosa", "assets/img/dish/upd.jpg"], ["Uttapam", "assets/img/dish/utt.jpg"], ["Egg Dosa", "assets/img/dish/gkd.jpg"], ["Pesarattu", "assets/img/dish/pes.jpg"], ["Onion Pesarattu", "assets/img/dish/opes.jpg"], ["Upma Pesarattu", "assets/img/dish/upes.jpg"], ["Ragi Dosa", "assets/img/dish/ragd.jpg"], ["Onion Ragi Dosa", "assets/img/dish/ragd.jpg"], ["Upma Ragi Dosa", "assets/img/dish/ragd.jpg"]],6,1000)})();
