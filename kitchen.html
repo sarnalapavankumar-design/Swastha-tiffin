@@ -193,6 +193,11 @@ header{flex-wrap:wrap;row-gap:6px}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.dgrid figure{margin:0;text-align:center}.dgrid img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}.dgrid figcaption{font-size:12px;margin:4px 0}
 .tl{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line)}.tl li{position:relative;padding:0 0 12px 12px}.tl li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--gold)}.tl small{color:var(--muted)}
 .ovl{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px;cursor:zoom-out}.ovl img{max-width:100%;max-height:100%;border-radius:10px}
+.msec{padding:10px}.mshd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.mshd b{font:700 17px var(--font)}.mshd small{color:var(--muted)}.mbt{display:flex;gap:6px;flex-wrap:wrap}
+.mrow{display:flex;align-items:center;gap:8px;padding:8px 4px;border-top:1px solid var(--line);flex-wrap:wrap}.mrow.off{opacity:.65}
+.mth{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;background:#1b2a20}.mth.ph{display:grid;place-items:center;font:700 18px var(--font);color:var(--gold)}
+.mn{flex:1 1 140px;min-width:0}.mn b{display:block;font-size:15.5px}.mn small{color:var(--muted);font-size:12.5px}.mp{font:800 17px var(--font);min-width:54px;text-align:right}.mud{display:inline-flex;gap:4px}
+.mprev{width:96px;height:96px;border-radius:12px;overflow:hidden;background:#120E0B;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px;flex:none}.mprev img{width:100%;height:100%;object-fit:cover}
 #nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#nav .chip{flex:0 0 auto}
 </style>
 </head>
@@ -285,7 +290,7 @@ function beep(force){
     for(var i=0;i<3;i++){var o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=i%2?660:880;g.gain.value=.25;o.start(ac.currentTime+i*.3);o.stop(ac.currentTime+i*.3+.2)}}catch(e){}
   try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
 }
-function priceIssue(o){var exp=0,bad=false;(o.lines||[]).forEach(function(l){var p=PRICE[l.n];if(p==null){bad=true;return}var a=p*(+l.q||0);exp+=a;if(+l.a!==a)bad=true});if(exp!==+o.tot)bad=true;return bad?exp:null}
+function priceIssue(o){var exp=0,bad=false;(o.lines||[]).forEach(function(l){var p=PRICE[l.n];if(p==null){bad=true;return}var q=+l.q||0,alt=(window.PRICE_ALT&&PRICE_ALT[l.n])||[p],ok=alt.some(function(x){return x*q===+l.a}),a=ok?+l.a:p*q;exp+=a;if(!ok)bad=true});if(exp!==+o.tot)bad=true;return bad?exp:null}
 function sortKey(o){return o.readyAtMs&&o.readyAtMs>1e12?o.readyAtMs:ms(o)}
 function match(o){if(!q)return true;var s=(o.code+' '+o.name+' '+o.phone).toLowerCase();return s.indexOf(q)>-1}
 /* ---------- stats ---------- */
@@ -387,14 +392,14 @@ function csv(){
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='swastha-orders-'+istDay(Date.now())+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
 }
 /* ===== OPS: sales, stock, wastage, staff (owner only) ===== */
-var OPS={d:{inventory:[],wastage:[],staff:[],staffDocs:[]},subs:[],panel:null,sel:null,confirm:null,force:false,showId:{},busyUp:false,msg:''};
-var OCOLS=['inventory','wastage','staff','staffDocs'];
-function isOps(v){return v==='sales'||v==='stock'||v==='waste'||v==='staff'}
+var OPS={d:{inventory:[],wastage:[],staff:[],staffDocs:[],config:[],menuPhotos:[]},subs:[],panel:null,sel:null,confirm:null,force:false,showId:{},busyUp:false,msg:''};
+var OCOLS=['inventory','wastage','staff','staffDocs','config','menuPhotos'];
+function isOps(v){return v==='menu'||v==='sales'||v==='stock'||v==='waste'||v==='staff'}
 OPS.start=function(){
   if(!KB.watchCol||OPS.subs.length)return;
-  OCOLS.forEach(function(c){OPS.subs.push(KB.watchCol(c,function(l){OPS.d[c]=l;if(isOps(view))render()},function(){OPS.msg='Could not load '+c+'. Check the security rules and your internet.';if(isOps(view))render()}))});
+  OCOLS.forEach(function(c){OPS.subs.push(KB.watchCol(c,function(l){OPS.d[c]=l;if(c==='config')mPriceSync();if(isOps(view))render()},function(){OPS.msg='Could not load '+c+'. Check the security rules and your internet.';if(isOps(view))render()}))});
 };
-OPS.stop=function(){OPS.subs.forEach(function(u){try{u()}catch(e){}});OPS.subs=[];OPS.d={inventory:[],wastage:[],staff:[],staffDocs:[]};OPS.panel=null;OPS.sel=null};
+OPS.stop=function(){OPS.subs.forEach(function(u){try{u()}catch(e){}});OPS.subs=[];OPS.d={inventory:[],wastage:[],staff:[],staffDocs:[],config:[],menuPhotos:[]};OPS.panel=null;OPS.sel=null};
 OPS.repaint=function(){OPS.dirty=false;OPS.force=true;try{render()}finally{OPS.force=false}};
 function inr(n){return '₹'+Math.round(n||0).toLocaleString('en-IN')}
 function num(v){var n=parseFloat(v);return isFinite(n)?n:0}
@@ -538,9 +543,98 @@ function staffSave(id){
 function shrink(file,cb){
   var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var mx=1100,k=Math.min(1,mx/Math.max(im.width,im.height)),q=.72,c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',q);while(u.length>650000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}cb(u.length>900000?null:u)};im.onerror=function(){cb(null)};im.src=fr.result};fr.onerror=function(){cb(null)};fr.readAsDataURL(file)}
 
+/* ---------- MENU EDITOR ---------- */
+var MSEED=[{"c":"Idly & Vada","te":"ఇడ్లీ & వడ","items":[{"id":"idli","n":"Idly (4)","t":"ఇడ్లీ","p":40,"b":"","img":"assets/img/dish/idli.jpg"},{"id":"sid","n":"Sambar Idly (2)","t":"సాంబార్ ఇడ్లీ","p":35,"b":"","img":"assets/img/dish/sid.jpg"},{"id":"gki","n":"Ghee Karam Idly (4)","t":"నెయ్యి కారం ఇడ్లీ","p":50,"b":"","img":"assets/img/dish/gki.jpg"},{"id":"gki2","n":"Ghee Karam Idly (2)","t":"నెయ్యి కారం ఇడ్లీ","p":30,"b":"","img":"assets/img/dish/gki.jpg"},{"id":"spi","n":"Special Idly","t":"స్పెషల్ ఇడ్లీ","p":50,"b":"","img":"assets/img/dish/spi.jpg"},{"id":"vada","n":"Vada (4)","t":"గారెలు","p":40,"b":"","img":"assets/img/dish/vada.jpg"},{"id":"sv","n":"Sambar Vada (2)","t":"సాంబార్ గారెలు","p":35,"b":"","img":"assets/img/dish/sv.jpg"}]},{"c":"Poori & Punugulu","te":"పూరి & పునుగులు","items":[{"id":"poori","n":"Poori (2)","t":"పూరి","p":40,"b":"","img":"assets/img/dish/poori.jpg"},{"id":"pun","n":"Punugulu","t":"పునుగులు","p":40,"b":"","img":"assets/img/dish/pun.jpg"},{"id":"bajji","n":"Bajji","t":"బజ్జీ","p":40,"b":"","img":"assets/img/dish/bajji.jpg"},{"id":"upma","n":"Upma","t":"ఉప్మా","p":30,"b":"","img":"assets/img/dish/upma.jpg"}]},{"c":"Dosa","te":"దోశ","items":[{"id":"pd","n":"Plain Dosa","t":"సాదా దోశ","p":40,"b":"","img":"assets/img/dish/pd.jpg"},{"id":"od","n":"Onion Dosa","t":"ఉల్లి దోశ","p":50,"b":"","img":"assets/img/dish/od.jpg"},{"id":"md","n":"Masala Dosa","t":"మసాలా దోశ","p":50,"b":"","img":"assets/img/dish/md.jpg"},{"id":"rd","n":"Rava Dosa","t":"రవ్వ దోశ","p":50,"b":"","img":"assets/img/dish/rd.jpg"},{"id":"gkdo","n":"Ghee Karam Dosa","t":"నెయ్యి కారం దోశ","p":50,"b":"","img":"assets/img/dish/gkdo.jpg"},{"id":"upd","n":"Upma Dosa","t":"ఉప్మా దోశ","p":50,"b":"","img":"assets/img/dish/upd.jpg"},{"id":"utt","n":"Uttapam","t":"ఊతప్పం","p":50,"b":"","img":"assets/img/dish/utt.jpg"},{"id":"gkd","n":"Egg Dosa","t":"ఎగ్ దోశ","p":50,"b":"","img":"assets/img/dish/gkd.jpg"},{"id":"paneer","n":"Paneer Dosa","t":"పనీర్ దోశ","p":60,"b":"","img":"assets/img/dish/paneer.jpg"},{"id":"cheese","n":"Cheese Dosa","t":"చీజ్ దోశ","p":60,"b":"","img":"assets/img/dish/cheese.jpg"},{"id":"carrot","n":"Carrot Dosa","t":"క్యారెట్ దోశ","p":60,"b":"","img":"assets/img/dish/carrot.jpg"},{"id":"beet","n":"Beetroot Dosa","t":"బీట్‌రూట్ దోశ","p":60,"b":"","img":"assets/img/dish/beet.jpg"},{"id":"kaju","n":"Kaju Dosa","t":"కాజు దోశ","p":100,"b":"","img":"assets/img/dish/kaju.jpg"}]},{"c":"Pesarattu","te":"పెసరట్టు","items":[{"id":"pes","n":"Pesarattu","t":"పెసరట్టు","p":40,"b":"","img":"assets/img/dish/pes.jpg"},{"id":"opes","n":"Onion Pesarattu","t":"ఉల్లి పెసరట్టు","p":50,"b":"","img":"assets/img/dish/opes.jpg"},{"id":"upes","n":"Upma Pesarattu","t":"ఉప్మా పెసరట్టు","p":50,"b":"","img":"assets/img/dish/upes.jpg"}]},{"c":"Ragi Specials","te":"రాగి ప్రత్యేకతలు","items":[{"id":"ri","n":"Ragi Idly (3)","t":"రాగి ఇడ్లీ","p":50,"b":"Healthy","img":""},{"id":"ragd","n":"Ragi Dosa","t":"రాగి దోశ","p":40,"b":"Healthy","img":"assets/img/dish/ragd.jpg"},{"id":"ordg","n":"Onion Ragi Dosa","t":"ఉల్లి రాగి దోశ","p":50,"b":"Healthy","img":"assets/img/dish/ragd.jpg"},{"id":"upr","n":"Upma Ragi Dosa","t":"ఉప్మా రాగి దోశ","p":50,"b":"Healthy","img":"assets/img/dish/ragd.jpg"}],"note":"Ragi recipes, the reason for our name."}];
+function mDoc(){return OPS.d.config.filter(function(x){return x._id==='menu'})[0]}
+function mSecs(){var d=mDoc();return JSON.parse(JSON.stringify(d&&d.sections?d.sections:MSEED))}
+function mPhoto(it){var p=OPS.d.menuPhotos.filter(function(x){return x._id===it.id})[0];return p&&p.d||it.img||''}
+function mThumb(it){var u=mPhoto(it);return u?'<img class="mth" src="'+esc(u)+'" alt="">':'<span class="mth ph">'+esc((it.n||'?').charAt(0))+'</span>'}
+function mSave(secs){OPS.msg='';return osave('config','menu',{sections:secs,rev:Date.now()}).then(function(){OPS.panel=null;OPS.repaint()}).catch(function(){})}
+function mPriceSync(){
+  var d=mDoc();if(!d||!d.sections||typeof PRICE==='undefined')return;
+  window.PRICE_ALT=window.PRICE_ALT||{};
+  d.sections.forEach(function(s){s.items.forEach(function(it){[it.n].concat(it.on||[]).forEach(function(n){PRICE[n]=+it.p;PRICE_ALT[n]=[+it.p].concat(it.old||[])})})});
+}
+function shrinkM(file,cb){
+  var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+    var mx=800,k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas'),q=.78;c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    var u=c.toDataURL('image/jpeg',q);while(u.length>120000&&q>.4){q-=.08;u=c.toDataURL('image/jpeg',q)}
+    cb(u.length>400000?null:u)};im.onerror=function(){cb(null)};im.src=fr.result};fr.onerror=function(){cb(null)};fr.readAsDataURL(file)}
+function vMenu(){
+  var d=mDoc(),secs=mSecs(),n=0;secs.forEach(function(s){n+=s.items.length});
+  var h='<div class="ops">'+opsHead('Menu','Change prices, names, photos and stock yourself. Customers see changes within seconds.');
+  if(!d)h+='<div class="obox"><p class="hint" style="margin:0">You are looking at the built-in menu. Your first change saves a copy that you control from then on.</p></div>';
+  h+='<div class="kpis">'+kpi('Dishes',n)+kpi('Sections',secs.length)+kpi('Sold out now',secs.reduce(function(a,s){return a+s.items.filter(function(i){return i.off}).length},0),'tap Sold out to switch back')+'</div>';
+  h+='<div class="acts" style="margin-bottom:12px"><button type="button" class="btn ok fill" data-o="mItemNew" data-si="0">Add dish</button><button type="button" class="btn" data-o="mSecNew">Add section</button>'+(d?'<button type="button" class="btn quick" data-o="'+(OPS.confirm==='mreset'?'mResetOk':'mReset')+'">'+(OPS.confirm==='mreset'?'Tap again: go back to built-in menu':'Back to built-in menu')+'</button>':'')+'</div>';
+  var P=OPS.panel;
+  if(P&&P.t==='mitem'){
+    var it=P.ii>=0?secs[P.si].items[P.ii]:{},pv=OPS.mp&&OPS.mp.data?OPS.mp.data:(OPS.mp&&OPS.mp.clear?'':(it.id?mPhoto(it):''));
+    h+='<div class="obox pnl"><h3>'+(P.ii>=0?'Edit dish':'New dish')+'</h3><div class="fgrid">'+fld('m_n','Name (English)',it.n,'text','maxlength="40"')+fld('m_t','Name in Telugu',it.t,'text','maxlength="40"')+fld('m_p','Price (&#8377;)',it.p==null?'':it.p,'number','min="0" step="1" inputmode="numeric"')+fld('m_b','Badge (optional, e.g. Healthy)',it.b,'text','maxlength="14"')+sel('m_sec','Section',secs.map(function(s){return s.c}),secs[P.si].c)+'</div>'+
+     '<div class="up"><div class="mprev">'+(pv?'<img id="m_prev" src="'+esc(pv)+'" alt="">':'<img id="m_prev" alt="" hidden><span id="m_none">No photo</span>')+'</div><label class="btn ok fill upl" for="m_file">Choose photo</label><input id="m_file" type="file" accept="image/*" hidden>'+(pv?'<button type="button" class="btn sm" data-o="mPhotoClear">Remove photo</button>':'')+'</div><p class="hint">Photos are shrunk on your phone so the menu loads fast.</p>'+
+     '<div class="acts"><button type="button" class="btn ok fill" data-o="mItemSave">Save</button><button type="button" class="btn quick" data-o="cancel">Cancel</button>'+(P.ii>=0?'<button type="button" class="btn bad" data-o="'+(OPS.confirm==='mi'?'mItemDelOk':'mItemDel')+'">'+(OPS.confirm==='mi'?'Tap again to delete':'Delete dish')+'</button>':'')+'</div></div>';
+  }
+  if(P&&P.t==='msec'){var sc=P.si>=0?secs[P.si]:{};
+    h+='<div class="obox pnl"><h3>'+(P.si>=0?'Edit section':'New section')+'</h3><div class="fgrid">'+fld('ms_c','Section name',sc.c,'text','maxlength="30"')+fld('ms_te','Name in Telugu',sc.te,'text','maxlength="30"')+fld('ms_note','Small note (optional)',sc.note,'text','maxlength="80"')+'</div><div class="acts"><button type="button" class="btn ok fill" data-o="mSecSave">Save</button><button type="button" class="btn quick" data-o="cancel">Cancel</button>'+(P.si>=0?'<button type="button" class="btn bad" data-o="'+(OPS.confirm==='ms'?'mSecDelOk':'mSecDel')+'">'+(OPS.confirm==='ms'?'Tap again to delete with its dishes':'Delete section')+'</button>':'')+'</div></div>';
+  }
+  secs.forEach(function(s,si){
+    h+='<div class="obox msec"><div class="mshd"><div><b>'+esc(s.c)+'</b> <small>'+esc(s.te||'')+' &middot; '+s.items.length+' dishes</small></div><div class="mbt"><button type="button" class="btn sm" data-o="mSecUp" data-si="'+si+'" aria-label="Move up">&uarr;</button><button type="button" class="btn sm" data-o="mSecDown" data-si="'+si+'" aria-label="Move down">&darr;</button><button type="button" class="btn sm" data-o="mSecEdit" data-si="'+si+'">Rename</button><button type="button" class="btn sm ok" data-o="mItemNew" data-si="'+si+'">+ Dish</button></div></div>';
+    s.items.forEach(function(it,ii){
+      h+='<div class="mrow'+(it.off?' off':'')+'">'+mThumb(it)+'<div class="mn"><b>'+esc(it.n)+'</b><small>'+esc(it.t||'')+(it.b?' &middot; '+esc(it.b):'')+'</small></div><div class="mp">&#8377;'+esc(it.p)+'</div><button type="button" class="btn sm '+(it.off?'bad':'ok')+'" data-o="mTog" data-si="'+si+'" data-ii="'+ii+'">'+(it.off?'Sold out':'In stock')+'</button><button type="button" class="btn sm" data-o="mItemEdit" data-si="'+si+'" data-ii="'+ii+'">Edit</button><span class="mud"><button type="button" class="btn sm" data-o="mUp" data-si="'+si+'" data-ii="'+ii+'" aria-label="Move up">&uarr;</button><button type="button" class="btn sm" data-o="mDown" data-si="'+si+'" data-ii="'+ii+'" aria-label="Move down">&darr;</button></span></div>';
+    });
+    h+='</div>';
+  });
+  return h+'</div>'}
+function mItemSave(){
+  var secs=mSecs(),P=OPS.panel,n=gv('m_n'),p=gv('m_p');
+  if(!n){OPS.msg='Type the dish name.';OPS.repaint();return}
+  if(p===''||!(+p>=0)||+p>5000){OPS.msg='Enter a price in rupees, for example 40.';OPS.repaint();return}
+  var old=P.ii>=0?secs[P.si].items[P.ii]:null,it=old?old:{id:'m'+Date.now().toString(36)};
+  if(old){
+    if(old.n!==n){it.on=(old.on||[]).concat([old.n]).slice(-5)}
+    if(+old.p!==+p){it.old=(old.old||[]).concat([+old.p]).filter(function(x,i,a){return a.indexOf(x)===i}).slice(-6)}
+  }
+  it.n=n;it.t=gv('m_t');it.p=Math.round(+p);it.b=gv('m_b');if(!old)it.off=false;
+  var jobs=[];
+  if(OPS.mp&&OPS.mp.data){jobs.push(osave('menuPhotos',it.id,{d:OPS.mp.data}));it.ph=1;it.img=''}
+  else if(OPS.mp&&OPS.mp.clear){if(it.ph)jobs.push(KB.delDoc('menuPhotos',it.id));it.ph=0;it.img=''}
+  var tgt=0;secs.forEach(function(s,i){if(s.c===gv('m_sec'))tgt=i});
+  if(old){if(tgt!==P.si){secs[P.si].items.splice(P.ii,1);secs[tgt].items.push(it)}}else secs[tgt].items.push(it);
+  Promise.all(jobs).then(function(){return mSave(secs)}).catch(function(){OPS.msg='Could not save. Check your internet connection.';OPS.repaint()});
+}
+function mMove(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return false;var t=arr[i];arr[i]=arr[j];arr[j]=t;return true}
+OPS.mAct=function(a,el){
+  var si=+el.getAttribute('data-si'),ii=+el.getAttribute('data-ii'),secs;
+  switch(a){
+   case 'mTog':secs=mSecs();secs[si].items[ii].off=!secs[si].items[ii].off;mSave(secs);return true;
+   case 'mUp':case 'mDown':secs=mSecs();if(mMove(secs[si].items,ii,a==='mUp'?-1:1))mSave(secs);return true;
+   case 'mSecUp':case 'mSecDown':secs=mSecs();if(mMove(secs,si,a==='mSecUp'?-1:1))mSave(secs);return true;
+   case 'mItemNew':OPS.panel={t:'mitem',si:si||0,ii:-1};OPS.mp={};OPS.msg='';return 'r';
+   case 'mItemEdit':OPS.panel={t:'mitem',si:si,ii:ii};OPS.mp={};OPS.msg='';return 'r';
+   case 'mPhotoClear':OPS.mp={clear:true};return 'r';
+   case 'mItemSave':mItemSave();return true;
+   case 'mItemDel':OPS.confirm='mi';clearTimeout(OPS._c);OPS._c=setTimeout(function(){OPS.confirm=null;if(view==='menu')OPS.repaint()},4000);return 'r';
+   case 'mItemDelOk':{OPS.confirm=null;secs=mSecs();var P=OPS.panel,gone=secs[P.si].items.splice(P.ii,1)[0];(gone&&gone.ph?KB.delDoc('menuPhotos',gone.id):Promise.resolve()).catch(function(){}).then(function(){mSave(secs)});return true}
+   case 'mSecNew':OPS.panel={t:'msec',si:-1};OPS.msg='';return 'r';
+   case 'mSecEdit':OPS.panel={t:'msec',si:si};OPS.msg='';return 'r';
+   case 'mSecSave':{secs=mSecs();var c=gv('ms_c');if(!c){OPS.msg='Type the section name.';return 'r'}var P2=OPS.panel;if(P2.si>=0){secs[P2.si].c=c;secs[P2.si].te=gv('ms_te');if(gv('ms_note'))secs[P2.si].note=gv('ms_note');else delete secs[P2.si].note}else{var ns={c:c,te:gv('ms_te'),items:[]};if(gv('ms_note'))ns.note=gv('ms_note');secs.push(ns)}mSave(secs);return true}
+   case 'mSecDel':OPS.confirm='ms';clearTimeout(OPS._c);OPS._c=setTimeout(function(){OPS.confirm=null;if(view==='menu')OPS.repaint()},4000);return 'r';
+   case 'mSecDelOk':{OPS.confirm=null;secs=mSecs();var g=secs.splice(OPS.panel.si,1)[0];if(!secs.length){OPS.msg='Keep at least one section.';return 'r'}mSave(secs);return true}
+   case 'mReset':OPS.confirm='mreset';clearTimeout(OPS._c);OPS._c=setTimeout(function(){OPS.confirm=null;if(view==='menu')OPS.repaint()},4000);return 'r';
+   case 'mResetOk':OPS.confirm=null;KB.delDoc('config','menu').then(function(){OPS.panel=null;OPS.repaint()});return true;
+  }
+  return false};
+document.addEventListener('change',function(e){
+  if(e.target.id!=='m_file'||!e.target.files||!e.target.files[0])return;
+  shrinkM(e.target.files[0],function(u){
+    if(!u){OPS.msg='That photo could not be used. Try another one.';OPS.repaint();return}
+    OPS.mp={data:u};var im=document.getElementById('m_prev');if(im){im.src=u;im.hidden=false}var nn=document.getElementById('m_none');if(nn)nn.remove();
+  });
+});
+
 /* ---------- actions ---------- */
-OPS.views={sales:vSales,stock:vStock,waste:vWaste,staff:vStaff};
+OPS.views={menu:vMenu,sales:vSales,stock:vStock,waste:vWaste,staff:vStaff};
 OPS.act=function(a,el){
+  var rr=OPS.mAct(a,el);if(rr){if(rr==='r')OPS.repaint();return}
   var id=el.getAttribute('data-id');
   switch(a){
    case 'cancel':OPS.panel=null;OPS.msg='';break;
@@ -601,7 +695,7 @@ function render(){
   var mnew=msgs.filter(function(m){return m.status!=='done'}).length;
   var nav=[['live','Live']].concat([['done','Done today'],['report','Report']]);
   if(KB.watchMsgs)nav.push(['msgs','Messages']);
-  if(KB.watchCol)nav.push(['sales','Sales'],['stock','Stock'],['waste','Wastage'],['staff','Staff']);
+  if(KB.watchCol)nav.push(['menu','Menu'],['sales','Sales'],['stock','Stock'],['waste','Wastage'],['staff','Staff']);
   $('#nav').innerHTML=nav.map(function(n){return '<button type="button" class="chip'+(view===n[0]?' on':'')+'" data-v="'+n[0]+'">'+n[1]+(n[0]==='msgs'&&mnew?'<i>'+mnew+'</i>':'')+'</button>'}).join('')+
     (view==='live'||view==='done'?'<input class="search" id="q" type="search" placeholder="Search code, name, phone" value="'+esc(q)+'" autocomplete="off">':'');
   var h='';
