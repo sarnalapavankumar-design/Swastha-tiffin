@@ -71,6 +71,7 @@ em.it{font-style:italic;color:var(--turmeric)}
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero .poster{object-position:38% 8%;background:#0C1A13}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,26,19,.55) 0%,rgba(12,26,19,.08) 34%,rgba(12,26,19,.35) 62%,rgba(12,26,19,.95) 100%),radial-gradient(120% 80% at 0% 100%,rgba(12,26,19,.75),transparent 62%)}
 .hero .wrap{width:100%;padding-bottom:clamp(36px,7vh,80px);padding-top:120px}
 .hero .h1{max-width:12ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
@@ -377,4 +378,24 @@ body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:
 @media (pointer:coarse),(max-width:820px){
   .visit a,.ftr li a,.ftr .fine a,.mbar a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
   .mbar a{display:flex;justify-content:center}
+}
+
+/* v5.5: very small phones (320 px wide): the header must not push the page sideways */
+@media (max-width:360px){
+  .hdr .wrap{gap:10px}
+  .logo{min-width:0;gap:8px}
+  .logo>span{min-width:0}
+  .logo .em{width:50px;height:48px;flex:none}
+  .logo b{font-size:16px;letter-spacing:.16em}
+  .logo small.tel{font-size:11px;white-space:nowrap}
+  .menuBtn{flex:none}
+}
+@media (max-width:380px){
+  .cat .from{white-space:normal;text-align:right;font-size:13px;line-height:1.25}
+  .cat>div:first-child,.cat h3{min-width:0}
+}
+
+/* v5.5: stronger shade under the headline on phones so the words stay easy to read over the photo */
+@media (max-width:700px){
+  .hero::after{background:linear-gradient(180deg,rgba(12,26,19,.55) 0%,rgba(12,26,19,.05) 24%,rgba(12,26,19,.5) 46%,rgba(12,26,19,.86) 66%,rgba(12,26,19,.96) 100%),radial-gradient(120% 80% at 0% 100%,rgba(12,26,19,.75),transparent 62%)}
 }

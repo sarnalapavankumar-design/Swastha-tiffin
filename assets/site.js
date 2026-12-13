@@ -88,28 +88,12 @@
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else{clearInterval(timer);timer=null}})}).observe(rail)}else start();
   });
 
-  /* hero video: phone version on narrow screens, pause control, still image when motion is reduced or data saver is on */
-  var v=d.querySelector('.hero video');
-  if(v){
-    var save=navigator.connection&&navigator.connection.saveData;
-    var small=window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
-    var src=small?v.getAttribute('data-src-m'):v.getAttribute('data-src');
-    if(small&&v.getAttribute('data-poster-m'))v.poster=v.getAttribute('data-poster-m');
-    var btn=d.querySelector('.vidBtn');
-    function icon(p){if(btn){btn.innerHTML=p?'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>':'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor"/></svg>';btn.setAttribute('aria-label',p?'Play background video':'Pause background video')}}
-    if(reduce||save){icon(true)}
-    else{v.src=src;v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){icon(true)});icon(false)}
-    if(btn)btn.addEventListener('click',function(){if(!v.src)v.src=src;if(v.paused){v.play();icon(false)}else{v.pause();icon(true)}});
-    d.addEventListener('visibilitychange',function(){if(d.hidden)v.pause();else if(v.src&&btn&&btn.getAttribute('aria-label')==='Pause background video')v.play()});
-  }
+  /* hero: a still photo (v5.5). No video and no pause button, so nothing can shake. */
 
   /* year */
   d.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear()});
 
-  /* install button (Android Chrome) */
-  var ib=d.getElementById('installBtn'),ev=null;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(ib)ib.hidden=false});
-  if(ib)ib.addEventListener('click',function(){if(!ev)return;ev.prompt();ev=null;ib.hidden=true});
+  /* install button and iPhone help: see assets/install.js */
 
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
