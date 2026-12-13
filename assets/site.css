@@ -444,3 +444,18 @@ body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:
 
 .cfItem img,.cfItem span{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
 .cfItem{-webkit-touch-callout:none}
+
+/* v58 hero photo show: slow zoom + soft crossfade, transform/opacity only (no shaking) */
+.hs{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#0C1A13;pointer-events:none}
+.hs .sl{position:absolute;inset:0;display:block;opacity:0;z-index:1;-webkit-animation:hsFade 28s linear infinite;animation:hsFade 28s linear infinite;-webkit-animation-delay:var(--d);animation-delay:var(--d);will-change:opacity}
+.hs .sl.s1{--d:-1.4s;opacity:1}
+.hs .sl.s2{--d:5.6s}
+.hs .sl.s3{--d:12.6s}
+.hs .sl.s4{--d:19.6s}
+.hs .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:auto;background:transparent;transform-origin:50% 42%;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform;-webkit-animation:hsZoom 28s linear infinite;animation:hsZoom 28s linear infinite;-webkit-animation-delay:var(--d);animation-delay:var(--d);-webkit-user-drag:none;user-select:none}
+.hs .sl.s1 img{object-position:38% 8%}
+@-webkit-keyframes hsFade{0%{opacity:0;z-index:3}5%{opacity:1;z-index:3}5.01%{opacity:1;z-index:2}30%{opacity:1;z-index:2}30.01%{opacity:0;z-index:1}100%{opacity:0;z-index:1}}
+@keyframes hsFade{0%{opacity:0;z-index:3}5%{opacity:1;z-index:3}5.01%{opacity:1;z-index:2}30%{opacity:1;z-index:2}30.01%{opacity:0;z-index:1}100%{opacity:0;z-index:1}}
+@-webkit-keyframes hsZoom{0%{-webkit-transform:scale(1);transform:scale(1)}30%{-webkit-transform:scale(1.08);transform:scale(1.08)}100%{-webkit-transform:scale(1.08);transform:scale(1.08)}}
+@keyframes hsZoom{0%{transform:scale(1)}30%{transform:scale(1.08)}100%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hs .sl img{-webkit-animation:none;animation:none}}
