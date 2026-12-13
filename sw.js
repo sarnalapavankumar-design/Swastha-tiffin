@@ -1,5 +1,5 @@
-const V='swastha-v56';
-const SHELL=['./','index.html','order.html','contact.html','assets/site.css','assets/site.js','assets/install.js','manifest.webmanifest','icon-192.png'];
+const V='swastha-v57';
+const SHELL=['./','index.html','order.html','contact.html','assets/site.css','assets/site.js','assets/install.js','assets/showcase.js','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 /* network first so updates show straight away; saved copy only when offline. Videos are not cached (range requests). */
