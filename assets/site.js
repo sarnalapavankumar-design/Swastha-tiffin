@@ -1,5 +1,5 @@
 /* Swastha Tiffins — shared site behaviour: header, mobile menu, reveal on scroll, open hours, video */
-(function(){
+try{(function(){
   var d=document,root=d.documentElement;
   /* clean address bar: show /contact, not /contact.html */
   try{var pp=location.pathname,qq=pp.replace(/\/index\.html$/,'/').replace(/\.html$/,'');if(qq!==pp&&/^https?:$/.test(location.protocol))history.replaceState(null,'',qq+location.search+location.hash)}catch(e){}
@@ -59,7 +59,7 @@
 
   /* signature carousel: arrows loop round, dots, gentle autoplay that pauses on hover, touch or focus */
   d.querySelectorAll('[data-rail]').forEach(function(nav){
-    var rail=d.getElementById(nav.getAttribute('data-rail'));if(!rail)return;
+    var rail=d.getElementById(nav.getAttribute('data-rail'));if(!rail)return;try{
     var cards=[].slice.call(rail.children),dots=d.querySelector('[data-dots="'+rail.id+'"]'),timer=null,paused=false;
     function step(){var c=cards[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||22):300}
     function max(){return Math.max(0,rail.scrollWidth-rail.clientWidth-2)}
@@ -86,6 +86,7 @@
     rail.addEventListener('touchend',function(){setTimeout(function(){paused=false},4000)},{passive:true});
     window.addEventListener('resize',paintDots);paintDots();
     if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else{clearInterval(timer);timer=null}})}).observe(rail)}else start();
+  }catch(e){}
   });
 
   /* hero: a still photo (v5.5). No video and no pause button, so nothing can shake. */
@@ -96,21 +97,10 @@
   /* install button and iPhone help: see assets/install.js */
 
   if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
-})();
-
-/* v4.6 animated unlimited showcase (two-row marquee) */
-(function(){
-function swPop(el,items){
-  if(!el||!items.length)return;
-  function card(it){return '<div class="cd"><img src="'+it[1]+'" alt="'+it[0]+'" width="200" height="150" decoding="async"><span>'+it[0]+'</span></div>'}
-  var h=Math.ceil(items.length/2),a=items.slice(0,h),b=items.slice(h).concat(items.slice(0,0));
-  function row(list,cls){var s=list.map(card).join('');return '<div class="rw '+cls+'"><div>'+s+'</div></div>'}
-  el.innerHTML=row(a,'r1')+row(b,'r2');
-}
-var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish/idli.jpg"], ["Sambar Idly", "assets/img/dish/sid.jpg"], ["Ghee Karam Idly", "assets/img/dish/gki.jpg"], ["Special Idly", "assets/img/dish/spi.jpg"], ["Vada", "assets/img/dish/vada.jpg"], ["Sambar Vada", "assets/img/dish/sv.jpg"], ["Poori", "assets/img/dish/poori.jpg"], ["Punugulu", "assets/img/dish/pun.jpg"], ["Bajji", "assets/img/dish/bajji.jpg"], ["Upma", "assets/img/dish/upma.jpg"], ["Plain Dosa", "assets/img/dish/pd.jpg"], ["Onion Dosa", "assets/img/dish/od.jpg"], ["Masala Dosa", "assets/img/dish/md.jpg"], ["Rava Dosa", "assets/img/dish/rd.jpg"], ["Ghee Karam Dosa", "assets/img/dish/gkdo.jpg"], ["Upma Dosa", "assets/img/dish/upd.jpg"], ["Uttapam", "assets/img/dish/utt.jpg"], ["Egg Dosa", "assets/img/dish/gkd.jpg"], ["Pesarattu", "assets/img/dish/pes.jpg"], ["Onion Pesarattu", "assets/img/dish/opes.jpg"], ["Upma Pesarattu", "assets/img/dish/upes.jpg"], ["Ragi Dosa", "assets/img/dish/ragd.jpg"], ["Onion Ragi Dosa", "assets/img/dish/ragd.jpg"], ["Upma Ragi Dosa", "assets/img/dish/ragd.jpg"]])})();
+})()}catch(e){(window.__swErr=window.__swErr||[]).push(String(e&&e.message))}
 
 /* v4.7 live shop settings: opening hours and Terms text come from the owner's Shop tab */
-(function(){
+try{(function(){
   var U='https://firestore.googleapis.com/v1/projects/swastha-tiffins/databases/(default)/documents/config/shop';
   function t12(s){var a=String(s||'').split(':'),h=+a[0],m=+a[1];if(isNaN(h)||isNaN(m))return '';return (h%12||12)+':'+('0'+m).slice(-2)+' '+(h>=12?'PM':'AM')}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -129,10 +119,10 @@ var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish
     }).catch(function(){})
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
-})();
+})()}catch(e){(window.__swErr=window.__swErr||[]).push(String(e&&e.message))}
 
 /* v5.4 calm motion: tap-to-zoom photo viewer, hero text fade. No tilt, no picture zoom or parallax. */
-(function(){
+try{(function(){
   var d=document,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
   var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
@@ -241,7 +231,7 @@ var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish
   /* the stage's own transform is the zoom; the animation above temporarily replaces it, so reset first */
   function bindViewer(){
     d.addEventListener('click',function(e){
-      var t=e.target.closest&&e.target.closest('.popgrid .cd,.gal figure');
+      var t=e.target.closest&&e.target.closest('.popgrid .cd,.cf .cfItem,.gal figure');
       if(t&&!(lb&&!lb.hidden))open(t);
     });
   }
@@ -262,4 +252,4 @@ var g=document.getElementById('popGrid');if(g)swPop(g,[["Idly", "assets/img/dish
     window.addEventListener('scroll',function(){if(!tk){tk=true;raf(hs)}},{passive:true});hs();
   }
 
-})();
+})()}catch(e){(window.__swErr=window.__swErr||[]).push(String(e&&e.message))}

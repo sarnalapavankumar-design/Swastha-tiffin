@@ -413,3 +413,34 @@ body:not(.light){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http:
 .band .txt,.band figure,.popgrid{min-width:0;max-width:100%}
 @media (max-width:860px){.band{grid-template-columns:minmax(0,1fr)}}
 .popgrid .rw{padding:0 12px;box-sizing:border-box}
+
+/* v57 Unlimited Tiffins 3D slider. The photos are plain HTML first (a swipe row), the script then turns on the 3D look. */
+.band figure{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(90% 70% at 50% 42%,rgba(63,166,107,.30),transparent 70%),#0B2217;min-width:0}
+.cf{position:relative;width:100%;min-width:0;--w:clamp(176px,54vw,236px);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.cfTrack{list-style:none;margin:0;padding:14px 12px;display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cfTrack::-webkit-scrollbar{display:none}
+.cfItem{position:relative;flex:none;width:210px;height:158px;border-radius:18px;overflow:hidden;border:1px solid rgba(232,201,122,.45);background:#0E1A12;scroll-snap-align:center;cursor:zoom-in}
+.cfItem img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.cfItem span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 12px;border-radius:999px;background:rgba(10,26,17,.88);border:1px solid rgba(232,201,122,.5);color:#F6E7BB;font:700 13px/1 var(--body,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfBtn,.cfCount,.cfBar{display:none}
+/* 3D mode */
+.cf.on .cfStage{position:relative;height:calc(var(--w)*.75 + 74px);overflow:hidden;-webkit-perspective:1100px;perspective:1100px;-webkit-perspective-origin:50% 46%;perspective-origin:50% 46%;touch-action:pan-y;outline:none}
+.cf.on .cfTrack{position:absolute;left:0;top:0;right:0;bottom:0;margin:0;padding:0;display:block;overflow:visible;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;scroll-snap-type:none}
+.cf.on .cfItem{position:absolute;left:50%;top:46%;width:var(--w);height:calc(var(--w)*.75);margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-.375);-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity;transition:transform .9s cubic-bezier(.22,.8,.2,1),opacity .9s ease,box-shadow .9s ease,border-color .9s ease;box-shadow:0 14px 30px -14px rgba(0,0,0,.85);isolation:isolate}
+.cf.cfNoAnim .cfItem{transition:none!important}
+.cf.on .cfItem.act{border-color:rgba(232,201,122,.9);box-shadow:0 26px 44px -16px rgba(0,0,0,.95),0 0 38px -4px rgba(232,201,122,.55)}
+.cf.on .cfItem.act img{-webkit-animation:cfZoom 6s ease-in-out infinite alternate;animation:cfZoom 6s ease-in-out infinite alternate}
+@-webkit-keyframes cfZoom{from{-webkit-transform:scale(1);transform:scale(1)}to{-webkit-transform:scale(1.16);transform:scale(1.16)}}
+@keyframes cfZoom{from{transform:scale(1)}to{transform:scale(1.16)}}
+.cf.on .cfBtn{display:flex;position:absolute;top:46%;z-index:60;width:44px;height:44px;margin-top:-22px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(232,201,122,.55);background:rgba(10,26,17,.78);color:#F6E7BB;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cf.on .cfPrev{left:8px}.cf.on .cfNext{right:8px}
+.cf.on .cfBtn:active{background:rgba(232,201,122,.9);color:#10281B}
+.cf.on .cfCount{display:block;position:absolute;right:12px;top:10px;z-index:60;padding:5px 11px;border-radius:999px;background:rgba(10,26,17,.78);border:1px solid rgba(232,201,122,.4);color:#F6E7BB;font:700 12px/1 var(--body,inherit);letter-spacing:.06em}
+.cf.on .cfBar{display:block;height:3px;margin:0 16px 14px;border-radius:3px;background:rgba(245,238,227,.14);overflow:hidden}
+.cf.on .cfBar i{display:block;height:100%;width:4%;border-radius:3px;background:linear-gradient(90deg,#E8C97A,#C9A24E);transition:width .9s ease}
+@media (min-width:861px){.cf{--w:clamp(240px,24vw,310px)}.cfItem{width:230px;height:172px}}
+@media (max-width:360px){.cf{--w:clamp(160px,54vw,200px)}}
+@media (prefers-reduced-motion:reduce){.cf.on .cfItem{transition:none}.cf.on .cfItem.act img{-webkit-animation:none;animation:none}}
+
+.cfItem img,.cfItem span{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;pointer-events:none}
+.cfItem{-webkit-touch-callout:none}
