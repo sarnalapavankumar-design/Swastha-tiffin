@@ -102,7 +102,7 @@
 (function(){
 function swPop(el,items){
   if(!el||!items.length)return;
-  function card(it){return '<div class="cd"><img src="'+it[1]+'" alt="'+it[0]+'" loading="lazy" decoding="async"><span>'+it[0]+'</span></div>'}
+  function card(it){return '<div class="cd"><img src="'+it[1]+'" alt="'+it[0]+'" width="200" height="150" decoding="async"><span>'+it[0]+'</span></div>'}
   var h=Math.ceil(items.length/2),a=items.slice(0,h),b=items.slice(h).concat(items.slice(0,0));
   function row(list,cls){var s=list.map(card).join('');return '<div class="rw '+cls+'"><div>'+s+'</div></div>'}
   el.innerHTML=row(a,'r1')+row(b,'r2');

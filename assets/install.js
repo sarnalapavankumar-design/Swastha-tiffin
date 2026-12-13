@@ -45,6 +45,7 @@
    +'.swiCard li svg{display:inline-block;vertical-align:-5px;margin:0 2px}'
    +'.swiCard b{color:#E8C97A}'
    +'.swiOk{display:block;width:100%;min-height:50px;font-size:16px}'
+   +'.swiShare{margin:0 0 10px}.swiOk.swiSec{background:transparent;color:#F5EEE3;border:1px solid rgba(245,238,227,.28)}'
    +'.swiClose{position:absolute;top:10px;right:10px;appearance:none;-webkit-appearance:none;border:0;background:rgba(255,255,255,.08);color:#F5EEE3;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}'
    +'@media (prefers-reduced-motion:reduce){.swiBan{transition:none}}';
   var st=d.createElement('style');st.textContent=css;(d.head||d.documentElement).appendChild(st);
@@ -60,8 +61,10 @@
     }
     if(iOS){
       var where=iosChrome?'next to the address bar at the top':'at the bottom of the screen';
-      return {t:'Install Swastha on your iPhone',l:'It takes 10 seconds. No App Store needed.',
-        s:['Tap the <b>Share</b> button '+SHARE+' '+where+'.','Scroll the list and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. The Swastha icon appears on your home screen.']};
+      var canShare=!!(w.navigator&&typeof w.navigator.share==='function');
+      return {t:'Install Swastha on your iPhone',l:'Apple does not allow a one-tap install from a website. This takes 10 seconds and no App Store.',share:canShare,
+        s:canShare?['Tap the gold <b>Open the Share menu</b> button below.','In the list, scroll and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. The Swastha icon appears on your home screen.']
+        :['Tap the <b>Share</b> button '+SHARE+' '+where+'.','Scroll the list and tap <b>Add to Home Screen</b>.','Tap <b>Add</b>. The Swastha icon appears on your home screen.']};
     }
     if(android){
       return {t:'Install Swastha on your phone',l:'It takes 10 seconds. No Play Store needed.',
@@ -78,10 +81,11 @@
     sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','swiT');
     sheet.innerHTML='<div class="swiBg" data-swi-x></div><div class="swiCard"><button class="swiClose" type="button" aria-label="Close" data-swi-x>&times;</button>'
       +'<img class="swiIc" src="/icon-192.png" alt="" width="56" height="56"><h2 id="swiT">'+c.t+'</h2><p class="swiLead">'+c.l+'</p><ol>'
-      +c.s.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol><button class="swiOk" type="button" data-swi-x>Got it</button></div>';
+      +c.s.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol>'
+      +(c.share?'<button class="swiOk swiShare" type="button" data-swi-share>Open the Share menu</button><button class="swiOk swiSec" type="button" data-swi-x>Close</button>':'<button class="swiOk" type="button" data-swi-x>Got it</button>')+'</div>';
     d.body.appendChild(sheet);
   }
-  function openSheet(){build();lastFocus=d.activeElement;sheet.hidden=false;var b=sheet.querySelector('.swiOk');if(b)try{b.focus()}catch(e){}}
+  function openSheet(){build();lastFocus=d.activeElement;sheet.hidden=false;var b=sheet.querySelector('.swiShare')||sheet.querySelector('.swiOk');if(b)try{b.focus()}catch(e){}}
   function closeSheet(){if(sheet)sheet.hidden=true;if(lastFocus)try{lastFocus.focus()}catch(e){}}
 
   function triggers(){return d.querySelectorAll('[data-install]')}
@@ -111,6 +115,7 @@
   /* ---------- events ---------- */
   d.addEventListener('click',function(e){
     var t=e.target;if(!t||!t.closest)return;
+    if(t.closest('[data-swi-share]')){e.preventDefault();try{var pr=w.navigator.share({title:'Swastha Tiffins',text:'Swastha Tiffins, Machavaram Down, Vijayawada',url:w.location.origin+'/'});if(pr&&pr.catch)pr.catch(function(){})}catch(err){}return}
     if(t.closest('[data-swi-x]')){e.preventDefault();closeSheet();return}
     if(t.closest('[data-swi-dismiss]')){e.preventDefault();set('sw_inst_x',String(Date.now()));if(banner)banner.hidden=true;return}
     if(t.closest('[data-swi-go]')){e.preventDefault();go();return}
