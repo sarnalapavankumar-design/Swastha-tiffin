@@ -1,7 +1,7 @@
 {
   "name": "Swastha Tiffins",
   "short_name": "Swastha",
-  "description": "Order ahead and pick up homemade tiffins in Machavaram Down, Vijayawada.",
+  "description": "Homemade South Indian tiffins in Machavaram Down, Vijayawada. Eat at our shop, or order ahead and pick up.",
   "lang": "en",
   "start_url": "/order?source=app",
   "scope": "/",
