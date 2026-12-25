@@ -764,7 +764,7 @@ body{background:
       </div>
     </section>
     <div class="unl rv" id="unl"><div class="unlTop"><div><b>Unlimited Tiffins</b><small id="unlTxt">One price. Dine-in only at our counter.</small></div><div class="pr">&#8377;169</div></div><div class="popgrid" id="unlStrip" role="img" aria-label="Photos of items included in unlimited tiffins"></div><p class="unlNo" id="unlNo"></p></div>
-    <div class="find"><input id="q" class="in-t" type="search" placeholder="Search idli, dosa, ragi..." aria-label="Search the menu"><div class="chips"><button type="button" class="chip on" data-f="all">All</button><button type="button" class="chip" data-f="v">Veg</button><button type="button" class="chip" data-f="h">Healthy</button><button type="button" class="chip" data-f="f">&#9829; Favourites</button></div><div class="legend"><span><i class="vg eg"></i> Contains egg</span></div></div>
+    <div class="find"><input id="q" class="in-t" type="search" placeholder="Search idli, dosa, ragi..." aria-label="Search the menu"><div class="chips"><button type="button" class="chip on" data-f="all">All</button><button type="button" class="chip" data-f="v">Veg</button><button type="button" class="chip" data-f="h">Healthy</button><button type="button" class="chip" data-f="f">&#9829; Favourites</button></div><div class="legend"><span><i class="vg eg"></i> Contains egg</span><span><i class="vg"></i> Non-veg</span></div></div>
     <div id="menu"></div><p id="none" class="note" hidden>No items match. Try another word.</p>
     <section class="rev rv" id="reviews">
       <h2>Love it? Tell us</h2>
@@ -1074,7 +1074,9 @@ var ING={
  ordg:['Ragi (finger millet) flour, rice flour, onion, green chilli, cumin, curry leaves, salt','Tawa roasted','Mild','None'],
  upr:['Ragi dosa filled with hot rava upma','Tawa roasted','Mild','Wheat (rava)']
 };
-function isEgg(id){var d=ING[id];return !!d&&d[3].indexOf('Egg')>-1}
+function dishName(id){return typeof ITEMS!=='undefined'&&ITEMS[id]&&ITEMS[id].n||''}
+function isMeat(id){return /\b(chicken|mutton|fish|prawns?)\b/i.test(dishName(id))}
+function isEgg(id){var d=ING[id];return !isMeat(id)&&((!!d&&d[3].indexOf('Egg')>-1)||/\begg\b/i.test(dishName(id)))}
 function favs(){try{return JSON.parse(localStorage.getItem('sw_fav')||'[]')}catch(e){return []}}
 function ingHtml(id){var d=ING[id];if(!d)return '';
  return '<div class="ing" id="ing-'+id+'" hidden><p><b>Made with</b> '+d[0]+'.</p><div class="tags"><span>'+d[1]+'</span><span>Spice: '+d[2]+'</span><span>Contains: '+d[3]+'</span></div></div>'}
@@ -1085,7 +1087,7 @@ function buildMenu(){
     tabs+='<button class="tab" type="button" data-go="s'+si+'">'+s.c+'</button>';
     html+='<section class="sec" id="s'+si+'"><h2>'+s.c+'</h2><div class="te-s te">'+s.te+'</div>'+(s.note?'<p class="note">'+s.note+'</p>':'')+'<ul class="list">';
     s.items.forEach(function(i){
-      html+='<li class="row" data-q="'+(i[1]+' '+i[2]+' '+(i[4]||'')).toLowerCase()+'" data-h="'+(i[4]?1:0)+'" data-id="'+i[0]+'" data-v="'+(isEgg(i[0])?0:1)+'" style="--i:'+(n++)+'"><div class="pic">'+picSvg(i[0])+'<button type="button" class="fav" data-fav="'+i[0]+'" aria-label="Favourite">&#9829;</button></div><div><div class="nm">'+i[1]+(i[4]?'<span class="badge">'+i[4]+'</span>':'')+'</div><div class="tn">'+(isEgg(i[0])?'<span class="vg eg" title="Contains egg"></span>Contains egg':'')+'</div><button type="button" class="wi" data-ing="'+i[0]+'" aria-expanded="false">What\'s inside <i>+</i></button></div><div class="rt"><span class="pr">'+rs(i[3])+'</span><span data-ctl="'+i[0]+'"></span></div>'+ingHtml(i[0])+'</li>';
+      html+='<li class="row" data-q="'+(i[1]+' '+i[2]+' '+(i[4]||'')).toLowerCase()+'" data-h="'+(i[4]?1:0)+'" data-id="'+i[0]+'" data-v="'+(isEgg(i[0])||isMeat(i[0])?0:1)+'" style="--i:'+(n++)+'"><div class="pic">'+picSvg(i[0])+'<button type="button" class="fav" data-fav="'+i[0]+'" aria-label="Favourite">&#9829;</button></div><div><div class="nm">'+i[1]+(i[4]?'<span class="badge">'+i[4]+'</span>':'')+'</div><div class="tn">'+(isMeat(i[0])?'<span class="vg" title="Non-veg"></span>Non-veg':isEgg(i[0])?'<span class="vg eg" title="Contains egg"></span>Contains egg':'')+'</div><button type="button" class="wi" data-ing="'+i[0]+'" aria-expanded="false">What\'s inside <i>+</i></button></div><div class="rt"><span class="pr">'+rs(i[3])+'</span><span data-ctl="'+i[0]+'"></span></div>'+ingHtml(i[0])+'</li>';
     });
     html+='</ul></section>';
   });
@@ -3009,7 +3011,7 @@ function open(id,from){
   $('#dCat').textContent=CAT[id]||'';$('#dName').textContent=it.n;$('#dTe').textContent=it.t||'';
   var m='<span>'+rs(it.p)+'</span>';
   if(it.b)m+='<span class="g">'+esc(it.b)+'</span>';
-  m+=isEgg(id)?'<span class="e">Contains egg</span>':'<span class="g">Vegetarian</span>';
+  m+=isMeat(id)?'<span class="e">Non-veg</span>':isEgg(id)?'<span class="e">Contains egg</span>':'<span class="g">Vegetarian</span>';
   if(d){m+='<span>'+esc(d[1])+'</span><span>Spice: '+esc(d[2])+'</span>'}
   $('#dMeta').innerHTML=m;
   $('#dMade').innerHTML=d?'<b>Made with</b> '+esc(d[0])+'.'+(d[3]&&d[3]!=='None'?' <b>Contains</b> '+esc(d[3])+'.':''):'';
